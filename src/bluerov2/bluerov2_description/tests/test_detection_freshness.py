@@ -1,0 +1,50 @@
+import importlib.util
+from types import SimpleNamespace as NS
+from unittest.mock import Mock, patch
+from geometry_msgs.msg import PoseStamped, Transform
+from pathlib import Path
+path = Path(__file__).resolve().parents[1] / 'scripts' / 'autonomous_pick_place.py'
+spec = importlib.util.spec_from_file_location('mission', path)
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+def fake_node():
+    pose = PoseStamped()
+    pose.header.frame_id = 'camera'
+    pose.pose.position.z = .21
+    tf = Transform()
+    tf.rotation.w = 1.
+    clock = Mock()
+    clock.now.side_effect = [NS(nanoseconds=10_000_000_000)] + [NS(nanoseconds=11_000_000_000)] * 100000
+    return NS(get_clock=lambda: clock, detection_generation=0, latest_detection=pose,
+              planning_frame='base', parent_link='gripper', grasp_offset=[0., 0., .21],
+              tf_buffer=NS(transform=Mock(return_value=pose), lookup_transform=Mock(return_value=NS(transform=tf))),
+              rotate_vector_xyzw=m.AutonomousPickPlace.rotate_vector_xyzw, get_logger=lambda: Mock())
+
+node = fake_node()
+stamps = iter([9, 10, 12, 11])
+seen = []
+def spin(*args, **kwargs):
+    stamp = next(stamps)
+    seen.append(stamp)
+    node.latest_detection.header.stamp.sec = stamp
+    node.detection_generation += 1
+with patch.object(m.rclpy, 'ok', return_value=True), patch.object(m.rclpy, 'spin_once', side_effect=spin):
+    result = m.AutonomousPickPlace.verify_grasp_alignment(node, 0)
+assert seen == [9, 10, 12, 11], seen
+assert result[-1] == 0., result
+print('PASS: old, equal-to-motion and future image stamps rejected; post-motion image accepted')
+node = fake_node()
+def stale_spin(*args, **kwargs):
+    node.latest_detection.header.stamp.sec = 9
+    node.detection_generation += 1
+with patch.object(m.rclpy, 'ok', return_value=True), patch.object(m.rclpy, 'spin_once', side_effect=stale_spin):
+    try:
+        m.AutonomousPickPlace.verify_grasp_alignment(node, 0, timeout=.01)
+    except TimeoutError:
+        pass
+    else:
+        raise AssertionError('Stale stream accepted')
+node.tf_buffer.transform.assert_not_called()
+print('PASS: repeated stale detections time out before alignment can approve attach')
+

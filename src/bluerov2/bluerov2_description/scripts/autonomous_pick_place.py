@@ -138,15 +138,23 @@ class AutonomousPickPlace(Node):
 
     def verify_grasp_alignment(self, after_generation, timeout=5.0):
         deadline = time.monotonic() + timeout
+        # Callback generation alone does not imply a new image: the detector
+        # republishes its last estimate. Require an image captured after motion.
+        motion_finished_ns = self.get_clock().now().nanoseconds
         detection = None
         while rclpy.ok() and time.monotonic() < deadline:
             rclpy.spin_once(self, timeout_sec=0.1)
             if self.detection_generation > after_generation:
-                detection = copy.deepcopy(self.latest_detection)
-                break
+                candidate = self.latest_detection
+                stamp = candidate.header.stamp
+                captured_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
+                now_ns = self.get_clock().now().nanoseconds
+                if motion_finished_ns < captured_ns <= now_ns:
+                    detection = copy.deepcopy(candidate)
+                    break
         if detection is None:
             raise TimeoutError(
-                "No new target detection arrived after the grasp motion; refusing to attach"
+                "No target image captured after the grasp motion arrived; refusing to attach"
             )
         if not detection.header.frame_id:
             raise RuntimeError("Fresh target detection has no frame_id")
