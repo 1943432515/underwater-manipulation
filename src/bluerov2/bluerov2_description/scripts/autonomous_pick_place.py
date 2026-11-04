@@ -39,6 +39,7 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("tcp_link", "bluerov2/alpha5_tcp")
         self.declare_parameter("grasp_offset", [0.0, 0.0, 0.21])
         self.declare_parameter("grasp_alignment_tolerance", 0.04)
+        self.declare_parameter("max_detection_age", 1.0)
         self.declare_parameter("grasp_correction_gain", 0.5)
         # This Alpha 5 wrist orientation was used in the successful grasp-frame trial.
         self.declare_parameter("grasp_orientation_xyzw", [-0.378, 0.654, -0.328, 0.567])
@@ -106,6 +107,9 @@ class AutonomousPickPlace(Node):
         if not 0.0 <= self.jaw_open_angle <= 0.5 or not 0.0 <= self.jaw_close_angle <= 0.5:
             raise ValueError("jaw angles must be in [0, 0.5] radians")
 
+        self.max_detection_age = float(self.get_parameter("max_detection_age").value)
+        if not math.isfinite(self.max_detection_age) or self.max_detection_age <= 0.0:
+            raise ValueError("max_detection_age must be positive and finite")
         self.latest_detection = None
         self.detection_generation = 0
         self.latest_joint_state = None
@@ -208,6 +212,12 @@ class AutonomousPickPlace(Node):
             raise TimeoutError(f"Timed out waiting for {label}")
         return future.result()
 
+    def detection_is_fresh(self, msg):
+        stamp = msg.header.stamp
+        captured_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
+        age_ns = self.get_clock().now().nanoseconds - captured_ns
+        return captured_ns > 0 and 0 <= age_ns <= self.max_detection_age * 1e9
+
     def wait_for_inputs(self):
         deadline = time.monotonic() + 30.0
         while rclpy.ok() and time.monotonic() < deadline:
@@ -215,12 +225,13 @@ class AutonomousPickPlace(Node):
             if self.latest_joint_state is None or self.latest_detection is None:
                 continue
             frame = self.latest_detection.header.frame_id
-            if not frame:
+            if not frame or not self.detection_is_fresh(self.latest_detection):
                 continue
             # TransformListener callbacks share this executor; keep spinning until
             # the camera-to-planning-frame transform is actually in the buffer.
             if self.tf_buffer.can_transform(
-                self.planning_frame, frame, rclpy.time.Time()
+                self.planning_frame, frame,
+                rclpy.time.Time.from_msg(self.latest_detection.header.stamp)
             ):
                 self.get_logger().info(
                     f"Inputs ready: target frame {frame} transforms to {self.planning_frame}"
@@ -234,9 +245,10 @@ class AutonomousPickPlace(Node):
         msg = copy.deepcopy(self.latest_detection)
         if not msg.header.frame_id:
             raise RuntimeError("Target detection has no frame_id")
-        # Use the newest common transform because camera and joint-state stamps can differ.
-        msg.header.stamp.sec = 0
-        msg.header.stamp.nanosec = 0
+        if not self.detection_is_fresh(msg):
+            raise RuntimeError("Target image is stale or has an invalid timestamp")
+        # Preserve capture time so vehicle motion cannot mix an old image with
+        # a current camera transform. TF interpolates between joint-state stamps.
         try:
             target = self.tf_buffer.transform(
                 msg, self.planning_frame, timeout=Duration(seconds=1.0)

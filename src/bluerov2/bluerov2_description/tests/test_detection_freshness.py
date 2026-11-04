@@ -48,3 +48,26 @@ with patch.object(m.rclpy, 'ok', return_value=True), patch.object(m.rclpy, 'spin
 node.tf_buffer.transform.assert_not_called()
 print('PASS: repeated stale detections time out before alignment can approve attach')
 
+
+# Initial planning must preserve the image timestamp and reject old estimates.
+node = fake_node()
+node.get_clock = lambda: NS(now=lambda: NS(nanoseconds=11_000_000_000))
+node.max_detection_age = 1.0
+node.detection_is_fresh = lambda msg: m.AutonomousPickPlace.detection_is_fresh(node, msg)
+for stamp, expected in [(0, False), (9, False), (10, True), (11, True), (12, False)]:
+    node.latest_detection.header.stamp.sec = stamp
+    assert node.detection_is_fresh(node.latest_detection) == expected
+node.latest_detection.header.stamp.sec = 10
+m.AutonomousPickPlace.get_target_in_planning_frame(node)
+assert node.tf_buffer.transform.call_args.args[0].header.stamp.sec == 10
+assert node.latest_detection.header.stamp.sec == 10
+node.tf_buffer.transform.reset_mock()
+node.latest_detection.header.stamp.sec = 9
+try:
+    m.AutonomousPickPlace.get_target_in_planning_frame(node)
+except RuntimeError:
+    pass
+else:
+    raise AssertionError('Initial planning accepted stale image')
+node.tf_buffer.transform.assert_not_called()
+print('PASS: initial planning preserves image capture time and rejects stale data')
