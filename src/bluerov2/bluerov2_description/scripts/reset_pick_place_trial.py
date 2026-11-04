@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import time
+import math
 import re
 import subprocess
 import rclpy
@@ -18,6 +19,11 @@ from moveit_msgs.srv import GetPlanningScene
 rclpy.init()
 n = rclpy.create_node('reset_pick_place_trial')
 n.set_parameters([Parameter('use_sim_time',value=True)])
+target_world = list(n.declare_parameter('target_world_xyz',[1.54,.05,-1.15]).value)
+if len(target_world) != 3 or not all(math.isfinite(v) for v in target_world):
+    n.destroy_node()
+    rclpy.shutdown()
+    raise ValueError('target_world_xyz must contain three finite coordinates')
 latest = None
 latest_truth = None
 latest_detection = None
@@ -104,9 +110,7 @@ try:
     fac.name='carry_sphere_test'
     fac.sdf_filename=get_package_share_directory('bluerov2_description')+'/models/carry_sphere_test/model.sdf'
     fac.relative_to='world'
-    fac.pose.position.x=1.54
-    fac.pose.position.y=.05
-    fac.pose.position.z=-1.15
+    fac.pose.position.x,fac.pose.position.y,fac.pose.position.z=target_world
     fac.pose.orientation.w=1.
     before_truth = truth_generation
     spawned_at_ns = n.get_clock().now().nanoseconds
@@ -118,7 +122,7 @@ try:
         if truth_generation <= before_truth or latest_truth is None or latest_detection is None:
             continue
         p=latest_truth.position
-        truth_near_spawn=(p.x-1.54)**2+(p.y-.05)**2+(p.z+1.15)**2 < .03**2
+        truth_near_spawn=sum((v-t)**2 for v,t in zip((p.x,p.y,p.z),target_world)) < .03**2
         stamp=latest_detection.header.stamp
         detected_at_ns=stamp.sec*1000000000+stamp.nanosec
         age_ns=n.get_clock().now().nanoseconds-detected_at_ns
@@ -126,7 +130,7 @@ try:
             break
     else:
         raise RuntimeError('Respawn not verified by fresh nearby truth and vision')
-    print('RESET_OK arm=[0,3,-1.57,.01] target_world=[1.54,.05,-1.15] respawned with zero initial velocity',flush=True)
+    print(f'RESET_OK arm=[0,3,-1.57,.01] target_world={target_world} respawned and verified with fresh truth and vision',flush=True)
 finally:
     n.destroy_node()
     rclpy.shutdown()
