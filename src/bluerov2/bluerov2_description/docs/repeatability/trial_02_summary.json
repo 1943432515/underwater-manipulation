@@ -1,0 +1,13 @@
+{
+  "revision": "d44f985",
+  "task_exit_code": 1,
+  "log_sha256": "243a49a2441596ed0e84b67107ffb201aa54c71716bc2844cd4858d2dff01b8e",
+  "task_completion_logged": false,
+  "attached_then_detached": false,
+  "workflow_complete": false,
+  "note": "Workflow completion is distinct from placement accuracy, repeatability and frictional grasp proof.",
+  "grasp_error_m": [],
+  "placement_ik_error_m": [],
+  "placement_estimated_error_m": [],
+  "truth_sample_count": 0
+}

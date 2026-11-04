@@ -1,0 +1,4 @@
+trial,revision,workflow_complete,exit_code,first_error_mm,two_second_error_mm,failure_phase
+1,d44f985,True,0,5.829167595484956,6.659738772263026,
+2,d44f985,False,1,,,input_readiness_after_unverified_respawn
+3,2843044,True,0,10.419804819109082,10.701668431323553,

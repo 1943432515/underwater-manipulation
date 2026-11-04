@@ -1,0 +1,48 @@
+{
+  "revision": "d44f985",
+  "task_exit_code": 0,
+  "log_sha256": "64870e3923a8a4bdab17b1073cf697051c2aa77c160e447cf620b0b4b43d78c0",
+  "task_completion_logged": true,
+  "attached_then_detached": true,
+  "workflow_complete": true,
+  "note": "Workflow completion is distinct from placement accuracy, repeatability and frictional grasp proof.",
+  "grasp_error_m": [
+    0.004
+  ],
+  "placement_ik_error_m": [
+    0.0037
+  ],
+  "placement_estimated_error_m": [
+    0.0024
+  ],
+  "goal_base_m": [
+    0.55,
+    0.2,
+    -0.12
+  ],
+  "truth_sample_count": 1110,
+  "first_truth": {
+    "after_detach_wall_s": 0.00047502300003543496,
+    "base_pose_age_wall_s": 0.00012607500048034126,
+    "object_in_base_m": [
+      0.5523410606195693,
+      0.20368928640518535,
+      -0.12385847066235682
+    ],
+    "error_to_command_m": 0.005829167595484956,
+    "recomputed_position_error_m": 0.005829167595484956
+  },
+  "last_truth": {
+    "after_detach_wall_s": 1.9996193959996162,
+    "base_pose_age_wall_s": 6.742699952155817e-05,
+    "object_in_base_m": [
+      0.5520606577281041,
+      0.20477659847898202,
+      -0.12415811462239501
+    ],
+    "error_to_command_m": 0.006659738772263026,
+    "recomputed_position_error_m": 0.006659738772263026
+  },
+  "truth_timing_note": "Both truth topics lack source timestamps; reception pairing only. Command [.55,.20,-.12] is in base_link.",
+  "truth_sha256": "7800eaf2a17793a2983671db57648740d239898871f972768f6c79355ce89c15"
+}
