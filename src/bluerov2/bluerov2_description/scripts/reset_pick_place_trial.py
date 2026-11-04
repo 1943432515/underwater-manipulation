@@ -78,4 +78,3 @@ try:
 finally:
     n.destroy_node()
     rclpy.shutdown()
-
