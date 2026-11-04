@@ -24,6 +24,6 @@ install(PROGRAMS
   scripts/autonomous_pick_place.py
   DESTINATION lib/${PROJECT_NAME})
 
-install(FILES scripts/sphere_projection.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/sphere_projection.py scripts/contact_confirmation.py DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

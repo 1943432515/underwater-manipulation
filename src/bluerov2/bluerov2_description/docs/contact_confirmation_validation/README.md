@@ -1,0 +1,15 @@
+# Optional bilateral-contact confirmation gate
+
+Task parameter require_bilateral_contact defaults false to preserve the recorded integration baseline. When true, task subscribes to /bluerov2/target_contacts, commands closing, and accepts closure only after at least .25 s of source-stamped contacts with the exact target model and both exact robot finger links in each accepted sample. Max source gap .05 s; source freshness .2 s and reception freshness 1 wall second. Duplicate, pre-command, old and future samples cannot extend confirmation. A one-sided sample breaks the hold. Missing confirmation times out, requests opening, and stops before attachment. Contact freshness is checked both before subscriber discovery and immediately before actual attach publication.
+
+This is a closure/authorization gate, not a complete physical transport mode: subsequent successful full-task path still uses the existing logical Gazebo attachment. Do not claim no-attachment transport from enabling this flag. The nominal virtual grasp center remains .21 m, which is geometrically outside the intended contact region. Future full physical mode must align the model/IK/task center at a validated region and use planning-scene-only payload bookkeeping, contact/slip monitoring and recovery during transport.
+
+## Runtime fixture 04
+
+Same domain 168 / partition candidate_clean_repro, target contact bridge running, direct TF fixture placement (not vision-driven approach). Calls the actual AutonomousPickPlace.close_and_verify_grasp method with require_bilateral_contact=true; no attach command or arm movement occurs in this validation. At .21 m: no contacts, method raises its timeout, measured jaws return to about .349/.351 rad. At .185 m: sustained bilateral target contact accepted, measured jaws about .266/.268 rad, correctly accepting blocked physical closure rather than requiring unloaded .08-rad convergence. Both expected outcomes passed. This runtime test exercises closure; rejection at the actual attach publication is covered by isolated tests, including contact expiry during DDS discovery.
+
+## Regression evidence
+
+Nine existing/new test files passed with ROS/workspace sourced and scripts on PYTHONPATH. They cover reset, image freshness, target projection, object-center composition, place-joint solve, scene refresh, sphere inversion, wrist roll, and contact gate. A final contact test after the publication-time race fix also passed. No additional full camera-driven task was run in this change. Raw trace is losslessly compressed (trace.jsonl inside trace.zip). Portable contact analyzer is available in ../physical_contact_fixtures/analyze_contact_fixture.py.
+
+Original fixture/regression scripts are retained with local paths as provenance, not portable task entry points. Line endings normalized. To run all regression scripts in another checkout, preserve ROS PYTHONPATH and prepend that checkout's scripts directory; run_regressions_original.py shows the environment handling. Input telemetry timestamps and simulator forces are diagnostic data, not hardware calibration.

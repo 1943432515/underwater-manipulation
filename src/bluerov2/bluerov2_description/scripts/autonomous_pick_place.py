@@ -22,6 +22,9 @@ from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.parameter_client import AsyncParameterClient
+from contact_confirmation import BilateralContactConfirmation
+from ros_gz_interfaces.msg import Contacts
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import JointState
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import String
@@ -50,6 +53,7 @@ class AutonomousPickPlace(Node):
         # The current finger proxies cross at zero; .35 rad clears the 30 mm target.
         self.declare_parameter("jaw_open_angle", 0.35)
         self.declare_parameter("jaw_close_angle", 0.08)
+        self.declare_parameter("require_bilateral_contact", False)
         self.declare_parameter("position_tolerance", 0.006)
         self.declare_parameter("planning_time", 10.0)
         self.declare_parameter("planning_retries", 2)
@@ -124,6 +128,14 @@ class AutonomousPickPlace(Node):
         self.detection_generation = 0
         self.latest_joint_state = None
         self.grasp_state = None
+        self.require_bilateral_contact = bool(self.get_parameter("require_bilateral_contact").value)
+        self.contact_confirmation = BilateralContactConfirmation(
+            self.target_id,
+            ["bluerov2/alpha5_rs1_130_link", "bluerov2/alpha5_rs1_139_link"],
+        )
+        if self.require_bilateral_contact:
+            self.create_subscription(Contacts, "/bluerov2/target_contacts",
+                                     self.on_target_contacts, qos_profile_sensor_data)
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.create_subscription(
@@ -147,6 +159,32 @@ class AutonomousPickPlace(Node):
         self.hold_parameters = AsyncParameterClient(
             self, "/bluerov2/pose_and_arm_hold"
         )
+
+    def on_target_contacts(self, msg):
+        stamp_ns = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        self.contact_confirmation.update(
+            stamp_ns, self.get_clock().now().nanoseconds, time.monotonic(),
+            [(v.collision1.name, v.collision2.name) for v in msg.contacts],
+        )
+
+    def close_and_verify_grasp(self, timeout=12.0):
+        if not self.require_bilateral_contact:
+            self.set_jaw_angle(self.jaw_close_angle)
+            self.wait_for_gripper(self.jaw_close_angle)
+            return
+        self.contact_confirmation.reset(self.get_clock().now().nanoseconds)
+        self.set_jaw_angle(self.jaw_close_angle)
+        deadline = time.monotonic() + timeout
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.05)
+            if self.contact_confirmation.confirmed(
+                self.get_clock().now().nanoseconds, time.monotonic()
+            ):
+                self.get_logger().info("Sustained target contact confirmed on both fingers")
+                return
+        # Empty/missing/one-sided contacts must not permit logical attachment.
+        self.set_jaw_angle(self.jaw_open_angle)
+        raise TimeoutError("No sustained bilateral target contact; jaws opened, refusing attach")
 
     def on_detection(self, msg):
         self.latest_detection = copy.deepcopy(msg)
@@ -354,6 +392,11 @@ class AutonomousPickPlace(Node):
         raise TimeoutError(f"Gripper joints did not reach {angle:.3f} rad")
 
     def send_grasp_command(self, command):
+        if command == "attach" and self.require_bilateral_contact:
+            if not self.contact_confirmation.confirmed(
+                self.get_clock().now().nanoseconds, time.monotonic()
+            ):
+                raise RuntimeError("Bilateral target contact expired; refusing attach")
         self.grasp_state = None
         msg = String()
         msg.data = command
@@ -364,6 +407,12 @@ class AutonomousPickPlace(Node):
             rclpy.spin_once(self, timeout_sec=0.1)
         if self.grasp_command_pub.get_subscription_count() == 0:
             raise RuntimeError("GraspManager is not subscribed to grasp_command")
+        # Discovery can take seconds; check again at the actual publication.
+        if command == "attach" and self.require_bilateral_contact:
+            if not self.contact_confirmation.confirmed(
+                self.get_clock().now().nanoseconds, time.monotonic()
+            ):
+                raise RuntimeError("Bilateral target contact expired before publication; refusing attach")
         self.grasp_command_pub.publish(msg)
         expected = "attached" if command == "attach" else "detached"
         deadline = time.monotonic() + 15.0
@@ -787,8 +836,7 @@ class AutonomousPickPlace(Node):
                 f"Target remains outside the {self.grasp_alignment_tolerance:.3f} m "
                 "grasp tolerance after 3 position corrections; refusing to close/attach"
             )
-        self.set_jaw_angle(self.jaw_close_angle)
-        self.wait_for_gripper(self.jaw_close_angle)
+        self.close_and_verify_grasp()
         self.send_grasp_command("attach")
         place_link, place_offset = self.attached_center_offset()
         self.move_to("place", place_link, self.place_position, point_offset=place_offset)

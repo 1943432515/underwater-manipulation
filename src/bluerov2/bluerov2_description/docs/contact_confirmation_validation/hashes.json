@@ -1,0 +1,11 @@
+{
+  "summary.json": "0e42f14b761d6cee6ff6f1788ab899bc628e277114eadb859887d788a53cb2ef",
+  "README.md": "a027ca98149c33571a04fbc550b81420fbcec3d75511908bade7f0b9865c0bb5",
+  "trace.zip": "f252bd13bf279111342a4ee382ccd668b3893fb53f55e87bed72799ab8bf481b",
+  "regressions.txt": "17cb68c33923acf1bd724a6f8bb2a625249281fb9f2e90cd5c08db1f2a000560",
+  "run_regressions_original.py": "5a0b8ea33d73ade1a64f2b3a4a66a73b1941e633038145a75f8fcb62728ec606",
+  "contact_analysis.json": "a53d15c61d06aefa918f4a40e37308e5fc759c2513f99e7dc8f38b09be807cf4",
+  "console.txt": "97f80fe78f9d79819da682f60ef8185c383b715701b104d40805874a54cac28e",
+  "final_publish_gate_test.txt": "50a4ecb793937e2017f1c4466325e17cf144013559177eaba66a260609720291",
+  "run_fixture_original.py": "cdd959bcab3e4089a22e677b40b3a64bbce4dc0f22639d57aba04588ae764804"
+}
