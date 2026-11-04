@@ -12,10 +12,7 @@ req.robot_state.joint_state.position=[.5,3.]
 m.AutonomousPickPlace.apply_wrist_roll_seed(node,req)
 assert req.robot_state.joint_state.position[0]==.5
 assert req.robot_state.joint_state.position[1]==node.ik_wrist_roll_seed
-assert len(req.constraints.joint_constraints)==1
-c=req.constraints.joint_constraints[0]
-assert c.joint_name=='bluerov2/alpha5_axis_b' and c.position==node.ik_wrist_roll_seed
-assert c.tolerance_above==.01 and c.tolerance_below==.01
+assert not req.constraints.joint_constraints
 node.ik_wrist_roll_seed=-1.
 req=GetPositionIK.Request().ik_request
 m.AutonomousPickPlace.apply_wrist_roll_seed(node,req)
@@ -27,4 +24,25 @@ except RuntimeError:
     pass
 else:
     raise AssertionError('Missing roll joint accepted')
-print('PASS: wrist seed and constraint, disabled mode, missing-joint rejection')
+# Reject an IK success whose FK does not match the requested link position.
+from unittest.mock import Mock
+from geometry_msgs.msg import PoseStamped
+from moveit_msgs.msg import RobotState
+state=RobotState()
+state.joint_state.name=['bluerov2/alpha5_axis_b']
+state.joint_state.position=[0.]
+pose=PoseStamped()
+pose.pose.position.x=.21
+node.planning_frame='base'
+node.position_tolerance=.006
+node.fk_client=Mock()
+node.validity_client=Mock()
+node.spin_future=Mock(return_value=NS(error_code=NS(val=1),pose_stamped=[pose]))
+try:
+    m.AutonomousPickPlace.enforce_wrist_roll(node,state,'gripper',(0.,0.,0.))
+except RuntimeError:
+    pass
+else:
+    raise AssertionError('Inconsistent FK accepted')
+node.validity_client.call_async.assert_not_called()
+print('PASS: wrist seed, disabled mode, missing joint and inconsistent FK rejection')

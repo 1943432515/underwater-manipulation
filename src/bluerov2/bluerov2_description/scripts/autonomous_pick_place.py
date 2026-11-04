@@ -16,7 +16,7 @@ from moveit_msgs.msg import (
     OrientationConstraint,
     PositionConstraint,
 )
-from moveit_msgs.srv import GetPlanningScene, GetPositionIK
+from moveit_msgs.srv import GetPlanningScene, GetPositionIK, GetPositionFK, GetStateValidity
 from rclpy.action import ActionClient
 from rclpy.duration import Duration
 from rclpy.node import Node
@@ -138,6 +138,8 @@ class AutonomousPickPlace(Node):
         self.move_group = ActionClient(self, MoveGroup, "/move_action")
         self.ik_client = self.create_client(GetPositionIK, "/compute_ik")
         self.scene_client = self.create_client(GetPlanningScene, "/get_planning_scene")
+        self.fk_client = self.create_client(GetPositionFK, "/compute_fk")
+        self.validity_client = self.create_client(GetStateValidity, "/check_state_validity")
         self.hold_parameters = AsyncParameterClient(
             self, "/bluerov2/pose_and_arm_hold"
         )
@@ -402,13 +404,45 @@ class AutonomousPickPlace(Node):
         if name not in state.name:
             raise RuntimeError("Joint state omitted wrist roll joint")
         state.position[state.name.index(name)] = self.ik_wrist_roll_seed
+    def enforce_wrist_roll(self, state, link_name, position):
+        if self.ik_wrist_roll_seed < 0.0:
+            return
+        # KDL random restarts can change the redundant roll despite its seed.
+        # Set that joint explicitly, then independently verify FK and collision.
+        name = "bluerov2/alpha5_axis_b"
+        joints = state.joint_state
+        if name not in joints.name:
+            raise RuntimeError("IK solution omitted wrist roll joint")
+        joints.position[joints.name.index(name)] = self.ik_wrist_roll_seed
+        for client in (self.fk_client, self.validity_client):
+            if not client.wait_for_service(timeout_sec=8.0):
+                raise RuntimeError("Wrist roll validation service unavailable")
+        fk = GetPositionFK.Request()
+        fk.header.frame_id = self.planning_frame
+        fk.fk_link_names = [link_name]
+        fk.robot_state = copy.deepcopy(state)
+        result = self.spin_future(self.fk_client.call_async(fk), 8.0, "wrist roll FK")
+        if result.error_code.val != 1 or len(result.pose_stamped) != 1:
+            raise RuntimeError("Could not verify wrist roll FK")
+        p = result.pose_stamped[0].pose.position
+        error = math.dist((p.x, p.y, p.z), position)
+        if not math.isfinite(error) or error > self.position_tolerance:
+            raise RuntimeError(f"IK/FK requested-link error after setting wrist roll is {error:.4f} m")
+        validity = GetStateValidity.Request()
+        validity.robot_state = copy.deepcopy(state)
+        validity.group_name = "alpha5"
         constraint = JointConstraint()
         constraint.joint_name = name
         constraint.position = self.ik_wrist_roll_seed
         constraint.tolerance_above = self.ik_joint_tolerance
         constraint.tolerance_below = self.ik_joint_tolerance
         constraint.weight = 1.0
-        ik_request.constraints.joint_constraints.append(constraint)
+        validity.constraints.joint_constraints = [constraint]
+        result = self.spin_future(
+            self.validity_client.call_async(validity), 8.0, "wrist roll state validity"
+        )
+        if not result.valid:
+            raise RuntimeError("Requested wrist roll is not a valid collision-free state")
 
     def move_to(self, label, link_name, position, orientation=None, point_offset=None):
         if point_offset is not None and orientation is not None:
@@ -458,6 +492,7 @@ class AutonomousPickPlace(Node):
                     f"No collision-free IK solution for {label}: "
                     f"error code {ik_result.error_code.val}"
                 )
+            self.enforce_wrist_roll(ik_result.solution, link_name, position)
             solution = dict(
                 zip(
                     ik_result.solution.joint_state.name,
