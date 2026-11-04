@@ -9,6 +9,9 @@ def generate_launch_description():
     sl.declare_arg('use_vision_target', default_value=False)
     sl.declare_arg('vision_depth_scale', default_value=0.99)
     sl.declare_arg('vision_diameter_switch_px', default_value=45.0)
+    sl.declare_arg('vision_projection_model', default_value='legacy')
+    sl.declare_arg('vision_sphere_radius_margin_px', default_value=0.5)
+    sl.declare_arg('vision_sphere_projection_scale', default_value=1.0)
 
     sl.include(
         'bluerov2_description',
@@ -19,6 +22,9 @@ def generate_launch_description():
             'use_vision_target': sl.arg('use_vision_target'),
             'vision_depth_scale': sl.arg('vision_depth_scale'),
             'vision_diameter_switch_px': sl.arg('vision_diameter_switch_px'),
+            'vision_projection_model': sl.arg('vision_projection_model'),
+            'vision_sphere_radius_margin_px': sl.arg('vision_sphere_radius_margin_px'),
+            'vision_sphere_projection_scale': sl.arg('vision_sphere_projection_scale'),
         },
     )
     with sl.group(ns='bluerov2'):

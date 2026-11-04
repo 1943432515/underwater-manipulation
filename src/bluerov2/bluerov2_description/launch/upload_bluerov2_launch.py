@@ -11,6 +11,9 @@ sl.declare_arg('spawn_test_target', default_value=True)
 sl.declare_arg('use_vision_target', default_value=False)
 sl.declare_arg('vision_depth_scale', default_value=0.99)
 sl.declare_arg('vision_diameter_switch_px', default_value=45.0)
+sl.declare_arg('vision_projection_model', default_value='legacy')
+sl.declare_arg('vision_sphere_radius_margin_px', default_value=0.5)
+sl.declare_arg('vision_sphere_projection_scale', default_value=1.0)
 
 # initial pose
 sl.declare_gazebo_axes(x=1., y=0., z=-1., roll=0.,pitch=0., yaw=0.)
@@ -147,6 +150,9 @@ def launch_setup():
                 parameters={
                     'depth_scale': sl.arg('vision_depth_scale'),
                     'diameter_switch_px': sl.arg('vision_diameter_switch_px'),
+                    'projection_model': sl.arg('vision_projection_model'),
+                    'sphere_radius_margin_px': sl.arg('vision_sphere_radius_margin_px'),
+                    'sphere_projection_scale': sl.arg('vision_sphere_projection_scale'),
                 },
                 output="screen",
             )
