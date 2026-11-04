@@ -1,0 +1,268 @@
+{
+  "sphere_center_in_m1_m": [
+    0.0,
+    0.0,
+    0.185
+  ],
+  "sphere_radius_m": 0.015,
+  "m1_to_jaw_mount_xyz_m": [
+    0.0,
+    0.0,
+    0.09975
+  ],
+  "angles": [
+    {
+      "jaw_angle_rad": 0.0,
+      "minimum_surface_clearance_m": -0.015,
+      "boxes": [
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.033383716090333616,
+          "sphere_surface_clearance_m": 0.018383716090333617
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.003349999999999985,
+          "sphere_surface_clearance_m": -0.011650000000000015
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.0,
+          "sphere_surface_clearance_m": -0.015
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.033383716090333616,
+          "sphere_surface_clearance_m": 0.018383716090333617
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.003349999999999985,
+          "sphere_surface_clearance_m": -0.011650000000000015
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.0,
+          "sphere_surface_clearance_m": -0.015
+        }
+      ]
+    },
+    {
+      "jaw_angle_rad": 0.08,
+      "minimum_surface_clearance_m": -0.014438257279824718,
+      "boxes": [
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.03278074846505442,
+          "sphere_surface_clearance_m": 0.017780748465054418
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.004422263884322963,
+          "sphere_surface_clearance_m": -0.010577736115677036
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.0005617427201752806,
+          "sphere_surface_clearance_m": -0.014438257279824718
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.03278074846505442,
+          "sphere_surface_clearance_m": 0.017780748465054418
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.004422263884322963,
+          "sphere_surface_clearance_m": -0.010577736115677036
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.00066174272017528,
+          "sphere_surface_clearance_m": -0.014338257279824719
+        }
+      ]
+    },
+    {
+      "jaw_angle_rad": 0.25,
+      "minimum_surface_clearance_m": -0.0014297715186260586,
+      "boxes": [
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.033905048070050785,
+          "sphere_surface_clearance_m": 0.018905048070050785
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.01670224274410686,
+          "sphere_surface_clearance_m": 0.001702242744106859
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.01357022848137394,
+          "sphere_surface_clearance_m": -0.0014297715186260586
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.033905048070050785,
+          "sphere_surface_clearance_m": 0.018905048070050785
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.01670224274410686,
+          "sphere_surface_clearance_m": 0.001702242744106859
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.013667902164762297,
+          "sphere_surface_clearance_m": -0.0013320978352377028
+        }
+      ]
+    },
+    {
+      "jaw_angle_rad": 0.3,
+      "minimum_surface_clearance_m": 0.0024644346151165494,
+      "boxes": [
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.03482441197736435,
+          "sphere_surface_clearance_m": 0.01982441197736435
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.02026172377336284,
+          "sphere_surface_clearance_m": 0.005261723773362842
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.01746443461511655,
+          "sphere_surface_clearance_m": 0.0024644346151165494
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.03482441197736435,
+          "sphere_surface_clearance_m": 0.01982441197736435
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.02026172377336284,
+          "sphere_surface_clearance_m": 0.005261723773362842
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.01756071812826439,
+          "sphere_surface_clearance_m": 0.002560718128264392
+        }
+      ]
+    },
+    {
+      "jaw_angle_rad": 0.35,
+      "minimum_surface_clearance_m": 0.006359336306609002,
+      "boxes": [
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.035977649859121275,
+          "sphere_surface_clearance_m": 0.020977649859121275
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.023726320263268978,
+          "sphere_surface_clearance_m": 0.008726320263268979
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.021359336306609,
+          "sphere_surface_clearance_m": 0.006359336306609002
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.035977649859121275,
+          "sphere_surface_clearance_m": 0.020977649859121275
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.023726320263268978,
+          "sphere_surface_clearance_m": 0.008726320263268979
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.021454288883845096,
+          "sphere_surface_clearance_m": 0.006454288883845097
+        }
+      ]
+    },
+    {
+      "jaw_angle_rad": 0.4,
+      "minimum_surface_clearance_m": 0.010247127677414574,
+      "boxes": [
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.037340367667649615,
+          "sphere_surface_clearance_m": 0.022340367667649616
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.027087372526927476,
+          "sphere_surface_clearance_m": 0.012087372526927476
+        },
+        {
+          "finger": "rs1_130",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.025247127677414574,
+          "sphere_surface_clearance_m": 0.010247127677414574
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_root_collision",
+          "sphere_center_to_box_distance_m": 0.037340367667649615,
+          "sphere_surface_clearance_m": 0.022340367667649616
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_distal_collision",
+          "sphere_center_to_box_distance_m": 0.027087372526927476,
+          "sphere_surface_clearance_m": 0.012087372526927476
+        },
+        {
+          "finger": "rs1_139",
+          "collision": "jaw_tip_collision",
+          "sphere_center_to_box_distance_m": 0.025340776043070553,
+          "sphere_surface_clearance_m": 0.010340776043070554
+        }
+      ]
+    }
+  ],
+  "note": "Positive clearance proves separation from these six collision boxes at exact nominal center. Negative means overlap, not grip force. No dynamic contact, mesh, compliance or actual pose uncertainty inferred."
+}
