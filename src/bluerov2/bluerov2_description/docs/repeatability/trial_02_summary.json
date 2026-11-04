@@ -9,5 +9,16 @@
   "grasp_error_m": [],
   "placement_ik_error_m": [],
   "placement_estimated_error_m": [],
-  "truth_sample_count": 0
+  "truth_sample_count": 0,
+  "reset_target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "reset_arm_positions": [
+    0.0,
+    3.0,
+    -1.57,
+    0.01
+  ]
 }

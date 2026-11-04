@@ -44,5 +44,16 @@
     "recomputed_position_error_m": 0.010701668431323553
   },
   "truth_timing_note": "Both truth topics lack source timestamps; reception pairing only. This recorder does not decide task success.",
-  "truth_sha256": "a7f109843330e6f336b660014eb22cf35466bc834fed645d1400da96fc87358b"
+  "truth_sha256": "a7f109843330e6f336b660014eb22cf35466bc834fed645d1400da96fc87358b",
+  "reset_target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "reset_arm_positions": [
+    0.0,
+    3.0,
+    -1.57,
+    0.01
+  ]
 }

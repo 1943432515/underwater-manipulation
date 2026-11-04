@@ -1,0 +1,13 @@
+[INFO] [1793807042.683596994] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793807042.688343228] [autonomous_pick_place]: Target in bluerov2/base_link: (0.542, 0.097, -0.067)
+[INFO] [1793807042.705377589] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_grasp_center -> (0.463, 0.097, -0.056)
+[INFO] [1793807171.506581924] [autonomous_pick_place]: pregrasp complete; trajectory points=729
+[INFO] [1793807171.513789599] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_grasp_center -> (0.542, 0.097, -0.067)
+[INFO] [1793807191.803755084] [autonomous_pick_place]: grasp complete; trajectory points=106
+[INFO] [1793807192.181284611] [autonomous_pick_place]: Grasp alignment in bluerov2/alpha5_m1_link: measured=(0.000, 0.004, 0.210) m; expected=(0.000, 0.000, 0.210) m; error=0.004 m
+[INFO] [1793807192.540222681] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(0.00033377027057961383, 0.004265530872634732, 0.21044571075479704)
+[INFO] [1793807192.547242300] [autonomous_pick_place]: Placement IK center error=0.0043 m
+[INFO] [1793807192.547857789] [autonomous_pick_place]: Planning place: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[INFO] [1793807208.710078644] [autonomous_pick_place]: place complete; trajectory points=92
+[INFO] [1793807208.710835898] [autonomous_pick_place]: Executed placement center error=0.0045 m
+[INFO] [1793807209.110848848] [autonomous_pick_place]: Pick-and-place cycle completed

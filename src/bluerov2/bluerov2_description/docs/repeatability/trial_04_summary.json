@@ -1,0 +1,59 @@
+{
+  "revision": "9369977",
+  "task_exit_code": 0,
+  "log_sha256": "7e6af05e352f5ab2777ef01a3601bdfbd3dd48a6a28b70f2ad2c16c31c22dbb7",
+  "task_completion_logged": true,
+  "attached_then_detached": true,
+  "workflow_complete": true,
+  "note": "Workflow completion is distinct from placement accuracy, repeatability and frictional grasp proof.",
+  "grasp_error_m": [
+    0.004
+  ],
+  "placement_ik_error_m": [
+    0.0043
+  ],
+  "placement_estimated_error_m": [
+    0.0045
+  ],
+  "goal_base_m": [
+    0.55,
+    0.2,
+    -0.12
+  ],
+  "truth_sample_count": 1106,
+  "first_truth": {
+    "after_detach_wall_s": 0.0019992159996036207,
+    "base_pose_age_wall_s": 4.891400021733716e-05,
+    "object_in_base_m": [
+      0.5600810697491594,
+      0.20574245314280437,
+      -0.12254389075310955
+    ],
+    "error_to_command_m": 0.01187750460107154,
+    "recomputed_position_error_m": 0.01187750460107154
+  },
+  "last_truth": {
+    "after_detach_wall_s": 1.998995002999436,
+    "base_pose_age_wall_s": 0.001665265999690746,
+    "object_in_base_m": [
+      0.5600237678709614,
+      0.20645909208742474,
+      -0.12280578129099147
+    ],
+    "error_to_command_m": 0.012250232715243744,
+    "recomputed_position_error_m": 0.012250232715243744
+  },
+  "truth_timing_note": "Both truth topics lack source timestamps; reception pairing only. This recorder does not decide task success.",
+  "truth_sha256": "b5bbf78e9f2a0fa5ee0cabb6a5dc4305c9e4ebb02070d3a8f15679cf086c5799",
+  "reset_target_world_xyz": [
+    1.54,
+    0.1,
+    -1.15
+  ],
+  "reset_arm_positions": [
+    0.0,
+    3.0,
+    -1.57,
+    0.01
+  ]
+}

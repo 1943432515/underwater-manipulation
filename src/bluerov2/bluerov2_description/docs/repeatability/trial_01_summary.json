@@ -44,5 +44,16 @@
     "recomputed_position_error_m": 0.006659738772263026
   },
   "truth_timing_note": "Both truth topics lack source timestamps; reception pairing only. Command [.55,.20,-.12] is in base_link.",
-  "truth_sha256": "7800eaf2a17793a2983671db57648740d239898871f972768f6c79355ce89c15"
+  "truth_sha256": "7800eaf2a17793a2983671db57648740d239898871f972768f6c79355ce89c15",
+  "reset_target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "reset_arm_positions": [
+    0.0,
+    3.0,
+    -1.57,
+    0.01
+  ]
 }
