@@ -261,13 +261,22 @@ class AutonomousPickPlace(Node):
             raise RuntimeError("Target image is stale or has an invalid timestamp")
         # Preserve capture time so vehicle motion cannot mix an old image with
         # a current camera transform. TF interpolates between joint-state stamps.
-        try:
-            target = self.tf_buffer.transform(
-                msg, self.planning_frame, timeout=Duration(seconds=1.0)
-            )
-        except TransformException as exc:
-            raise RuntimeError(f"Cannot transform target pose: {exc}") from exc
-        return target.pose.position
+        # The same executor receives TF and images. A blocking TF timeout here
+        # prevents its listener from ingesting the transform we are waiting for.
+        # Freeze this image, keep servicing callbacks, and never use latest TF.
+        deadline = time.monotonic() + 1.0
+        while True:
+            if not self.detection_is_fresh(msg):
+                raise RuntimeError("Target image became stale while waiting for capture-time TF")
+            try:
+                target = self.tf_buffer.transform(
+                    msg, self.planning_frame, timeout=Duration(seconds=0.0)
+                )
+                return target.pose.position
+            except TransformException as exc:
+                if not rclpy.ok() or time.monotonic() >= deadline:
+                    raise RuntimeError(f"Cannot transform target pose: {exc}") from exc
+                rclpy.spin_once(self, timeout_sec=0.05)
 
     @staticmethod
     def rotate_vector_xyzw(quaternion, vector):

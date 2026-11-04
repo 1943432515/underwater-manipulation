@@ -71,3 +71,37 @@ else:
     raise AssertionError('Initial planning accepted stale image')
 node.tf_buffer.transform.assert_not_called()
 print('PASS: initial planning preserves image capture time and rejects stale data')
+
+
+# A newly received image can outrun TF after the readiness check. Service TF
+# callbacks without replacing its timestamp or starving the single executor.
+node = fake_node()
+node.max_detection_age = 1.0
+node.get_clock = lambda: NS(now=lambda: NS(nanoseconds=11_000_000_000))
+node.detection_is_fresh = lambda msg: m.AutonomousPickPlace.detection_is_fresh(node, msg)
+node.latest_detection.header.stamp.sec = 10
+frozen = node.latest_detection
+node.tf_buffer.transform.side_effect = [m.TransformException('future'), frozen]
+def catch_up(*args, **kwargs):
+    node.latest_detection = PoseStamped()
+    node.latest_detection.header.stamp.sec = 11
+with patch.object(m.rclpy, 'ok', return_value=True), patch.object(m.rclpy, 'spin_once', side_effect=catch_up) as spin:
+    m.AutonomousPickPlace.get_target_in_planning_frame(node)
+    spin.assert_called_once()
+assert all(call.args[0].header.stamp.sec == 10 for call in node.tf_buffer.transform.call_args_list)
+assert all(call.kwargs['timeout'].nanoseconds == 0 for call in node.tf_buffer.transform.call_args_list)
+print('PASS: TF catch-up spins callbacks and preserves the selected image timestamp')
+node.tf_buffer.transform.reset_mock()
+node.tf_buffer.transform.side_effect = m.TransformException('future')
+node.latest_detection = frozen
+def expire(*args, **kwargs):
+    node.get_clock = lambda: NS(now=lambda: NS(nanoseconds=12_000_000_001))
+with patch.object(m.rclpy, 'ok', return_value=True), patch.object(m.rclpy, 'spin_once', side_effect=expire):
+    try:
+        m.AutonomousPickPlace.get_target_in_planning_frame(node)
+    except RuntimeError as exc:
+        assert 'became stale' in str(exc)
+    else:
+        raise AssertionError('Expired image accepted during TF catch-up')
+assert node.tf_buffer.transform.call_count == 1
+print('PASS: image aging during TF catch-up fails closed')
