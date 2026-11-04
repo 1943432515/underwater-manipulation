@@ -39,7 +39,7 @@ from types import SimpleNamespace as NS
 from unittest.mock import Mock,patch
 spec=importlib.util.spec_from_file_location('mission',Path(__file__).resolve().parents[1]/'scripts/autonomous_pick_place.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-node=NS(require_bilateral_contact=True,contact_confirmation=fresh(),
+node=NS(transport_mode="logical_attach",require_bilateral_contact=True,contact_confirmation=fresh(),
         get_clock=lambda:NS(now=lambda:NS(nanoseconds=1_500_000_000)),
         jaw_close_angle=.08,jaw_open_angle=.35,set_jaw_angle=Mock(),wait_for_gripper=Mock())
 with patch.object(m.rclpy,'ok',return_value=True),patch.object(m.rclpy,'spin_once'):

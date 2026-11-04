@@ -115,6 +115,14 @@
   <origin xyz="0 0 0.21" rpy="0 0 0"/>
 </joint>
 
+<!-- Contact-region center verified by no-attachment jaw fixtures. -->
+<link name="${ns}/alpha5_contact_center"/>
+<joint name="${ns}/alpha5_contact_center_joint" type="fixed">
+  <parent link="${ns}/alpha5_m1_link"/>
+  <child link="${ns}/alpha5_contact_center"/>
+  <origin xyz="0 0 0.185" rpy="0 0 0"/>
+</joint>
+
 <xacro:alpha_5_system
     prefix="${ns}/alpha5_"
     serial_port="$(arg serial_port)"

@@ -10,13 +10,16 @@ import tf2_geometry_msgs  # noqa: F401; registers PoseStamped transforms
 from geometry_msgs.msg import Pose, PoseStamped
 from moveit_msgs.action import MoveGroup
 from moveit_msgs.msg import (
+    AttachedCollisionObject,
+    CollisionObject,
+    PlanningScene,
     BoundingVolume,
     Constraints,
     JointConstraint,
     OrientationConstraint,
     PositionConstraint,
 )
-from moveit_msgs.srv import GetPlanningScene, GetPositionIK, GetPositionFK, GetStateValidity
+from moveit_msgs.srv import ApplyPlanningScene, GetPlanningScene, GetPositionIK, GetPositionFK, GetStateValidity
 from rclpy.action import ActionClient
 from rclpy.duration import Duration
 from rclpy.node import Node
@@ -35,15 +38,21 @@ class AutonomousPickPlace(Node):
     def __init__(self):
         super().__init__("autonomous_pick_place")
         self.set_parameters([Parameter("use_sim_time", value=True)])
+        self.declare_parameter("transport_mode", "logical_attach")
+        self.transport_mode = self.get_parameter("transport_mode").value
+        if self.transport_mode not in ("logical_attach", "physical_contact"):
+            raise ValueError("transport_mode must be logical_attach or physical_contact")
+        physical = self.transport_mode == "physical_contact"
+        self.modeled_grasp_offset = [0.0, 0.0, 0.185 if physical else 0.21]
         self.declare_parameter("planning_frame", "bluerov2/base_link")
-        self.declare_parameter("ik_group", "alpha5_grasp")
-        self.declare_parameter("grasp_center_link", "bluerov2/alpha5_grasp_center")
+        self.declare_parameter("ik_group", "alpha5_contact" if physical else "alpha5_grasp")
+        self.declare_parameter("grasp_center_link", "bluerov2/alpha5_contact_center" if physical else "bluerov2/alpha5_grasp_center")
         self.declare_parameter("target_pose_topic", "/bluerov2/detected_object_pose")
         self.declare_parameter("target_id", "carry_sphere_test")
         self.declare_parameter("parent_link", "bluerov2/alpha5_m1_link")
         self.declare_parameter("tcp_link", "bluerov2/alpha5_tcp")
-        self.declare_parameter("grasp_offset", [0.0, 0.0, 0.21])
-        self.declare_parameter("grasp_alignment_tolerance", 0.04)
+        self.declare_parameter("grasp_offset", self.modeled_grasp_offset)
+        self.declare_parameter("grasp_alignment_tolerance", 0.006 if physical else 0.04)
         self.declare_parameter("max_detection_age", 1.0)
         self.declare_parameter("grasp_correction_gain", 0.5)
         # This Alpha 5 wrist orientation was used in the successful grasp-frame trial.
@@ -53,7 +62,7 @@ class AutonomousPickPlace(Node):
         # The current finger proxies cross at zero; .35 rad clears the 30 mm target.
         self.declare_parameter("jaw_open_angle", 0.35)
         self.declare_parameter("jaw_close_angle", 0.08)
-        self.declare_parameter("require_bilateral_contact", False)
+        self.declare_parameter("require_bilateral_contact", physical)
         self.declare_parameter("position_tolerance", 0.006)
         self.declare_parameter("planning_time", 10.0)
         self.declare_parameter("planning_retries", 2)
@@ -69,6 +78,10 @@ class AutonomousPickPlace(Node):
         self.grasp_center_link = self.get_parameter("grasp_center_link").value
         self.tcp_link = self.get_parameter("tcp_link").value
         self.grasp_offset = list(self.get_parameter("grasp_offset").value)
+        if physical and (self.grasp_center_link != "bluerov2/alpha5_contact_center"
+                         or self.get_parameter("ik_group").value != "alpha5_contact"
+                         or self.grasp_offset != self.modeled_grasp_offset):
+            raise ValueError("physical_contact requires the modeled contact center, offset and IK group")
         self.grasp_alignment_tolerance = float(
             self.get_parameter("grasp_alignment_tolerance").value
         )
@@ -129,6 +142,14 @@ class AutonomousPickPlace(Node):
         self.latest_joint_state = None
         self.grasp_state = None
         self.require_bilateral_contact = bool(self.get_parameter("require_bilateral_contact").value)
+        if physical and not self.require_bilateral_contact:
+            raise ValueError("physical_contact mode requires bilateral contact confirmation")
+        self.monitor_physical_contact = False
+        self.contact_fault = None
+        self.active_motion_handle = None
+        self.payload_offset = None
+        self.phase_pub = self.create_publisher(String, "/bluerov2/manipulation_phase", 10)
+        self.create_timer(0.05, self.check_physical_contact)
         self.contact_confirmation = BilateralContactConfirmation(
             self.target_id,
             ["bluerov2/alpha5_rs1_130_link", "bluerov2/alpha5_rs1_139_link"],
@@ -154,11 +175,78 @@ class AutonomousPickPlace(Node):
         self.move_group = ActionClient(self, MoveGroup, "/move_action")
         self.ik_client = self.create_client(GetPositionIK, "/compute_ik")
         self.scene_client = self.create_client(GetPlanningScene, "/get_planning_scene")
+        self.apply_scene_client = self.create_client(ApplyPlanningScene, "/apply_planning_scene")
         self.fk_client = self.create_client(GetPositionFK, "/compute_fk")
         self.validity_client = self.create_client(GetStateValidity, "/check_state_validity")
         self.hold_parameters = AsyncParameterClient(
             self, "/bluerov2/pose_and_arm_hold"
         )
+
+    def phase(self, value):
+        self.phase_pub.publish(String(data=value))
+        self.get_logger().info("Physical phase: " + value)
+
+    def fail_physical_contact(self, reason):
+        if self.contact_fault is None:
+            self.contact_fault = reason
+            self.get_logger().error(reason)
+            if self.active_motion_handle is not None:
+                self.active_motion_handle.cancel_goal_async()
+
+    def check_physical_contact(self):
+        if self.monitor_physical_contact and not self.contact_confirmation.confirmed(
+            self.get_clock().now().nanoseconds, time.monotonic()
+        ):
+            self.fail_physical_contact("Bilateral target contact lost during physical transport")
+
+    def require_physical_contact(self):
+        self.check_physical_contact()
+        if self.contact_fault:
+            raise RuntimeError(self.contact_fault)
+
+    def apply_payload_scene(self, attached):
+        scene = PlanningScene()
+        scene.is_diff = True
+        scene.robot_state.is_diff = True
+        entry = AttachedCollisionObject()
+        entry.link_name = self.parent_link
+        entry.object.id = self.target_id
+        if attached:
+            self.require_physical_contact()
+            entry.touch_links = [self.parent_link, "bluerov2/alpha5_rs1_124_link",
+                                 "bluerov2/alpha5_rs1_130_link", "bluerov2/alpha5_rs1_139_link",
+                                 self.tcp_link]
+            entry.object.header.frame_id = self.parent_link
+            primitive = SolidPrimitive(type=SolidPrimitive.SPHERE, dimensions=[0.015])
+            pose = Pose()
+            pose.position.x, pose.position.y, pose.position.z = self.payload_offset
+            pose.orientation.w = 1.0
+            entry.object.primitives = [primitive]
+            entry.object.primitive_poses = [pose]
+            entry.object.operation = CollisionObject.ADD
+        else:
+            entry.object.operation = CollisionObject.REMOVE
+            # No Gazebo pose/reset service is invoked: release is physical opening.
+            obj = CollisionObject()
+            obj.id = self.target_id
+            obj.header.frame_id = "world"
+            tf = self.tf_buffer.lookup_transform("world", self.parent_link, rclpy.time.Time()).transform
+            rotated = self.rotate_vector_xyzw((tf.rotation.x, tf.rotation.y, tf.rotation.z, tf.rotation.w), self.payload_offset)
+            pose = Pose()
+            pose.position.x, pose.position.y, pose.position.z = [rotated[i] + getattr(tf.translation, "xyz"[i]) for i in range(3)]
+            pose.orientation.w = 1.0
+            obj.primitives = [SolidPrimitive(type=SolidPrimitive.SPHERE, dimensions=[0.015])]
+            obj.primitive_poses = [pose]
+            obj.operation = CollisionObject.ADD
+            scene.world.collision_objects = [obj]
+        scene.robot_state.attached_collision_objects = [entry]
+        if not self.apply_scene_client.wait_for_service(timeout_sec=8.0):
+            raise RuntimeError("ApplyPlanningScene unavailable")
+        request = ApplyPlanningScene.Request(scene=scene)
+        response = self.spin_future(self.apply_scene_client.call_async(request), 10., "physical payload scene")
+        if response is None or not response.success:
+            raise RuntimeError("Physical payload scene update rejected")
+        self.wait_for_scene_attachment(attached)
 
     def on_target_contacts(self, msg):
         stamp_ns = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
@@ -255,6 +343,8 @@ class AutonomousPickPlace(Node):
 
     def on_grasp_state(self, msg):
         self.grasp_state = msg.data.strip().lower()
+        if self.transport_mode == "physical_contact" and self.grasp_state == "attached":
+            self.fail_physical_contact("Unexpected Gazebo fixed attachment in physical mode")
 
     def spin_future(self, future, timeout, label):
         rclpy.spin_until_future_complete(self, future, timeout_sec=timeout)
@@ -392,6 +482,8 @@ class AutonomousPickPlace(Node):
         raise TimeoutError(f"Gripper joints did not reach {angle:.3f} rad")
 
     def send_grasp_command(self, command):
+        if self.transport_mode == "physical_contact":
+            raise RuntimeError("Gazebo attachment commands are forbidden in physical_contact mode")
         if command == "attach" and self.require_bilateral_contact:
             if not self.contact_confirmation.confirmed(
                 self.get_clock().now().nanoseconds, time.monotonic()
@@ -686,16 +778,26 @@ class AutonomousPickPlace(Node):
                 request.request.start_state.joint_state = copy.deepcopy(
                     self.latest_joint_state
                 )
+            if self.transport_mode == "physical_contact":
+                self.require_physical_contact()
             handle = self.spin_future(
                 self.move_group.send_goal_async(request), 20.0,
                 f"{label} goal response (attempt {attempt})"
             )
             if handle is None or not handle.accepted:
                 raise RuntimeError(f"MoveGroup rejected {label} attempt {attempt}")
+            self.active_motion_handle = handle
+            if self.transport_mode == "physical_contact":
+                if self.contact_fault:
+                    handle.cancel_goal_async()
+                self.require_physical_contact()
             result_future = handle.get_result_async()
             rclpy.spin_until_future_complete(
                 self, result_future, timeout_sec=self.action_timeout
             )
+            self.active_motion_handle = None
+            if self.transport_mode == "physical_contact":
+                self.require_physical_contact()
             if not result_future.done():
                 cancel_future = handle.cancel_goal_async()
                 rclpy.spin_until_future_complete(self, cancel_future, timeout_sec=10.0)
@@ -772,7 +874,7 @@ class AutonomousPickPlace(Node):
 
         target = self.get_target_in_planning_frame()
         q = self.grasp_orientation
-        if any(abs(a-b) > 1e-9 for a,b in zip(self.grasp_offset, (0.0, 0.0, 0.21))):
+        if any(abs(a-b) > 1e-9 for a,b in zip(self.grasp_offset, self.modeled_grasp_offset)):
             raise RuntimeError("grasp_offset must match the modeled grasp_center link")
         grasp_position = [target.x, target.y, target.z]
         approach = self.rotate_vector_xyzw(q, (0.0, 0.0, 1.0))
@@ -836,16 +938,36 @@ class AutonomousPickPlace(Node):
                 f"Target remains outside the {self.grasp_alignment_tolerance:.3f} m "
                 "grasp tolerance after 3 position corrections; refusing to close/attach"
             )
+        # Freeze the last fresh visual alignment estimate in the wrist frame.
+        delta = [target_position[i] - parent_position[i] for i in range(3)]
+        self.payload_offset = self.rotate_vector_xyzw(
+            (-parent_orientation[0], -parent_orientation[1], -parent_orientation[2], parent_orientation[3]), delta
+        )
         self.close_and_verify_grasp()
-        self.send_grasp_command("attach")
+        if self.transport_mode == "physical_contact":
+            self.monitor_physical_contact = True
+            self.require_physical_contact()
+            self.phase("contacts_confirmed")
+            self.apply_payload_scene(True)
+            self.phase("payload_scene_added")
+        else:
+            self.send_grasp_command("attach")
         place_link, place_offset = self.attached_center_offset()
         self.move_to("place", place_link, self.place_position, point_offset=place_offset)
         self.verify_placement_center(place_link, place_offset)
+        if self.transport_mode == "physical_contact":
+            self.require_physical_contact()
+            self.phase("transport_complete")
+            self.monitor_physical_contact = False
         # Open while the target is still fixed to the gripper so the fingers
         # cannot knock it away after detachment.
         self.set_jaw_angle(self.jaw_open_angle)
         self.wait_for_gripper(self.jaw_open_angle)
-        self.send_grasp_command("detach")
+        if self.transport_mode == "physical_contact":
+            self.apply_payload_scene(False)
+            self.phase("released")
+        else:
+            self.send_grasp_command("detach")
         self.get_logger().info("Pick-and-place cycle completed")
 
 
