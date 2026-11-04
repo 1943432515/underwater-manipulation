@@ -1,0 +1,18 @@
+[
+  {
+    "local_roll_deg": 90,
+    "quaternion_xyzw": [
+      -0.378,
+      0.654,
+      -0.328,
+      0.567
+    ],
+    "ik_code": 1,
+    "joints": {
+      "bluerov2/alpha5_axis_e": 3.751850960555152,
+      "bluerov2/alpha5_axis_d": 0.5458650923834903,
+      "bluerov2/alpha5_axis_c": 1.5828812226991869,
+      "bluerov2/alpha5_axis_b": 1.5707963267948966
+    }
+  }
+]
