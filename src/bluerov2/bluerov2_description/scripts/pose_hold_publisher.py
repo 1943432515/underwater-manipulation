@@ -59,6 +59,9 @@ class PoseAndArmHold(Node):
                         successful=False, reason="arm_positions must contain 4 finite values"
                     )
                 self.arm_positions = list(param.value)
+                # An explicit reset must resend even if MoveIt moved the arm
+                # since the last identical hold goal was completed.
+                self.last_arm_goal = None
             elif param.name == "arm_trajectory_duration":
                 duration = float(param.value)
                 if not math.isfinite(duration) or duration <= 0.0:
