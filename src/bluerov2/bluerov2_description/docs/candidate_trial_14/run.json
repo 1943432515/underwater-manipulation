@@ -1,0 +1,17 @@
+{
+  "revision": "a5e2eb5",
+  "projection_model": "sphere_conic",
+  "target_world_xyz": [
+    1.54,
+    0.0,
+    -1.15
+  ],
+  "jaw_open_argument": "omitted; exercise default 0.35 rad",
+  "status": "workflow_completed",
+  "phase": "done",
+  "reset_exit_code": 0,
+  "mission_exit_code": 0,
+  "observer_exit_code": 0,
+  "audit_exit_code": 0,
+  "summary_exit_code": 0
+}
