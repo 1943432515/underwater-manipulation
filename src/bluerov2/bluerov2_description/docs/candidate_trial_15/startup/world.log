@@ -1,0 +1,363 @@
+[INFO] [launch]: All log files can be found below /home/qx012/.ros/log/2026-11-05-03-49-53-744722-DESKTOP-UNAUI5V-18623
+[INFO] [launch]: Default logging verbosity is set to INFO
+[92m[simple_launch]: Gazebo world "ocean" found @ /home/qx012/underwater_ws/install/bluerov2_description/share/bluerov2_description/urdf/demo_world.sdf[0m
+[INFO] [gazebo-1]: process started with pid [18631]
+[INFO] [gz_bridge_config-2]: process started with pid [18632]
+[INFO] [gz_bridge_config-2]: process has finished cleanly [pid 18632]
+[INFO] [parameter_bridge-3]: process started with pid [18633]
+[INFO] [robot_state_publisher-4]: process started with pid [18635]
+[INFO] [create-5]: process started with pid [18636]
+[INFO] [spawner-6]: process started with pid [18637]
+[INFO] [pose_to_tf-7]: process started with pid [18638]
+[INFO] [gz_bridge_config-8]: process started with pid [18645]
+[INFO] [gz_bridge_config-8]: process has finished cleanly [pid 18645]
+[INFO] [parameter_bridge-9]: process started with pid [18646]
+[INFO] [image_bridge-10]: process started with pid [18647]
+[INFO] [parameter_bridge-11]: process started with pid [18648]
+[INFO] [create-12]: process started with pid [18649]
+[INFO] [grasp_manager.py-13]: process started with pid [18652]
+[INFO] [target_scene_object.py-14]: process started with pid [18653]
+[INFO] [visual_target_detector.py-15]: process started with pid [18654]
+[INFO] [cascaded_pid-16]: process started with pid [18655]
+[INFO] [pose_hold_publisher.py-17]: process started with pid [18656]
+[create-5] [INFO] [1793821794.612392800] [bluerov2.ros_gz_sim]: Requesting list of world names.
+[robot_state_publisher-4] [WARN] [1793821794.621603484] [kdl_parser]: The root link bluerov2/base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1793821794.621887002] [bluerov2.robot_state_publisher]: Robot initialized
+[parameter_bridge-11] [INFO] [1793821794.668677289] [bluerov2.ros_gz_bridge]: Creating ROS->GZ service bridge [/world/ocean/set_pose (ros_gz_interfaces/srv/SetEntityPose -> /)]
+[parameter_bridge-11] [INFO] [1793821794.672166982] [bluerov2.ros_gz_bridge]: Creating ROS->GZ service bridge [/world/ocean/remove (ros_gz_interfaces/srv/DeleteEntity -> /)]
+[parameter_bridge-11] [INFO] [1793821794.673291866] [bluerov2.ros_gz_bridge]: Creating ROS->GZ service bridge [/world/ocean/create (ros_gz_interfaces/srv/SpawnEntity -> /)]
+[cascaded_pid-16] [INFO] [1793821794.871010626] [bluerov2.cascaded_pid]: Found thruster thruster1
+[cascaded_pid-16] [INFO] [1793821794.873325585] [bluerov2.cascaded_pid]: Found thruster thruster2
+[cascaded_pid-16] [INFO] [1793821794.873556248] [bluerov2.cascaded_pid]: Found thruster thruster3
+[cascaded_pid-16] [INFO] [1793821794.873583711] [bluerov2.cascaded_pid]: Found thruster thruster4
+[cascaded_pid-16] [INFO] [1793821794.873597335] [bluerov2.cascaded_pid]: Found thruster thruster5
+[cascaded_pid-16] [INFO] [1793821794.873613173] [bluerov2.cascaded_pid]: Found thruster thruster6
+[spawner-6] [INFO] [1793821795.267095100] [bluerov2.spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[create-12] [INFO] [1793821795.333687028] [bluerov2.ros_gz_sim]: Entity creation successful.
+[create-5] [INFO] [1793821795.442078837] [bluerov2.ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-5] [INFO] [1793821795.456729686] [bluerov2.ros_gz_sim]: Entity creation successful.
+[INFO] [create-12]: process has finished cleanly [pid 18649]
+[INFO] [create-5]: process has finished cleanly [pid 18636]
+[parameter_bridge-3] [INFO] [1793821795.674895342] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1793821795.680015851] [gz_bridge]: Creating ROS->GZ Bridge: [/current (geometry_msgs/msg/Vector3) -> /ocean_current (gz.msgs.Vector3d)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.682934334] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [grasp_attach (std_msgs/msg/Empty) -> /bluerov2/grasp_attach (gz.msgs.Empty)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.687142349] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [grasp_detach (std_msgs/msg/Empty) -> /bluerov2/grasp_detach (gz.msgs.Empty)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.689037987] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [/bluerov2/grasp_state (gz.msgs.StringMsg) -> grasp_state (std_msgs/msg/String)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.692780977] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [/world/ocean/model/bluerov2/joint_state (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.699642439] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [/model/bluerov2/pose (gz.msgs.Pose) -> pose_gt (geometry_msgs/msg/Pose)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.702064392] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [/model/carry_sphere_test/pose (gz.msgs.Pose) -> target_pose_gt (geometry_msgs/msg/Pose)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.704232111] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [/model/bluerov2/odometry (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.708901682] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [bluerov2/mpu (gz.msgs.IMU) -> mpu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.711522405] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [bluerov2/lsm (gz.msgs.IMU) -> lsm (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.712825606] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [bluerov2/sonar (gz.msgs.LaserScan) -> sonar (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.715911254] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [bluerov2/sonar/points (gz.msgs.PointCloudPacked) -> cloud (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.718768903] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_tilt (std_msgs/msg/Float64) -> /model/bluerov2/joint/tilt/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.721264221] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_gripper_left (std_msgs/msg/Float64) -> /model/bluerov2/alpha5_rs1_130_joint/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.723148554] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_gripper_right (std_msgs/msg/Float64) -> /model/bluerov2/alpha5_rs1_139_joint/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.725325176] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_thruster1 (std_msgs/msg/Float64) -> /bluerov2/thruster1/cmd (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.727422986] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_thruster2 (std_msgs/msg/Float64) -> /bluerov2/thruster2/cmd (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.729110906] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_thruster3 (std_msgs/msg/Float64) -> /bluerov2/thruster3/cmd (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.730886561] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_thruster4 (std_msgs/msg/Float64) -> /bluerov2/thruster4/cmd (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.732863512] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_thruster5 (std_msgs/msg/Float64) -> /bluerov2/thruster5/cmd (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.734837175] [bluerov2.gz_bridge]: Creating ROS->GZ Bridge: [cmd_thruster6 (std_msgs/msg/Float64) -> /bluerov2/thruster6/cmd (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.740628308] [bluerov2.gz_bridge]: Creating GZ->ROS Bridge: [bluerov2/camera_info (gz.msgs.CameraInfo) -> camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1793821795.745042737] [bluerov2.gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[grasp_manager.py-13] [INFO] [1793821795.783746402] [bluerov2.grasp_manager]: Ready on grasp_command; startup detach is enabled
+[target_scene_object.py-14] [INFO] [1793821795.982984997] [bluerov2.target_scene_object]: Listening for detected_object_pose; scene_object_command accepts remove
+[visual_target_detector.py-15] [INFO] [1793821796.041428891] [bluerov2.visual_target_detector]: Detecting the orange sphere from camera images
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="bluerov2"]/link[@name="bluerov2/base_link"]/sensor[@name="imu_imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="bluerov2"]/link[@name="bluerov2/base_link"]/sensor[@name="ping360_sonar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1793821797.181698333] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1793821797.208143303] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1793821797.208212380] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1793821797.223172070] [controller_manager]: Subscribing to '/bluerov2/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1793821797.223298877] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1793821798.135241241] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1793821798.135402356] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1793821798.145128635] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1793821798.145289685] [gz_ros_control]: Loading joint: bluerov2/alpha5_axis_a
+[gazebo-1] [INFO] [1793821798.145329221] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1793821798.145501337] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.145665899] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.145709028] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.145843887] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.145863240] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.145871632] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.145877647] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1793821798.145883088] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.145937390] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.145952447] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.145979151] [gz_ros_control]: Loading joint: bluerov2/alpha5_axis_b
+[gazebo-1] [INFO] [1793821798.145988195] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1793821798.145994106] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.145999516] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146006596] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146013284] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146019185] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146023829] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146029564] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1793821798.146034239] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146047122] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146057992] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146070596] [gz_ros_control]: Loading joint: bluerov2/alpha5_axis_c
+[gazebo-1] [INFO] [1793821798.146076130] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1793821798.146080939] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146085624] [gz_ros_control]: 			 found initial value: 3.000000
+[gazebo-1] [INFO] [1793821798.146091146] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146095905] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146101166] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146107463] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146112591] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1793821798.146117087] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146126222] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146132400] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146146236] [gz_ros_control]: Loading joint: bluerov2/alpha5_axis_d
+[gazebo-1] [INFO] [1793821798.146151909] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1793821798.146156757] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146161795] [gz_ros_control]: 			 found initial value: -1.570000
+[gazebo-1] [INFO] [1793821798.146167146] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146171553] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146176594] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146181116] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146186354] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1793821798.146190892] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146250930] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146286868] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146306544] [gz_ros_control]: Loading joint: bluerov2/alpha5_axis_e
+[gazebo-1] [INFO] [1793821798.146394249] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1793821798.146422400] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146430177] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146438412] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146443778] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146449458] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146454311] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1793821798.146459836] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1793821798.146464630] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1793821798.146481626] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1793821798.146488483] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1793821798.146622627] [gz_ros_control]: Loading sensor: imu_imu
+[gazebo-1] [INFO] [1793821798.146645105] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1793821798.146652772] [gz_ros_control]: IMU sensor 'imu_imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1793821798.147271201] [controller_manager]: Initialize hardware 'ReachAlpha5' 
+[gazebo-1] [WARN] [1793821798.147355993] [controller_manager.hardware_component.system.ReachAlpha5]: Executor is not available during hardware component initialization for 'ReachAlpha5'. Skipping node creation!
+[gazebo-1] [INFO] [1793821798.147594299] [controller_manager]: Successful initialization of hardware 'ReachAlpha5'
+[gazebo-1] [INFO] [1793821798.148193111] [controller_manager]: Activating component 'ReachAlpha5'.
+[gazebo-1] [INFO] [1793821798.148334131] [resource_manager]: 'configure' hardware 'ReachAlpha5' 
+[gazebo-1] [INFO] [1793821798.148351672] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1793821798.148368510] [resource_manager]: Successful 'configure' of hardware 'ReachAlpha5'
+[gazebo-1] [INFO] [1793821798.148383651] [resource_manager]: 'activate' hardware 'ReachAlpha5' 
+[gazebo-1] [INFO] [1793821798.148500282] [resource_manager]: Successful 'activate' of hardware 'ReachAlpha5'
+[gazebo-1] [WARN] [1793821798.148783149] [controller_manager]: Component 'ReachAlpha5' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1793821798.148831743] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[spawner-6] [INFO] [1793821798.300897649] [bluerov2.spawner_joint_trajectory_controller]: Setting controller param "params_file" to "['/tmp/launch_params_kyvpei5t']" for joint_trajectory_controller
+[gazebo-1] [INFO] [1793821798.312104477] [controller_manager]: Loading controller : 'joint_trajectory_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-1] [INFO] [1793821798.312332226] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[gazebo-1] [INFO] [1793821798.339291107] [controller_manager]: Controller 'joint_trajectory_controller' node arguments: --ros-args --params-file /home/qx012/underwater_ws/install/bluerov2_description/share/bluerov2_description/urdf/alpha5_controllers.yaml --ros-args -p use_sim_time:=true --params-file /tmp/launch_params_kyvpei5t --param use_sim_time:=true 
+[spawner-6] [INFO] [1793821798.424128718] [bluerov2.spawner_joint_trajectory_controller]: Loaded joint_trajectory_controller
+[gazebo-1] [INFO] [1793821798.431397422] [controller_manager]: Configuring controller: 'joint_trajectory_controller'
+[gazebo-1] [INFO] [1793821798.433527626] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-1] [INFO] [1793821798.433851514] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-1] [INFO] [1793821798.434121800] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[gazebo-1] [INFO] [1793821798.471648728] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-1] [INFO] [1793821798.488723676] [joint_trajectory_controller]: Setting initial scaling factor to 1.000000
+[gazebo-1] [INFO] [1793821798.488777042] [joint_trajectory_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-1] [INFO] [1793821798.491998515] [controller_manager]: Activating controllers: [ joint_trajectory_controller ]
+[gazebo-1] [WARN] [1793821799.272142579] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[grasp_manager.py-13] [INFO] [1793821799.273406357] [bluerov2.grasp_manager]: Gazebo grasp state: attached
+[grasp_manager.py-13] [INFO] [1793821799.273811909] [bluerov2.grasp_manager]: Released the first target attachment after Gazebo reported it
+[parameter_bridge-9] [INFO] [1793821799.273913837] [bluerov2.gz_bridge]: Passing message from ROS std_msgs/msg/Empty to Gazebo gz.msgs.Empty (showing msg only once per type)
+[grasp_manager.py-13] [INFO] [1793821800.114880695] [bluerov2.grasp_manager]: Gazebo grasp state: detached
+[grasp_manager.py-13] [INFO] [1793821800.219932161] [bluerov2.grasp_manager]: Respawned the startup target at its configured pose with zero initial velocity
+[gazebo-1] [INFO] [1793821802.026348195] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1793821802.047221178] [bluerov2.spawner_joint_trajectory_controller]: Configured and activated joint_trajectory_controller
+[spawner-6] [INFO] [1793821802.061839043] [bluerov2.spawner_joint_trajectory_controller]: Setting controller param "params_file" to "['/tmp/launch_params_kyvpei5t']" for tcp_position_controller
+[gazebo-1] [INFO] [1793821802.063258045] [controller_manager]: Loading controller : 'tcp_position_controller' of type 'forward_command_controller/ForwardCommandController'
+[gazebo-1] [INFO] [1793821802.063323787] [controller_manager]: Loading controller 'tcp_position_controller'
+[gazebo-1] [INFO] [1793821802.068005668] [controller_manager]: Controller 'tcp_position_controller' node arguments: --ros-args --params-file /home/qx012/underwater_ws/install/bluerov2_description/share/bluerov2_description/urdf/alpha5_controllers.yaml --ros-args -p use_sim_time:=true --params-file /tmp/launch_params_kyvpei5t --param use_sim_time:=true 
+[gazebo-1] [INFO] [1793821802.112020842] [joint_trajectory_controller]: Received new action goal
+[gazebo-1] [INFO] [1793821802.112123729] [joint_trajectory_controller]: Accepted new action goal
+[spawner-6] [INFO] [1793821802.112951309] [bluerov2.spawner_joint_trajectory_controller]: Loaded tcp_position_controller
+[gazebo-1] [INFO] [1793821802.113491147] [controller_manager]: Configuring controller: 'tcp_position_controller'
+[gazebo-1] [INFO] [1793821802.115490817] [tcp_position_controller]: configure successful
+[gazebo-1] [INFO] [1793821802.131980770] [controller_manager]: Activating controllers: [ tcp_position_controller ]
+[pose_hold_publisher.py-17] [INFO] [1793821802.134339324] [bluerov2.pose_and_arm_hold]: Holding spawn pose x=1.000, y=0.000, z=-1.000
+[gazebo-1] [INFO] [1793821802.148892181] [tcp_position_controller]: activate successful
+[gazebo-1] [INFO] [1793821802.149027801] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1793821802.167491561] [bluerov2.spawner_joint_trajectory_controller]: Configured and activated tcp_position_controller
+[INFO] [spawner-6]: process has finished cleanly [pid 18637]
+[visual_target_detector.py-15] [WARN] [1793821815.325712395] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[gazebo-1] [INFO] [1793821827.293190771] [joint_trajectory_controller]: Goal reached, success!
+[pose_hold_publisher.py-17] [INFO] [1793821827.316950074] [bluerov2.pose_and_arm_hold]: Arm reached its hold target
+[visual_target_detector.py-15] [WARN] [1793821827.723600680] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821840.525678979] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821852.271203535] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821865.342892177] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821877.501849540] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821890.949278253] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821904.163511816] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[gazebo-1] [INFO] [1793821906.107777276] [joint_trajectory_controller]: Received new action goal
+[gazebo-1] [INFO] [1793821906.107867692] [joint_trajectory_controller]: Accepted new action goal
+[visual_target_detector.py-15] [WARN] [1793821916.837294814] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[visual_target_detector.py-15] [WARN] [1793821930.280970715] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[gazebo-1] [INFO] [1793821932.197448434] [joint_trajectory_controller]: Goal reached, success!
+[target_scene_object.py-14] [INFO] [1793821933.861482064] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821936.055271140] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[gazebo-1] [INFO] [1793821936.764556881] [joint_trajectory_controller]: Received new action goal
+[gazebo-1] [INFO] [1793821936.764914255] [joint_trajectory_controller]: Accepted new action goal
+[target_scene_object.py-14] [INFO] [1793821938.268763909] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821939.213323773] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821941.371560715] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821943.619714845] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821945.872608357] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821948.000812637] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821950.143746466] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821952.282965273] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821954.464616490] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821956.774624281] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821958.981885283] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821961.186107921] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821963.289468792] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821965.384725850] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821967.641901162] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821969.847079673] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821970.753660870] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821972.894494353] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821975.007288190] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821977.168682836] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821979.304244220] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821981.467920109] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821983.632505835] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821985.892601449] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821987.996827749] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821990.132117147] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821992.295316813] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821994.414680163] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821996.540960067] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793821998.656684534] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822000.833285333] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822001.653614999] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822003.753496315] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822005.838394619] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822007.948852751] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822010.045534320] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822012.153198309] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822014.335446593] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822016.538300944] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822018.695972920] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822020.834561610] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822023.001140409] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822025.171845467] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822027.323835525] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822029.628342543] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822031.651609707] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822032.455435457] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822034.728429985] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822036.745497720] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822038.882389585] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822041.127306768] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822043.407492134] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822045.414105844] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822047.621985713] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822049.676351338] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822051.954478845] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822054.101552720] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822056.273186120] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822058.358034405] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822060.538590815] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822062.770532791] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822063.795115185] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822066.127511634] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822068.314600779] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822070.478185262] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822072.668684727] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822074.874357278] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822077.107888836] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822079.374082876] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822081.659414932] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822083.855850286] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822086.042825251] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822088.257742676] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822090.486842014] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822092.678283510] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822094.821061009] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822095.640496226] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822097.744678524] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822099.874843310] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822102.072648505] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822104.234684394] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822106.372307198] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822108.493413820] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822110.717676891] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822112.723228381] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822114.805619508] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[gazebo-1] [INFO] [1793822115.908871834] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-1] [INFO] [1793822116.002771749] [joint_trajectory_controller]: Received new action goal
+[gazebo-1] [INFO] [1793822116.002838522] [joint_trajectory_controller]: Accepted new action goal
+[target_scene_object.py-14] [INFO] [1793822116.827895698] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822118.964636807] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822121.062379031] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822123.384433644] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822125.500801184] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822126.452000008] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822128.601481675] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822130.606862263] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822132.814691153] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822135.015082543] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822137.230878353] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822139.459136073] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822141.576674857] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822143.668705635] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822145.678367707] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822147.867654742] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[gazebo-1] [INFO] [1793822149.090457050] [joint_trajectory_controller]: Goal reached, success!
+[grasp_manager.py-13] [INFO] [1793822149.732314279] [bluerov2.grasp_manager]: Sent attach command
+[grasp_manager.py-13] [INFO] [1793822149.735317768] [bluerov2.grasp_manager]: Gazebo grasp state: attached
+[grasp_manager.py-13] [INFO] [1793822149.739316988] [bluerov2.grasp_manager]: Adding carry_sphere_test to MoveIt as attached to bluerov2/alpha5_m1_link
+[gazebo-1] [INFO] [1793822150.057405213] [joint_trajectory_controller]: Received new action goal
+[gazebo-1] [INFO] [1793822150.057509574] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1793822176.241248077] [joint_trajectory_controller]: Goal reached, success!
+[grasp_manager.py-13] [INFO] [1793822176.357047743] [bluerov2.grasp_manager]: Sent detach command
+[grasp_manager.py-13] [INFO] [1793822176.358804628] [bluerov2.grasp_manager]: Gazebo grasp state: detached
+[grasp_manager.py-13] [INFO] [1793822176.361072026] [bluerov2.grasp_manager]: Restoring carry_sphere_test at release pose (1.527, 0.197, -1.201) in world
+[grasp_manager.py-13] [INFO] [1793822176.364129478] [bluerov2.grasp_manager]: Removed attached carry_sphere_test from the MoveIt robot state
+[target_scene_object.py-14] [INFO] [1793822176.849843136] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822178.929256423] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822181.075641716] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822183.171798537] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822185.197958423] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822186.786113657] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822187.504763072] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822189.684270841] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822191.140597143] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822192.605353572] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822194.111817236] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822195.919269761] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822196.601707918] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822198.587991552] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822199.893066989] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822202.091064447] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822203.871192830] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822205.886396840] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822207.382499087] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822209.531991535] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822210.336165337] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822210.838423924] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822212.826879536] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822214.985974231] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822215.296733666] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822217.450969882] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822218.248405684] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822219.012356482] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822219.202620346] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822221.475507318] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822222.655241399] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822223.959033579] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822224.138764215] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822226.408927266] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822226.596058781] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822228.608860490] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822229.106334077] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822229.942264748] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[target_scene_object.py-14] [INFO] [1793822231.147579204] [bluerov2.target_scene_object]: Updated planning-scene object carry_sphere_test
+[visual_target_detector.py-15] [WARN] [1793822231.449662163] [bluerov2.visual_target_detector]: Target sphere is not visible in the camera image
+[target_scene_object.py-14] [WARN] [1793822234.098040087] [bluerov2.target_scene_object]: No target detection for 1.0s; retaining the last known collision-object pose in world
