@@ -1,0 +1,13 @@
+[INFO] [1793807399.213100798] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793807400.235590110] [autonomous_pick_place]: Target in bluerov2/base_link: (0.555, 0.001, -0.070)
+[INFO] [1793807400.247477507] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_grasp_center -> (0.476, 0.001, -0.059)
+[INFO] [1793807512.674352647] [autonomous_pick_place]: pregrasp complete; trajectory points=637
+[INFO] [1793807512.677275244] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_grasp_center -> (0.555, 0.001, -0.070)
+[INFO] [1793807533.850763722] [autonomous_pick_place]: grasp complete; trajectory points=112
+[INFO] [1793807534.167376250] [autonomous_pick_place]: Grasp alignment in bluerov2/alpha5_m1_link: measured=(0.004, -0.002, 0.208) m; expected=(0.000, 0.000, 0.210) m; error=0.005 m
+[INFO] [1793807534.527369169] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(0.0035533296107348564, -0.002103806499130183, 0.2080193887821408)
+[INFO] [1793807534.536807048] [autonomous_pick_place]: Placement IK center error=0.0046 m
+[INFO] [1793807534.537475240] [autonomous_pick_place]: Planning place: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[INFO] [1793807559.003119772] [autonomous_pick_place]: place complete; trajectory points=135
+[ERROR] [1793807562.048347586] [autonomous_pick_place]: Pick-and-place mission stopped: Placement center outside release tolerance: error=0.008592363424563494; retaining attachment
+[ros2run]: Process exited with failure 1

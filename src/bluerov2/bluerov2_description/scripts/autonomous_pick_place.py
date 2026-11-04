@@ -451,6 +451,9 @@ class AutonomousPickPlace(Node):
         """Solve at the configured tip, then verify the actual attached center."""
         if len(point_offset) != 3 or not all(math.isfinite(v) for v in point_offset):
             raise ValueError("point_offset must contain three finite coordinates")
+        # Reserve error budget for trajectory tracking before the release gate.
+        solve_tolerance = self.position_tolerance * 0.25
+        joint_tolerance = min(self.ik_joint_tolerance, 0.002)
         goal = list(position)
         seed = copy.deepcopy(self.latest_joint_state)
         for attempt in range(4):
@@ -486,7 +489,7 @@ class AutonomousPickPlace(Node):
             p = pose.position
             center = (p.x + rotated[0], p.y + rotated[1], p.z + rotated[2])
             error = [position[i] - center[i] for i in range(3)]
-            if math.sqrt(sum(v*v for v in error)) <= self.position_tolerance:
+            if math.sqrt(sum(v*v for v in error)) <= solve_tolerance:
                 solution = dict(zip(result.solution.joint_state.name, result.solution.joint_state.position))
                 constraints = Constraints()
                 for suffix in ("b", "c", "d", "e"):
@@ -496,8 +499,8 @@ class AutonomousPickPlace(Node):
                     joint = JointConstraint()
                     joint.joint_name = name
                     joint.position = solution[name]
-                    joint.tolerance_above = self.ik_joint_tolerance
-                    joint.tolerance_below = self.ik_joint_tolerance
+                    joint.tolerance_above = joint_tolerance
+                    joint.tolerance_below = joint_tolerance
                     joint.weight = 1.0
                     constraints.joint_constraints.append(joint)
                 self.get_logger().info(f"Placement IK center error={math.dist(center, position):.4f} m")

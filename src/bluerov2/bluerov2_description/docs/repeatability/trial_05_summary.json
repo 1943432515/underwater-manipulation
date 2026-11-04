@@ -1,0 +1,33 @@
+{
+  "revision": "7294f4c",
+  "task_exit_code": 1,
+  "log_sha256": "5260aeacc4ca7b286d850bafca1e7f97365658746b9e34042f7e474e714deaaa",
+  "task_completion_logged": false,
+  "attached_then_detached": false,
+  "workflow_complete": false,
+  "note": "Workflow completion is distinct from placement accuracy, repeatability and frictional grasp proof.",
+  "grasp_error_m": [
+    0.005
+  ],
+  "placement_ik_error_m": [
+    0.0046
+  ],
+  "placement_estimated_error_m": [],
+  "truth_sample_count": 0,
+  "reset_target_world_xyz": [
+    1.54,
+    0.0,
+    -1.15
+  ],
+  "reset_arm_positions": [
+    0.0,
+    3.0,
+    -1.57,
+    0.01
+  ],
+  "failure_phase": "executed_placement_release_gate",
+  "release_gate_error_m": 0.008592363424563494,
+  "final_attached_object_ids": [
+    "carry_sphere_test"
+  ]
+}

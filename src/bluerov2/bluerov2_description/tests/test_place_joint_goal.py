@@ -32,6 +32,7 @@ def future(f,timeout,label):
 n.spin_future=future
 constraints=m.AutonomousPickPlace.point_goal_joint_constraints(n,'parent',[.55,.2,-.12],[0.,0.,.21])
 assert len(constraints.joint_constraints)==4
+assert all(c.tolerance_above <= .002 and c.tolerance_below <= .002 for c in constraints.joint_constraints)
 assert n.ik_client.call_async.call_count==2
 second=n.ik_client.call_async.call_args_list[1].args[0].ik_request.pose_stamped.pose.position
 assert abs(second.x-.53)<1e-9,second
