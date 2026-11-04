@@ -33,6 +33,7 @@ class AutonomousPickPlace(Node):
         super().__init__("autonomous_pick_place")
         self.set_parameters([Parameter("use_sim_time", value=True)])
         self.declare_parameter("planning_frame", "bluerov2/base_link")
+        self.declare_parameter("ik_group", "alpha5_grasp")
         self.declare_parameter("target_pose_topic", "/bluerov2/detected_object_pose")
         self.declare_parameter("target_id", "carry_sphere_test")
         self.declare_parameter("parent_link", "bluerov2/alpha5_m1_link")
@@ -468,7 +469,7 @@ class AutonomousPickPlace(Node):
             if not self.ik_client.wait_for_service(timeout_sec=8.0):
                 raise RuntimeError("MoveIt IK service is unavailable")
             ik = GetPositionIK.Request()
-            ik.ik_request.group_name = "alpha5"
+            ik.ik_request.group_name = self.get_parameter("ik_group").value
             ik.ik_request.ik_link_name = link_name
             ik.ik_request.pose_stamped.header.frame_id = self.planning_frame
             (ik.ik_request.pose_stamped.pose.position.x,

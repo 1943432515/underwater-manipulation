@@ -1,0 +1,222 @@
+{
+  "ik_fk_roundtrip": [
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "native",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.42476426269850137,
+        0.0016076560321892552,
+        -0.14800107207480204
+      ],
+      "fk_xyz": [
+        0.42476426269850137,
+        0.0016076560321892552,
+        -0.14800107207480204
+      ],
+      "position_error_m": 0.0
+    },
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "nominal",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.42476426269850137,
+        0.0016076560321892552,
+        -0.14800107207480204
+      ],
+      "fk_xyz": [
+        0.42476311822189217,
+        0.0008360773951141222,
+        -0.1479979445728678
+      ],
+      "position_error_m": 0.0007715858243162439
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "native",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.5630930482062101,
+        0.002991042334149688,
+        -0.16783275990770916
+      ],
+      "fk_xyz": [
+        0.5630930482062101,
+        0.002991042334149688,
+        -0.16783275990770916
+      ],
+      "position_error_m": 0.0
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "nominal",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.5630930482062101,
+        0.002991042334149688,
+        -0.16783275990770916
+      ],
+      "fk_xyz": [
+        0.5630930482062101,
+        0.002991042334149688,
+        -0.16783275990770916
+      ],
+      "position_error_m": 0.0
+    }
+  ],
+  "ik_fk_displaced_roundtrip": [
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "native",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.263,
+        0.05,
+        -0.029
+      ],
+      "fk_xyz": [
+        0.4064662975663648,
+        0.05330586738833276,
+        -0.18847316331164518
+      ],
+      "position_error_m": 0.21453483892648445
+    },
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "nominal",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.263,
+        0.05,
+        -0.029
+      ],
+      "fk_xyz": [
+        0.40687027966091993,
+        0.05195857958805827,
+        -0.18841105225656457
+      ],
+      "position_error_m": 0.21474258307391952
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "native",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.45,
+        0.05,
+        -0.05
+      ],
+      "fk_xyz": [
+        0.4499999900051397,
+        0.049999998566397835,
+        -0.05000002516149962
+      ],
+      "position_error_m": 2.711187030216037e-08
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "nominal",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.45,
+        0.05,
+        -0.05
+      ],
+      "fk_xyz": [
+        0.44999999857958983,
+        0.04999999884299561,
+        -0.049999999517091324
+      ],
+      "position_error_m": 1.8945777990395726e-09
+    }
+  ],
+  "ik_fk_dedicated_chain_roundtrip": [
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "native",
+      "ik_code": -31
+    },
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "nominal",
+      "ik_code": -31
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "native",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.45,
+        0.05,
+        -0.05
+      ],
+      "fk_xyz": [
+        0.4499999997557115,
+        0.04999999983799192,
+        -0.04999999990398203
+      ],
+      "position_error_m": 3.0845251945561746e-10
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "nominal",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.45,
+        0.05,
+        -0.05
+      ],
+      "fk_xyz": [
+        0.44999171522646586,
+        0.04999981008340845,
+        -0.04999614315583117
+      ],
+      "position_error_m": 9.140502599233285e-06
+    }
+  ],
+  "ik_fk_dedicated_chain_no_collision": [
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "native",
+      "ik_code": -31
+    },
+    {
+      "link": "bluerov2/alpha5_m1_link",
+      "orientation": "nominal",
+      "ik_code": -31
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "native",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.45,
+        0.05,
+        -0.05
+      ],
+      "fk_xyz": [
+        0.4499988865002679,
+        0.04999972195281715,
+        -0.049999512905569185
+      ],
+      "position_error_m": 1.2467769944070167e-06
+    },
+    {
+      "link": "bluerov2/alpha5_tcp",
+      "orientation": "nominal",
+      "ik_code": 1,
+      "requested_xyz": [
+        0.45,
+        0.05,
+        -0.05
+      ],
+      "fk_xyz": [
+        0.4499999965676928,
+        0.04999999746786757,
+        -0.04999999873803023
+      ],
+      "position_error_m": 4.448032733250827e-09
+    }
+  ]
+}
