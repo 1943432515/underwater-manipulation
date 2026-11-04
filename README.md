@@ -63,6 +63,8 @@
 
 ## 重复与位置变化评估
 
-已记录六轮完整流程尝试（含失败），条件、版本与误差见 `src/bluerov2/bluerov2_description/docs/repeatability/README.md` 和 `trials.csv`。三种目标横向位置在不同迭代版本中分别完成过流程，尚未证明最终版本的稳定成功率。
+前六轮完整流程尝试（含失败）已记录，条件、版本与误差见 `src/bluerov2/bluerov2_description/docs/repeatability/README.md` 和 `trials.csv`。三种目标横向位置在不同迭代版本中分别完成过流程，尚未证明最终版本的稳定成功率。
 
 复位现会确认 Gazebo 实体消失/重建、新真值及新视觉输入；请使 `GZ_PARTITION` 与当前仿真一致。目标坐标可用 `--ros-args -p target_world_xyz:="[1.54, 0.00, -1.15]"` 指定。放置 IK 采用较小误差预算，实际释放仍由原 6 mm 估计球心门槛约束。
+
+同版本冻结批次第 7/8/9 轮在三个横向位置均完成流程，真实释放误差分别约 8.5、15.8、2.9 mm；原始真值、日志、哈希核验与耗时见 `src/bluerov2/bluerov2_description/docs/frozen_batch_01/README.md`。每个位置在本批次只有一次试验，不代表长期成功概率。
