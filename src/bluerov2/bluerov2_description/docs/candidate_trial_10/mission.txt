@@ -1,0 +1,12 @@
+[INFO] [1793819596.242107497] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793819596.245557458] [autonomous_pick_place]: Target in bluerov2/base_link: (0.557, 0.101, -0.069)
+[INFO] [1793819596.253620161] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_grasp_center -> (0.478, 0.101, -0.058)
+[INFO] [1793819685.128522795] [autonomous_pick_place]: pregrasp complete; trajectory points=401
+[INFO] [1793819685.134531339] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_grasp_center -> (0.557, 0.101, -0.069)
+[INFO] [1793819713.898182368] [autonomous_pick_place]: grasp complete; trajectory points=129
+[INFO] [1793819714.343554902] [autonomous_pick_place]: Grasp alignment in bluerov2/alpha5_m1_link: measured=(-0.047, -0.088, 0.223) m; expected=(0.000, 0.000, 0.210) m; error=0.101 m
+[WARN] [1793819714.344023683] [autonomous_pick_place]: Grasp alignment error is 0.101 m; applying 0.50 position step (1/3)
+[INFO] [1793819714.347476745] [autonomous_pick_place]: Planning grasp_alignment_1: bluerov2/alpha5_grasp_center -> (0.546, 0.152, -0.066)
+[INFO] [1793819724.620734501] [autonomous_pick_place]: grasp_alignment_1 complete; trajectory points=44
+[ERROR] [1793819729.622339106] [autonomous_pick_place]: Pick-and-place mission stopped: No target image captured after the grasp motion arrived; refusing to attach
+[ros2run]: Process exited with failure 1

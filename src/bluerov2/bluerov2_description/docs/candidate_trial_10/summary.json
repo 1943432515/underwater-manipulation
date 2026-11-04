@@ -1,0 +1,51 @@
+{
+  "revision": "ee8ab0c",
+  "task_exit_code": 1,
+  "log_sha256": "e1bbf71e3bd9d4b9272d6d0dc2ab32080decf63211c2e594ba555962ef491cab",
+  "task_completion_logged": false,
+  "attached_then_detached": false,
+  "workflow_complete": false,
+  "note": "Workflow completion is distinct from placement accuracy, repeatability and frictional grasp proof.",
+  "grasp_error_m": [
+    0.101
+  ],
+  "placement_ik_error_m": [],
+  "placement_estimated_error_m": [],
+  "truth_sample_count": 0,
+  "projection_model": "sphere_conic",
+  "sphere_radius_margin_px": 0.5,
+  "sphere_projection_scale": 1.0,
+  "initial_target_world_xyz": [
+    1.54,
+    0.1,
+    -1.15
+  ],
+  "final_attached_object_ids": [],
+  "post_failure_target_world_xyz": [
+    1.2712810117349738,
+    0.5028577116511436,
+    -1.0559108612737724
+  ],
+  "post_failure_target_displacement_m": 0.4933122707953032,
+  "post_failure_base_pose": {
+    "position": {
+      "x": 1.000028949181448,
+      "y": -6.27277099040879e-06,
+      "z": -0.999992815040464
+    },
+    "orientation": {
+      "x": -0.0070548983963026534,
+      "y": 0.06929924681307906,
+      "z": 9.125283786023469e-07,
+      "w": 0.9975709713092724
+    }
+  },
+  "post_failure_target_source_header": {
+    "stamp": {
+      "sec": 10774,
+      "nanosec": 501000000
+    },
+    "frame_id": "ocean"
+  },
+  "failure_phase": "fresh_detection_missing_after_first_alignment_correction"
+}
