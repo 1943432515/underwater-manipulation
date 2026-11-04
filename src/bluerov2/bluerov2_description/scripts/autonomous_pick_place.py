@@ -447,6 +447,85 @@ class AutonomousPickPlace(Node):
         if not result.valid:
             raise RuntimeError("Requested wrist roll is not a valid collision-free state")
 
+    def point_goal_joint_constraints(self, link_name, position, point_offset):
+        """Solve at the configured tip, then verify the actual attached center."""
+        if len(point_offset) != 3 or not all(math.isfinite(v) for v in point_offset):
+            raise ValueError("point_offset must contain three finite coordinates")
+        goal = list(position)
+        seed = copy.deepcopy(self.latest_joint_state)
+        for attempt in range(4):
+            if not self.ik_client.wait_for_service(timeout_sec=8.0):
+                raise RuntimeError("Placement IK service unavailable")
+            request = GetPositionIK.Request()
+            ik = request.ik_request
+            ik.group_name = self.get_parameter("ik_group").value
+            ik.ik_link_name = self.grasp_center_link
+            ik.robot_state.joint_state = copy.deepcopy(seed)
+            ik.robot_state.is_diff = True
+            self.apply_wrist_roll_seed(ik)
+            ik.avoid_collisions = True
+            ik.timeout.nanosec = 800_000_000
+            ik.pose_stamped.header.frame_id = self.planning_frame
+            ik.pose_stamped.pose.orientation.w = 1.0
+            p = ik.pose_stamped.pose.position
+            p.x, p.y, p.z = goal
+            result = self.spin_future(self.ik_client.call_async(request), 8.0, "placement IK")
+            if result.error_code.val != 1:
+                raise RuntimeError(f"Placement IK failed: {result.error_code.val}")
+            self.enforce_wrist_roll(result.solution, self.grasp_center_link, goal)
+            fk = GetPositionFK.Request()
+            fk.header.frame_id = self.planning_frame
+            fk.fk_link_names = [link_name]
+            fk.robot_state = copy.deepcopy(result.solution)
+            actual = self.spin_future(self.fk_client.call_async(fk), 8.0, "attached center FK")
+            if actual.error_code.val != 1 or len(actual.pose_stamped) != 1:
+                raise RuntimeError("Attached-center FK failed")
+            pose = actual.pose_stamped[0].pose
+            q = pose.orientation
+            rotated = self.rotate_vector_xyzw((q.x, q.y, q.z, q.w), point_offset)
+            p = pose.position
+            center = (p.x + rotated[0], p.y + rotated[1], p.z + rotated[2])
+            error = [position[i] - center[i] for i in range(3)]
+            if math.sqrt(sum(v*v for v in error)) <= self.position_tolerance:
+                solution = dict(zip(result.solution.joint_state.name, result.solution.joint_state.position))
+                constraints = Constraints()
+                for suffix in ("b", "c", "d", "e"):
+                    name = "bluerov2/alpha5_axis_" + suffix
+                    if name not in solution:
+                        raise RuntimeError(f"Placement IK omitted {name}")
+                    joint = JointConstraint()
+                    joint.joint_name = name
+                    joint.position = solution[name]
+                    joint.tolerance_above = self.ik_joint_tolerance
+                    joint.tolerance_below = self.ik_joint_tolerance
+                    joint.weight = 1.0
+                    constraints.joint_constraints.append(joint)
+                self.get_logger().info(f"Placement IK center error={math.dist(center, position):.4f} m")
+                return constraints
+            goal = [goal[i] + error[i] for i in range(3)]
+            seed = copy.deepcopy(result.solution.joint_state)
+        raise RuntimeError("Could not align attached center with placement goal")
+
+    def verify_placement_center(self, link_name, point_offset, timeout=3.0):
+        deadline = time.monotonic() + timeout
+        last_error = None
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            try:
+                tf = self.tf_buffer.lookup_transform(
+                    self.planning_frame, link_name, rclpy.time.Time()
+                ).transform
+            except TransformException:
+                continue
+            q, p = tf.rotation, tf.translation
+            rotated = self.rotate_vector_xyzw((q.x, q.y, q.z, q.w), point_offset)
+            center = (p.x + rotated[0], p.y + rotated[1], p.z + rotated[2])
+            last_error = math.dist(center, self.place_position)
+            if math.isfinite(last_error) and last_error <= self.position_tolerance:
+                self.get_logger().info(f"Executed placement center error={last_error:.4f} m")
+                return
+        raise RuntimeError(f"Placement center outside release tolerance: error={last_error}; retaining attachment")
+
     def move_to(self, label, link_name, position, orientation=None, point_offset=None):
         if point_offset is not None and orientation is not None:
             raise ValueError("Offset point goals currently require position-only planning")
@@ -467,7 +546,11 @@ class AutonomousPickPlace(Node):
         request.request.workspace_parameters.max_corner.x = 1.0
         request.request.workspace_parameters.max_corner.y = 1.0
         request.request.workspace_parameters.max_corner.z = 1.0
-        if orientation is not None:
+        if point_offset is not None:
+            request.request.goal_constraints = [
+                self.point_goal_joint_constraints(link_name, position, point_offset)
+            ]
+        elif orientation is not None:
             if not self.ik_client.wait_for_service(timeout_sec=8.0):
                 raise RuntimeError("MoveIt IK service is unavailable")
             ik = GetPositionIK.Request()
@@ -696,6 +779,7 @@ class AutonomousPickPlace(Node):
         self.send_grasp_command("attach")
         place_link, place_offset = self.attached_center_offset()
         self.move_to("place", place_link, self.place_position, point_offset=place_offset)
+        self.verify_placement_center(place_link, place_offset)
         # Open while the target is still fixed to the gripper so the fingers
         # cannot knock it away after detachment.
         self.set_jaw_angle(self.jaw_open_angle)
