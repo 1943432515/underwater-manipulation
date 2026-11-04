@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import time
+from sphere_projection import sphere_center_from_pixel_circle
 import cv2
 import numpy as np
 import rclpy
@@ -60,16 +61,23 @@ try:
         xyz=[float(xy[0]),float(xy[1]),float(z)]
         results.append({'method':name,'camera_xyz_m':xyz,'error_m':math.dist(xyz,[actual.x,actual.y,actual.z])})
     record('existing_circle_scale_0.99',fx*.03*.99/(2*radpx))
+    _,_,width,height=cv2.boundingRect(contour)
+    box_diameter=.5*(width+height)
+    if box_diameter>=45 and len(contour)>=5:
+        try: legacy_diameter=float(np.mean(cv2.fitEllipse(contour)[1]))
+        except cv2.error: legacy_diameter=box_diameter
+    else: legacy_diameter=2*radpx
+    record('legacy_adaptive_scale_0.99',fx*.03*.99/legacy_diameter)
     A=1+a*a+float(c@c)
     z=radius*math.sqrt((A+math.sqrt(A*A-4*a*a*float(c@c)))/(2*a*a))
     record('sphere_conic_major_scale_1',z,True)
     record('sphere_conic_major_scale_0.99',z*.99,True)
     for margin in [0.,.5]:
-        candidate_a=(radpx+margin)/fx
-        candidate_A=1+candidate_a*candidate_a+float(c@c)
-        candidate_z=radius*math.sqrt((candidate_A+math.sqrt(candidate_A*candidate_A-4*candidate_a*candidate_a*float(c@c)))/(2*candidate_a*candidate_a))
-        record(f'pixel_circle_conic_margin_{margin}_scale_1',candidate_z,True)
-        record(f'pixel_circle_conic_margin_{margin}_scale_0.99',candidate_z*.99,True)
+        for scale in [1.,.99]:
+            xyz=sphere_center_from_pixel_circle(u,v,radpx,fx,fy,cx,cy,radius,margin,scale)
+            label='1' if scale==1. else '0.99'
+            results.append({'method':f'pixel_circle_conic_margin_{margin}_scale_{label}',
+                            'camera_xyz_m':xyz,'error_m':math.dist(xyz,[actual.x,actual.y,actual.z])})
     if axes:
         minor=min(axes)/2
         record('sphere_conic_minor_scale_1',radius*math.sqrt(1+1/(minor*minor)),True)
