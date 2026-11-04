@@ -1,0 +1,71 @@
+{
+  "robot_revision": "237be19",
+  "robot_files_sha256": {
+    "scripts/autonomous_pick_place.py": "c7f2e8361f5d4bc3a6889d9d08c830a0147c56ace648de893b50bc6794e31a47",
+    "scripts/reset_pick_place_trial.py": "0595b8e64b42d08a47387ce7492222289394fd488ed856294b9243c7b627bee5",
+    "scripts/record_pick_place_truth.py": "b6289eeb9c2f2cd02a2014e09e0222619577d77c3982d3d7223dcbd6d0f5ac5b",
+    "scripts/target_scene_object.py": "676f80f83bfc48d8ec0f0d2bc9144bf9b6ced242f044cad8502101444370d5c6",
+    "scripts/grasp_manager.py": "65142a3420aa192e0bbe551020fe4670e830a138a84e12a01b3247db4df973c2",
+    "scripts/pose_hold_publisher.py": "b5bc608014909b2d834083d99d30f7c624237b76f8a48acbd1c6cc4ad76454fe",
+    "urdf/bluerov2.xacro": "cd8badcde8ab25061f4cb3e3c3e75b263ba16c7bf83d4cfb5cb6fa17e3daa319",
+    "config/moveit/bluerov2.srdf": "6fe91878e26cbf6558ced6c710567f639294c49e26bf07ff1b84cc081f88615a",
+    "config/moveit/kinematics.yaml": "b5020fa69713f7b864a68a3f2e811e8ca43fde35de7875f86b7a40c3a24d7546"
+  },
+  "ros_domain_id": "167",
+  "gz_partition": "jtc_verify_20261104c",
+  "status": "completed",
+  "trials": [
+    {
+      "trial": 7,
+      "target_world_xyz": [
+        1.54,
+        0.05,
+        -1.15
+      ],
+      "status": "workflow_completed",
+      "phase": "done",
+      "reset_exit_code": 0,
+      "mission_exit_code": 0,
+      "mission_wall_s": 171.56313625499934,
+      "observer_exit_code": 0,
+      "audit_exit_code": 0,
+      "first_error_m": 0.008473083183085244,
+      "two_second_error_m": 0.008845675242297592
+    },
+    {
+      "trial": 8,
+      "target_world_xyz": [
+        1.54,
+        0.1,
+        -1.15
+      ],
+      "status": "workflow_completed",
+      "phase": "done",
+      "reset_exit_code": 0,
+      "mission_exit_code": 0,
+      "mission_wall_s": 180.4635937569983,
+      "observer_exit_code": 0,
+      "audit_exit_code": 0,
+      "first_error_m": 0.01582548590130368,
+      "two_second_error_m": 0.01626900036229523
+    },
+    {
+      "trial": 9,
+      "target_world_xyz": [
+        1.54,
+        0.0,
+        -1.15
+      ],
+      "status": "workflow_completed",
+      "phase": "done",
+      "reset_exit_code": 0,
+      "mission_exit_code": 0,
+      "mission_wall_s": 171.546298311001,
+      "observer_exit_code": 0,
+      "audit_exit_code": 0,
+      "first_error_m": 0.0028820674943549375,
+      "two_second_error_m": 0.0034306056930094586
+    }
+  ],
+  "note": "Same ongoing world; model and sensor source timestamps are not available in the truth Pose topics."
+}
