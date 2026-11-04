@@ -1,0 +1,19 @@
+{
+  "contacts.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_records.zip": "400aaac12bd1dabba17d5b3aef900fbbd6658e1a20665e882fc5f88048c9c1af",
+  "README.md": "136a03165cd039ebbc9ed46b16ab930a87defe763aafa2d384c78fc2a018e0a8",
+  "run.json": "e7fadc381296ee85a105381fc4a24909a9784647f62d0aa199147b7b720e6ee6",
+  "service_logs.zip": "cc2ef5a3a295deb416356d1c70043894ab763f696f943a4a9d9b64bb8462f572",
+  "approach_failure_analysis.json": "341c137a6e1d59eb5f7af515d5ca74156accf30d2411a6c444fbe8114a22f6eb",
+  "cleanup_scene_snapshot.json": "bc1c3a9c2bf21ebce78a164883f86e064ce6188bba8090b31257b614408208c1",
+  "approach.txt": "da5180127d11eae1f53e295f8bea515a9429c2e71ab5494694092ff669a88188",
+  "analyze_physical_trial03_images.py": "eb8cad2c6a66279159fbf6efec31c7a3b41c60e9aa05ab9fe14168764b5ab98b",
+  "observer.txt": "f5cb34466d7072fb69960567848906c6e2b15a13a651f7e2841e85f703226b51",
+  "last_orange_fragment.png": "7f3242078bdf27eb6e5599d0c62a7de1b5e4060ee0299ad81613483068737391",
+  "mission.txt": "7c92f83cfaac224c4777d3e9e60e34a6ee4c97b083773fa536c75c5159b4d2b2",
+  "run_physical_trial03.py": "72b289b7e58cf3f8a3c2db93703aa9e6a67e2f7c64fa25a32c97f82766f6a77d",
+  "reset.txt": "6052003d767aaa16cc6a04bfeab6efd00ebcdac59847adc9719c67008db90e68",
+  "image_visibility.json": "e29c5dbf9c7c9ad812b6d8e0d396c3c03b8c443efc1fde68799d7f59a719401c",
+  "analyze_physical_trial03.py": "a3f7924116d155aad2b4f9602a2b8ead297a93cd8cafa6b624ad54df5165955f",
+  "last_frame_occluded.png": "fd68820d5d589edba8392e9b3fc9eb9afe92307eeaea19296c13d09204834f2f"
+}

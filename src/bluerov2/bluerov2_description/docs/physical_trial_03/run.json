@@ -1,0 +1,16 @@
+{
+  "revision": "a8231da",
+  "transport_mode": "physical_contact",
+  "ROS_DOMAIN_ID": 168,
+  "GZ_PARTITION": "candidate_clean_repro",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "status": "failed",
+  "phase": "mission",
+  "reset_exit_code": 0,
+  "mission_exit_code": 1,
+  "failure": "Physical mission failed; preserve current state"
+}

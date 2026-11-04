@@ -1,0 +1,12 @@
+{
+  "frames": 355,
+  "last_frame": {
+    "file": "00354_1215450000000.png",
+    "orange_pixels": 0
+  },
+  "last_frame_with_30_orange_pixels": {
+    "file": "00314_1207250000000.png",
+    "orange_pixels": 289
+  },
+  "note": "HSV color visibility diagnostic only; not the full detector shape/depth acceptance test."
+}

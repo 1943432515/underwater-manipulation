@@ -1,0 +1,14 @@
+{
+  "allowed_target_touch": {
+    "bluerov2/alpha5_m1_link": true,
+    "bluerov2/alpha5_rs1_124_link": true,
+    "bluerov2/alpha5_rs1_130_link": true,
+    "bluerov2/alpha5_rs1_139_link": true,
+    "bluerov2/alpha5_tcp": true
+  },
+  "attached_ids": [],
+  "world_ids": [
+    "carry_sphere_test"
+  ],
+  "note": "Snapshot actually obtained after task failure and unloaded-scene recovery. True target/gripper permissions are restored legacy defaults; this does not represent the earlier strict approach."
+}
