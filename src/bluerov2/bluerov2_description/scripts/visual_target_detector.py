@@ -6,6 +6,7 @@ import math
 import cv2
 import numpy as np
 import rclpy
+from sphere_projection import sphere_center_from_pixel_circle
 from cv_bridge import CvBridge
 from geometry_msgs.msg import PoseStamped
 from rclpy.node import Node
@@ -23,6 +24,9 @@ class VisualTargetDetector(Node):
         # Calibrated against the simulated 30 mm sphere at 0.30, 0.50 and
         # 0.60 m camera depth. Set to 1.0 for a different camera/target.
         self.declare_parameter("depth_scale", 0.99)
+        self.declare_parameter("projection_model", "legacy")
+        self.declare_parameter("sphere_radius_margin_px", 0.5)
+        self.declare_parameter("sphere_projection_scale", 1.0)
         self.declare_parameter("diameter_switch_px", 45.0)
         self.declare_parameter("min_area_px", 30.0)
         self.declare_parameter("min_diameter_px", 4.0)
@@ -39,6 +43,14 @@ class VisualTargetDetector(Node):
         self.diameter_switch_px = float(self.get_parameter("diameter_switch_px").value)
         if not math.isfinite(self.diameter_switch_px) or self.diameter_switch_px <= 0.0:
             raise ValueError("diameter_switch_px must be positive and finite")
+        self.projection_model = self.get_parameter("projection_model").value
+        if self.projection_model not in ("legacy", "sphere_conic"):
+            raise ValueError("projection_model must be legacy or sphere_conic")
+        self.sphere_radius_margin_px = float(self.get_parameter("sphere_radius_margin_px").value)
+        self.sphere_projection_scale = float(self.get_parameter("sphere_projection_scale").value)
+        if (not math.isfinite(self.sphere_radius_margin_px) or self.sphere_radius_margin_px < 0
+                or not math.isfinite(self.sphere_projection_scale) or self.sphere_projection_scale <= 0):
+            raise ValueError("Invalid sphere projection margin or scale")
         self.camera_info = None
         self.latest_detection = None
         self.last_log_time = self.get_clock().now()
@@ -107,6 +119,7 @@ class VisualTargetDetector(Node):
                 moments["m10"] / moments["m00"],
                 moments["m01"] / moments["m00"],
             )
+            _, circle_radius_px = cv2.minEnclosingCircle(contour)
             box_diameter_px = 0.5 * (width + height)
             if box_diameter_px >= self.diameter_switch_px and len(contour) >= 5:
                 # Ellipse fitting is less sensitive to extreme contour pixels
@@ -118,13 +131,12 @@ class VisualTargetDetector(Node):
             else:
                 # The enclosing circle recovers subpixel radius better on
                 # medium and small blobs where the bounding box is quantized.
-                _, radius_px = cv2.minEnclosingCircle(contour)
-                diameter_px = 2.0 * float(radius_px)
-            candidates.append((area, center, diameter_px))
+                diameter_px = 2.0 * float(circle_radius_px)
+            candidates.append((area, center, diameter_px, circle_radius_px))
         if not candidates:
             self.latest_detection = None
             return
-        _, (u, v), diameter_px = max(candidates, key=lambda item: item[0])
+        _, (u, v), diameter_px, circle_radius_px = max(candidates, key=lambda item: item[0])
         if not float(self.get_parameter("min_diameter_px").value) <= diameter_px <= float(
             self.get_parameter("max_diameter_px").value
         ):
@@ -134,16 +146,27 @@ class VisualTargetDetector(Node):
         cx, cy = self.camera_info.k[2], self.camera_info.k[5]
         if fx <= 0.0 or fy <= 0.0:
             return
-        depth = (
-            fx * float(self.get_parameter("sphere_diameter").value)
-            * self.depth_scale / diameter_px
-        )
+        if self.projection_model == "sphere_conic":
+            try:
+                xyz = sphere_center_from_pixel_circle(
+                    u, v, circle_radius_px, fx, fy, cx, cy,
+                    float(self.get_parameter("sphere_diameter").value) / 2.0,
+                    self.sphere_radius_margin_px, self.sphere_projection_scale,
+                )
+            except ValueError as exc:
+                self.latest_detection = None
+                self.get_logger().warning(f"Sphere projection rejected: {exc}")
+                return
+        else:
+            depth = (
+                fx * float(self.get_parameter("sphere_diameter").value)
+                * self.depth_scale / diameter_px
+            )
+            xyz = ((u - cx) * depth / fx, (v - cy) * depth / fy, depth)
         pose = PoseStamped()
         pose.header = msg.header
         pose.header.frame_id = self.camera_info.header.frame_id or msg.header.frame_id
-        pose.pose.position.x = (u - cx) * depth / fx
-        pose.pose.position.y = (v - cy) * depth / fy
-        pose.pose.position.z = depth
+        pose.pose.position.x, pose.pose.position.y, pose.pose.position.z = xyz
         pose.pose.orientation.w = 1.0
         self.latest_detection = pose
 

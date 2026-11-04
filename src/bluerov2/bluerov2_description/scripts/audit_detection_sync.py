@@ -17,6 +17,7 @@ from tf2_ros import Buffer,TransformListener,TransformException
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',required=True)
+parser.add_argument('--detection-topic',default='/bluerov2/detected_object_pose')
 parser.add_argument('--seconds',type=float,default=5.)
 parser.add_argument('--max-pair-dt',type=float,default=.005)
 args=parser.parse_args()
@@ -77,13 +78,13 @@ def process():
                         'estimate_world_m':estimate,'truth_world_m':actual,
                         'position_error_m':math.dist(estimate,actual)})
 subs=[n.create_subscription(PoseStamped,'/bluerov2/target_pose_gt_stamped',on_truth,qos_profile_sensor_data),
-      n.create_subscription(PoseStamped,'/bluerov2/detected_object_pose',on_detection,10)]
+      n.create_subscription(PoseStamped,args.detection_topic,on_detection,10)]
 timer=n.create_timer(.05,process)
 try:
     deadline=time.monotonic()+args.seconds
     while rclpy.ok() and time.monotonic()<deadline: rclpy.spin_once(n,timeout_sec=.05)
     process()
-    result={'counts':counts,'sample_count':len(samples),'max_allowed_pair_dt_s':args.max_pair_dt,
+    result={'detection_topic':args.detection_topic,'counts':counts,'sample_count':len(samples),'max_allowed_pair_dt_s':args.max_pair_dt,
             'note':'Truth header ocean is Gazebo world ocean; coordinates mapped to TF world. Estimate uses image-capture-time TF. Nearest source timestamps, not reception pairing.',
             'samples':samples}
     if samples:

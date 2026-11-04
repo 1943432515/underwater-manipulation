@@ -1,0 +1,419 @@
+{
+  "detection_topic": "/bluerov2/detected_object_pose",
+  "counts": {
+    "detections": 32,
+    "duplicate_stamps": 4,
+    "truth_frame_rejected": 0,
+    "unpaired": 3,
+    "tf_unavailable": 0
+  },
+  "sample_count": 25,
+  "max_allowed_pair_dt_s": 0.005,
+  "note": "Truth header ocean is Gazebo world ocean; coordinates mapped to TF world. Estimate uses image-capture-time TF. Nearest source timestamps, not reception pairing.",
+  "samples": [
+    {
+      "image_stamp_ns": 10306400000000,
+      "truth_stamp_ns": 10306400000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344494705298871,
+        0.07393331346038491,
+        -1.148219157729794
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508202080168537
+      ],
+      "position_error_m": 0.006221869507487291
+    },
+    {
+      "image_stamp_ns": 10306550000000,
+      "truth_stamp_ns": 10306550000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344507960733655,
+        0.07393266096743445,
+        -1.14821904378694
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508212144973258
+      ],
+      "position_error_m": 0.006221267494313638
+    },
+    {
+      "image_stamp_ns": 10306600000000,
+      "truth_stamp_ns": 10306600000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344495571233473,
+        0.07393157518762085,
+        -1.1482194211008627
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508212144973258
+      ],
+      "position_error_m": 0.006222401191225944
+    },
+    {
+      "image_stamp_ns": 10307000000000,
+      "truth_stamp_ns": 10307000000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344742633845642,
+        0.07393662852090646,
+        -1.1482350628619669
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508252301800965
+      ],
+      "position_error_m": 0.006194634031290635
+    },
+    {
+      "image_stamp_ns": 10307150000000,
+      "truth_stamp_ns": 10307150000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344754296975588,
+        0.07393666243943176,
+        -1.1482372158847465
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508262315260187
+      ],
+      "position_error_m": 0.006193106311462932
+    },
+    {
+      "image_stamp_ns": 10307200000000,
+      "truth_stamp_ns": 10307200000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344763452197125,
+        0.07393582853304506,
+        -1.1482371697375486
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508262315260187
+      ],
+      "position_error_m": 0.006192452178853681
+    },
+    {
+      "image_stamp_ns": 10307350000000,
+      "truth_stamp_ns": 10307350000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4345257841000758,
+        0.07395365771069802,
+        -1.148260160397408
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.150827233479096
+      ],
+      "position_error_m": 0.0061361010513265824
+    },
+    {
+      "image_stamp_ns": 10307400000000,
+      "truth_stamp_ns": 10307400000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.434526844310648,
+        0.0739532517088601,
+        -1.148260155607734
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508282360393287
+      ],
+      "position_error_m": 0.00613564603672904
+    },
+    {
+      "image_stamp_ns": 10307450000000,
+      "truth_stamp_ns": 10307450000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4345259449177412,
+        0.07395397982883532,
+        -1.1482590138024262
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508282360393287
+      ],
+      "position_error_m": 0.006136802110601271
+    },
+    {
+      "image_stamp_ns": 10307600000000,
+      "truth_stamp_ns": 10307600000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4345273699805778,
+        0.07395503315280137,
+        -1.148260698713895
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508292392067168
+      ],
+      "position_error_m": 0.006135066039130239
+    },
+    {
+      "image_stamp_ns": 10307700000000,
+      "truth_stamp_ns": 10307700000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4345295172133474,
+        0.07395394280728496,
+        -1.1482605311215177
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.15083024298126
+      ],
+      "position_error_m": 0.006133827240116293
+    },
+    {
+      "image_stamp_ns": 10307800000000,
+      "truth_stamp_ns": 10307800000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344879821078418,
+        0.07394413453759889,
+        -1.148249779738527
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508312473629587
+      ],
+      "position_error_m": 0.006177472639692765
+    },
+    {
+      "image_stamp_ns": 10308000000000,
+      "truth_stamp_ns": 10308000000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.434488876884512,
+        0.07394359766634685,
+        -1.1482495903571608
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508332579478222
+      ],
+      "position_error_m": 0.006177685821053583
+    },
+    {
+      "image_stamp_ns": 10308200000000,
+      "truth_stamp_ns": 10308200000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344879930873766,
+        0.0739454341536751,
+        -1.1482490309617701
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.150834264150987
+      ],
+      "position_error_m": 0.006178815418158302
+    },
+    {
+      "image_stamp_ns": 10308350000000,
+      "truth_stamp_ns": 10308350000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.434418757166228,
+        0.07393010783414135,
+        -1.1482197504231433
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508362783787824
+      ],
+      "position_error_m": 0.006256289583989752
+    },
+    {
+      "image_stamp_ns": 10308400000000,
+      "truth_stamp_ns": 10308400000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344870720490583,
+        0.07394826074300882,
+        -1.1482485595609793
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508362783787824
+      ],
+      "position_error_m": 0.006180195687596163
+    },
+    {
+      "image_stamp_ns": 10308500000000,
+      "truth_stamp_ns": 10308500000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344696540320567,
+        0.07393975680087095,
+        -1.1482394870798112
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508372864034129
+      ],
+      "position_error_m": 0.006201403348609952
+    },
+    {
+      "image_stamp_ns": 10308600000000,
+      "truth_stamp_ns": 10308600000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344863650661954,
+        0.07394666470866745,
+        -1.1482503160733977
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508382867652571
+      ],
+      "position_error_m": 0.006181203581921544
+    },
+    {
+      "image_stamp_ns": 10308700000000,
+      "truth_stamp_ns": 10308700000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.434486441216449,
+        0.07394864372900706,
+        -1.1482477389029542
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508382867652571
+      ],
+      "position_error_m": 0.006181878249780519
+    },
+    {
+      "image_stamp_ns": 10308800000000,
+      "truth_stamp_ns": 10308800000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344235980412274,
+        0.07392533669768099,
+        -1.148214367247331
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.150839287724344
+      ],
+      "position_error_m": 0.006256306220909856
+    },
+    {
+      "image_stamp_ns": 10308900000000,
+      "truth_stamp_ns": 10308900000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4343644468401702,
+        0.07391323887392615,
+        -1.1481955101905885
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.150840289280674
+      ],
+      "position_error_m": 0.006319443456331085
+    },
+    {
+      "image_stamp_ns": 10309000000000,
+      "truth_stamp_ns": 10309000000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344119283680585,
+        0.07393096015226006,
+        -1.1482205353783734
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508412914342463
+      ],
+      "position_error_m": 0.006264004554927984
+    },
+    {
+      "image_stamp_ns": 10309100000000,
+      "truth_stamp_ns": 10309100000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4344112592886717,
+        0.07393065907693802,
+        -1.1482192892008076
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508422941850616
+      ],
+      "position_error_m": 0.00626559397787738
+    },
+    {
+      "image_stamp_ns": 10309200000000,
+      "truth_stamp_ns": 10309200000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.4343625269264288,
+        0.07391265446229264,
+        -1.148197600245396
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508432975331195
+      ],
+      "position_error_m": 0.006321640381410438
+    },
+    {
+      "image_stamp_ns": 10309400000000,
+      "truth_stamp_ns": 10309400000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.434399938685442,
+        0.0739270633255877,
+        -1.148217020301062
+      ],
+      "truth_world_m": [
+        1.44,
+        0.075,
+        -1.1508443014784202
+      ],
+      "position_error_m": 0.006278095747836916
+    }
+  ],
+  "median_error_m": 0.006193106311462932,
+  "mean_error_m": 0.006206528074505352,
+  "max_error_m": 0.006321640381410438,
+  "max_observed_pair_dt_s": 0.0
+}

@@ -1,0 +1,67 @@
+{
+  "detection_topic": "/bluerov2/detected_object_pose",
+  "counts": {
+    "detections": 28,
+    "duplicate_stamps": 4,
+    "truth_frame_rejected": 0,
+    "unpaired": 2,
+    "tf_unavailable": 15
+  },
+  "sample_count": 3,
+  "max_allowed_pair_dt_s": 0.005,
+  "note": "Truth header ocean is Gazebo world ocean; coordinates mapped to TF world. Estimate uses image-capture-time TF. Nearest source timestamps, not reception pairing.",
+  "samples": [
+    {
+      "image_stamp_ns": 10384200000000,
+      "truth_stamp_ns": 10384200000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.5265339929850998,
+        0.09682897423473176,
+        -1.1451818005751557
+      ],
+      "truth_world_m": [
+        1.54,
+        0.1,
+        -1.1500020004493186
+      ],
+      "position_error_m": 0.014650019664021465
+    },
+    {
+      "image_stamp_ns": 10384350000000,
+      "truth_stamp_ns": 10384350000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.5265295166024546,
+        0.09682685469996077,
+        -1.1451810892641836
+      ],
+      "truth_world_m": [
+        1.54,
+        0.1,
+        -1.1500020004493186
+      ],
+      "position_error_m": 0.01465482714717806
+    },
+    {
+      "image_stamp_ns": 10384400000000,
+      "truth_stamp_ns": 10384400000000,
+      "truth_minus_image_s": 0.0,
+      "estimate_world_m": [
+        1.5265315775939017,
+        0.096826315904493,
+        -1.1451811478498506
+      ],
+      "truth_world_m": [
+        1.54,
+        0.1,
+        -1.1500020004493186
+      ],
+      "position_error_m": 0.014653030151916133
+    }
+  ],
+  "median_error_m": 0.014653030151916133,
+  "mean_error_m": 0.014652625654371886,
+  "max_error_m": 0.01465482714717806,
+  "max_observed_pair_dt_s": 0.0
+}
