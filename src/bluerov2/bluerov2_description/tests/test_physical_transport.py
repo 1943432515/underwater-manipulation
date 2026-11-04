@@ -36,6 +36,9 @@ node=NS(parent_link='bluerov2/alpha5_m1_link',target_id='carry_sphere_test',tcp_
         tf_buffer=NS(lookup_transform=Mock(return_value=NS(transform=tf))),
         rotate_vector_xyzw=m.AutonomousPickPlace.rotate_vector_xyzw,
         grasp_command_pub=Mock())
+node.payload_touch_links=lambda:[node.parent_link,"bluerov2/alpha5_rs1_124_link","bluerov2/alpha5_rs1_130_link","bluerov2/alpha5_rs1_139_link",node.tcp_link]
+from moveit_msgs.msg import AllowedCollisionMatrix
+node.touch_collision_matrix=Mock(return_value=AllowedCollisionMatrix())
 node.apply_scene_client.wait_for_service.return_value=True
 m.AutonomousPickPlace.apply_payload_scene(node,True)
 scene=node.apply_scene_client.call_async.call_args.args[0].scene

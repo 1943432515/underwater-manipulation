@@ -10,6 +10,7 @@ import tf2_geometry_msgs  # noqa: F401; registers PoseStamped transforms
 from geometry_msgs.msg import Pose, PoseStamped
 from moveit_msgs.action import MoveGroup
 from moveit_msgs.msg import (
+    AllowedCollisionEntry,
     AttachedCollisionObject,
     CollisionObject,
     PlanningScene,
@@ -148,6 +149,9 @@ class AutonomousPickPlace(Node):
         self.contact_fault = None
         self.active_motion_handle = None
         self.payload_offset = None
+        self.scene_payload_owned = False
+        self.approach_guard_active = False
+        self.approach_guard_since_ns = 0
         self.scene_owner_state = None
         self.owner_command_pub = self.create_publisher(String, "/bluerov2/scene_object_command", 10)
         self.create_subscription(String, "/bluerov2/scene_object_state", self.on_scene_owner_state, 10)
@@ -223,9 +227,60 @@ class AutonomousPickPlace(Node):
         while time.monotonic() < deadline:
             rclpy.spin_once(self, timeout_sec=0.05)
             if self.scene_owner_state == expected:
+                self.scene_payload_owned = owned
                 return
-            self.require_physical_contact()
+            if owned:
+                self.require_physical_contact()
         raise TimeoutError("Target scene ownership handoff not acknowledged")
+
+    def payload_touch_links(self):
+        return [self.parent_link, "bluerov2/alpha5_rs1_124_link",
+                "bluerov2/alpha5_rs1_130_link", "bluerov2/alpha5_rs1_139_link", self.tcp_link]
+
+    def touch_collision_matrix(self, allowed):
+        acm = copy.deepcopy(self.planning_scene().allowed_collision_matrix)
+        names = list(acm.entry_names)
+        rows = [list(v.enabled) for v in acm.entry_values]
+        if len(rows) != len(names) or any(len(row) != len(names) for row in rows):
+            raise RuntimeError("Collision permission matrix is not square")
+        for name in [self.target_id, *self.payload_touch_links()]:
+            if name not in names:
+                for row in rows:
+                    row.append(False)
+                names.append(name)
+                rows.append([False] * len(names))
+        index = names.index(self.target_id)
+        for link in self.payload_touch_links():
+            other = names.index(link)
+            rows[index][other] = allowed
+            rows[other][index] = allowed
+        acm.entry_names = names
+        acm.entry_values = [AllowedCollisionEntry(enabled=row) for row in rows]
+        return acm
+
+    def configure_approach_collisions(self, allowed=False):
+        scene = PlanningScene(is_diff=True)
+        scene.allowed_collision_matrix = self.touch_collision_matrix(allowed)
+        if not self.apply_scene_client.wait_for_service(timeout_sec=8.):
+            raise RuntimeError("ApplyPlanningScene unavailable for approach permissions")
+        response = self.spin_future(self.apply_scene_client.call_async(ApplyPlanningScene.Request(scene=scene)),
+                                    10., "approach collision permissions")
+        if response is None or not response.success:
+            raise RuntimeError("Approach collision permissions rejected")
+
+    def recover_unloaded_scene(self):
+        if self.transport_mode != "physical_contact" or not self.scene_payload_owned:
+            return
+        scene = self.planning_scene()
+        if any(v.object.id == self.target_id for v in scene.robot_state.attached_collision_objects):
+            return  # Keep loaded payload ownership for explicit recovery.
+        self.approach_guard_active = False
+        self.configure_approach_collisions(True)
+        self.handoff_payload_scene(False)
+
+    def validate_alignment_correction(self, error):
+        if self.transport_mode == "physical_contact" and error > 0.02:
+            raise RuntimeError("Target moved beyond 20 mm physical alignment limit; refusing corrective chase")
 
     def apply_payload_scene(self, attached):
         scene = PlanningScene()
@@ -236,9 +291,10 @@ class AutonomousPickPlace(Node):
         entry.object.id = self.target_id
         if attached:
             self.require_physical_contact()
-            entry.touch_links = [self.parent_link, "bluerov2/alpha5_rs1_124_link",
-                                 "bluerov2/alpha5_rs1_130_link", "bluerov2/alpha5_rs1_139_link",
-                                 self.tcp_link]
+            entry.touch_links = self.payload_touch_links()
+            # Open gripper clearance is enforced during approach; carrying
+            # contacts are enabled atomically with the scene payload transfer.
+            scene.allowed_collision_matrix = self.touch_collision_matrix(True)
             entry.object.header.frame_id = self.parent_link
             primitive = SolidPrimitive(type=SolidPrimitive.SPHERE, dimensions=[0.015])
             pose = Pose()
@@ -277,6 +333,13 @@ class AutonomousPickPlace(Node):
             stamp_ns, self.get_clock().now().nanoseconds, time.monotonic(),
             [(v.collision1.name, v.collision2.name) for v in msg.contacts],
         )
+        if (self.approach_guard_active and stamp_ns > self.approach_guard_since_ns
+                and 0 <= self.get_clock().now().nanoseconds - stamp_ns <= 200_000_000):
+            for contact in msg.contacts:
+                models = {contact.collision1.name.split("::")[0], contact.collision2.name.split("::")[0]}
+                if models == {self.target_id, "bluerov2"}:
+                    self.fail_physical_contact("Unexpected target contact during open-gripper approach")
+                    break
 
     def close_and_verify_grasp(self, timeout=12.0):
         if not self.require_bilateral_contact:
@@ -911,8 +974,17 @@ class AutonomousPickPlace(Node):
             f"({target.x:.3f}, {target.y:.3f}, {target.z:.3f})"
         )
 
+        if self.transport_mode == "physical_contact":
+            # Freeze perception before tightening the ACM so it cannot restore
+            # the old, permissive gripper-target collision entries mid-motion.
+            self.handoff_payload_scene(True)
+            self.configure_approach_collisions(False)
         self.set_jaw_angle(self.jaw_open_angle)
         self.wait_for_gripper(self.jaw_open_angle)
+        if self.transport_mode == "physical_contact":
+            self.approach_guard_since_ns = self.get_clock().now().nanoseconds
+            self.approach_guard_active = True
+            self.phase("approach_started")
         self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
         generation_before_alignment = self.detection_generation
         self.move_to("grasp", self.grasp_center_link, grasp_position, q)
@@ -929,6 +1001,7 @@ class AutonomousPickPlace(Node):
                 break
             if correction == 3:
                 break
+            self.validate_alignment_correction(alignment_error)
             full_correction = [
                 target_position[i] - self.rotate_vector_xyzw(
                     parent_orientation, self.grasp_offset
@@ -966,12 +1039,14 @@ class AutonomousPickPlace(Node):
         self.payload_offset = self.rotate_vector_xyzw(
             (-parent_orientation[0], -parent_orientation[1], -parent_orientation[2], parent_orientation[3]), delta
         )
+        self.approach_guard_active = False
+        if self.transport_mode == "physical_contact":
+            self.phase("closing")
         self.close_and_verify_grasp()
         if self.transport_mode == "physical_contact":
             self.monitor_physical_contact = True
             self.require_physical_contact()
             self.phase("contacts_confirmed")
-            self.handoff_payload_scene(True)
             self.apply_payload_scene(True)
             self.phase("payload_scene_added")
         else:
@@ -983,8 +1058,7 @@ class AutonomousPickPlace(Node):
             self.require_physical_contact()
             self.phase("transport_complete")
             self.monitor_physical_contact = False
-        # Open while the target is still fixed to the gripper so the fingers
-        # cannot knock it away after detachment.
+        # Physical mode releases by opening; logical mode opens before detach.
         self.set_jaw_angle(self.jaw_open_angle)
         self.wait_for_gripper(self.jaw_open_angle)
         if self.transport_mode == "physical_contact":
@@ -1004,6 +1078,10 @@ def main():
         return 0
     except Exception as exc:
         node.get_logger().error(f"Pick-and-place mission stopped: {exc}")
+        try:
+            node.recover_unloaded_scene()
+        except Exception as recovery_exc:
+            node.get_logger().error(f"Unloaded scene recovery failed: {recovery_exc}")
         return 1
     finally:
         node.destroy_node()
