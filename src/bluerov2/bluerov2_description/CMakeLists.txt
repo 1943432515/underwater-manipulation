@@ -13,6 +13,7 @@ install(PROGRAMS
   scripts/gazebo_target_pose.py
   scripts/visual_target_detector.py
   scripts/reset_pick_place_trial.py
+  scripts/record_pick_place_truth.py
   scripts/audit_release.py
   scripts/autonomous_pick_place.py
   DESTINATION lib/${PROJECT_NAME})

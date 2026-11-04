@@ -1,0 +1,1 @@
+[ERROR] [1793806334.092997235] [autonomous_pick_place]: Pick-and-place mission stopped: No joint state, fresh target detection, or camera-to-planning-frame TF was received

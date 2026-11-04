@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 import time
+import re
+import subprocess
 import rclpy
 from rclpy.parameter import Parameter
 from rclpy.parameter_client import AsyncParameterClient
 from ros_gz_interfaces.srv import DeleteEntity, SpawnEntity
 from ros_gz_interfaces.msg import Entity
 from sensor_msgs.msg import JointState
+from geometry_msgs.msg import Pose, PoseStamped
+from rclpy.qos import qos_profile_sensor_data
 from rclpy.action import ActionClient
 from control_msgs.action import FollowJointTrajectory
 from trajectory_msgs.msg import JointTrajectoryPoint
@@ -13,7 +17,36 @@ from ament_index_python.packages import get_package_share_directory
 from moveit_msgs.srv import GetPlanningScene
 rclpy.init()
 n = rclpy.create_node('reset_pick_place_trial')
+n.set_parameters([Parameter('use_sim_time',value=True)])
 latest = None
+latest_truth = None
+latest_detection = None
+truth_generation = 0
+def on_truth(msg):
+    global latest_truth, truth_generation
+    latest_truth = msg
+    truth_generation += 1
+def on_detection(msg):
+    global latest_detection
+    latest_detection = msg
+truth_sub = n.create_subscription(Pose,'/bluerov2/target_pose_gt',on_truth,qos_profile_sensor_data)
+detection_sub = n.create_subscription(PoseStamped,'/bluerov2/detected_object_pose',on_detection,10)
+def model_present():
+    result = subprocess.run(['gz','model','--list'],capture_output=True,text=True,timeout=10)
+    if result.returncode != 0:
+        raise RuntimeError('Gazebo model query failed')
+    names = set(re.findall(r'^\s*-\s+(\S+)\s*$',result.stdout,re.MULTILINE))
+    if 'bluerov2' not in names:
+        raise RuntimeError('Gazebo partition/world mismatch: bluerov2 absent; check GZ_PARTITION')
+    return 'carry_sphere_test' in names
+def wait_model(expected):
+    deadline=time.monotonic()+15
+    while time.monotonic()<deadline:
+        if model_present() == expected:
+            return
+        rclpy.spin_once(n,timeout_sec=.1)
+    raise RuntimeError('Target model did not reach expected existence state')
+
 def on_joint(msg):
     global latest
     latest = dict(zip(msg.name,msg.position))
@@ -63,7 +96,9 @@ try:
     req=DeleteEntity.Request()
     req.entity.name='carry_sphere_test'
     req.entity.type=Entity.MODEL
-    if not call(n.create_client(DeleteEntity,'/world/ocean/remove'),req).success: raise RuntimeError('Remove failed')
+    if model_present():
+        if not call(n.create_client(DeleteEntity,'/world/ocean/remove'),req).success: raise RuntimeError('Remove failed')
+        wait_model(False)
     req=SpawnEntity.Request()
     fac=req.entity_factory
     fac.name='carry_sphere_test'
@@ -73,7 +108,24 @@ try:
     fac.pose.position.y=.05
     fac.pose.position.z=-1.15
     fac.pose.orientation.w=1.
+    before_truth = truth_generation
+    spawned_at_ns = n.get_clock().now().nanoseconds
     if not call(n.create_client(SpawnEntity,'/world/ocean/create'),req).success: raise RuntimeError('Spawn failed')
+    wait_model(True)
+    deadline=time.monotonic()+15
+    while time.monotonic()<deadline:
+        rclpy.spin_once(n,timeout_sec=.1)
+        if truth_generation <= before_truth or latest_truth is None or latest_detection is None:
+            continue
+        p=latest_truth.position
+        truth_near_spawn=(p.x-1.54)**2+(p.y-.05)**2+(p.z+1.15)**2 < .03**2
+        stamp=latest_detection.header.stamp
+        detected_at_ns=stamp.sec*1000000000+stamp.nanosec
+        age_ns=n.get_clock().now().nanoseconds-detected_at_ns
+        if truth_near_spawn and spawned_at_ns < detected_at_ns and 0 <= age_ns <= 1000000000:
+            break
+    else:
+        raise RuntimeError('Respawn not verified by fresh nearby truth and vision')
     print('RESET_OK arm=[0,3,-1.57,.01] target_world=[1.54,.05,-1.15] respawned with zero initial velocity',flush=True)
 finally:
     n.destroy_node()
