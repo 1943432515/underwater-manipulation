@@ -1,0 +1,57 @@
+{
+  "status": "failed",
+  "fixtures": [
+    {
+      "center_in_m1": [
+        0,
+        0,
+        0.185
+      ],
+      "spawn_world_xyz": [
+        1.5116849943129413,
+        0.183228295711398,
+        -1.2105902887237503
+      ],
+      "contact_messages_during_open": 0,
+      "contact_pairs_during_close": 4484,
+      "joints_after_close": {
+        "bluerov2/alpha5_axis_e": 3.7439163684807046,
+        "bluerov2/alpha5_axis_d": 0.5629951434662852,
+        "bluerov2/alpha5_axis_c": 1.6084240262197649,
+        "bluerov2/alpha5_axis_b": 1.5698877622168361,
+        "bluerov2/alpha5_axis_a": 0.001568627450860009,
+        "bluerov2/alpha5_rs1_130_joint": 0.2665738205979547,
+        "bluerov2/alpha5_rs1_139_joint": 0.26882998658509416
+      },
+      "target_after_close": [
+        1.5117966488810342,
+        0.18316936093241587,
+        -1.210663874495952
+      ],
+      "before_motion": {
+        "target_world_xyz": [
+          1.5117966488810342,
+          0.18316936093241587,
+          -1.210663874495952
+        ],
+        "target_in_m1": [
+          5.293210781125157e-06,
+          -0.00013659029145510117,
+          0.1850217256512894
+        ],
+        "tf_stamp_ns": 312450000000,
+        "joints": {
+          "bluerov2/alpha5_axis_e": 3.7439163684807046,
+          "bluerov2/alpha5_axis_d": 0.5629951434662852,
+          "bluerov2/alpha5_axis_c": 1.6084240262197649,
+          "bluerov2/alpha5_axis_b": 1.5698877622168361,
+          "bluerov2/alpha5_axis_a": 0.001568627450860009,
+          "bluerov2/alpha5_rs1_130_joint": 0.2665738205979547,
+          "bluerov2/alpha5_rs1_139_joint": 0.26882998658509416
+        }
+      }
+    }
+  ],
+  "note": "Ground-truth TF fixture placement. No attach command or visual grasp claim. One direct small joint motion tests physical carrying; this is not a collision-planned mission. Raw contacts recorded independently.",
+  "failure": "Object of type array is not JSON serializable"
+}

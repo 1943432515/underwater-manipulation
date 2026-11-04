@@ -1,0 +1,21 @@
+{
+  "README.md": "5bbb0a6ea5e7314490888f6ed5d449a619a9719083f9c0748ff8c4a62d021106",
+  "analyze_contact_fixture.py": "6e6fb7a7790d0d847d099183af364bc0e0dd957f254d15cbea86437b5fa20727",
+  "contact_bridge.txt": "711f98244a756c1ff48eb3387a5cac6162314b5f3ca948037e82bc77ee355f26",
+  "fixture_03/summary.json": "70391c37f57d035c4012c5abd2542982fb7514ce71102c97d37ef8f6cc168ed7",
+  "fixture_03/final_scene_audit.json": "fb8f880941ee03c7b28db9a372cea81c33963696fc76e37b3ab4176e3a32e8f9",
+  "fixture_03/trace.zip": "0de997ee1f8c8525dd08716c97448bf88c84c5c0b7a46538f2ad659a2d595df7",
+  "fixture_03/run_original.py": "2c2a5326fd0808b1333f26c0194ed4218eec75836f11817b5b051a1f062f170c",
+  "fixture_03/contact_analysis.json": "6dbb66a262b8c51dd8e40db3b0acbe5dd67d93edeb5a90930517f94968c3e021",
+  "fixture_03/console.txt": "e5aa391daeeca4ecc8be59524140caf3444c316fb1f7e6a5ae389ae779b79891",
+  "fixture_01/summary.json": "ef8da89892b1ceafcba8b5243460d2a59a54d85e19292c51124b01b0f4298368",
+  "fixture_01/trace.zip": "2572b4ce551a798ef95b6a04a6d5c04054974e902bf20ee7c6d8e6377af0c991",
+  "fixture_01/run_original.py": "c167ee6ac17a1a9bb925e930f3803a99f5a1de6e1b1a3819935957073c27219b",
+  "fixture_01/contact_analysis.json": "360e20f6f3108c09f2a5f047e9417a1684c265d01b28d9317cede84435809fea",
+  "fixture_01/console.txt": "5fa13c420e042bdc3dead63dd40ec0aef6beb4a33aae0ddbd58726ebd7f9ea14",
+  "fixture_02/summary.json": "b9c5ff51274b37f7a00a0cc7ae7de96db000aecfa2bdf27fa971cdb374e2e7ad",
+  "fixture_02/trace.zip": "b93e5d9a1b00aa7a3ea49854c93d1c66a412d333af413e874f8cee1dc30f1a19",
+  "fixture_02/run_original.py": "46eb43b35abefc7d3b3a643d4487a0f9de499fe89017fcb7d80ceb69a4816730",
+  "fixture_02/contact_analysis.json": "549d57254ae3d98d1f65d9286c248d499ade1ea7105c74169d1ed604badab153",
+  "fixture_02/console.txt": "678d0139a57c76f253b4602ba2fb4d422b5b21d5d1c4c14c282b18bea46f3a5d"
+}

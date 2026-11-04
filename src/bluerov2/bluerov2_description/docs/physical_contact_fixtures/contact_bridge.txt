@@ -1,0 +1,4 @@
+[INFO] [launch]: All log files can be found below /home/qx012/.ros/log/2026-11-05-04-01-06-565962-DESKTOP-UNAUI5V-20046
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [parameter_bridge-1]: process started with pid [20049]
+[parameter_bridge-1] [INFO] [1793822466.769530154] [target_contact_diagnostic]: Creating GZ->ROS Bridge: [/carry_sphere_test/contacts (gz.msgs.Contacts) -> /carry_sphere_test/contacts (ros_gz_interfaces/msg/Contacts)] (Lazy 0)

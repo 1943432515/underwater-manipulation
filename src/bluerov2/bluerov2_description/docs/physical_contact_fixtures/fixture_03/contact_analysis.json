@@ -1,0 +1,157 @@
+{
+  "phases": {
+    "0.185_closing": {
+      "contact_message_count": 2300,
+      "contact_pair_count": 4600,
+      "both_fingers_message_count": 2300,
+      "unique_both_finger_stamps": 2300,
+      "both_finger_stamp_span_s": 2.299,
+      "max_depth_m": 0.0007364713009301686,
+      "median_force_magnitude_n": 24.07935276595731,
+      "max_force_magnitude_n": 30.347088942977425,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    },
+    "0.185_hold_after_move": {
+      "contact_message_count": 1074,
+      "contact_pair_count": 2148,
+      "both_fingers_message_count": 1074,
+      "unique_both_finger_stamps": 1074,
+      "both_finger_stamp_span_s": 1.073,
+      "max_depth_m": 2.6461404544937672e-06,
+      "median_force_magnitude_n": 24.075202476416678,
+      "max_force_magnitude_n": 24.07706108154943,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    },
+    "0.185_move_without_attach": {
+      "contact_message_count": 4998,
+      "contact_pair_count": 9996,
+      "both_fingers_message_count": 4998,
+      "unique_both_finger_stamps": 4998,
+      "both_finger_stamp_span_s": 5.005,
+      "max_depth_m": 2.647152376671763e-06,
+      "median_force_magnitude_n": 24.07753510563731,
+      "max_force_magnitude_n": 24.081461982123002,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    },
+    "0.185_open": {
+      "contact_message_count": 0,
+      "contact_pair_count": 0,
+      "both_fingers_message_count": 0,
+      "unique_both_finger_stamps": 0,
+      "both_finger_stamp_span_s": null,
+      "max_depth_m": null,
+      "median_force_magnitude_n": null,
+      "max_force_magnitude_n": null,
+      "collision_pairs": []
+    },
+    "0.185_prepare": {
+      "contact_message_count": 47,
+      "contact_pair_count": 94,
+      "both_fingers_message_count": 47,
+      "unique_both_finger_stamps": 47,
+      "both_finger_stamp_span_s": 0.047,
+      "max_depth_m": 2.644276242259533e-06,
+      "median_force_magnitude_n": 24.079382234394256,
+      "max_force_magnitude_n": 24.0794021632856,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    },
+    "0.185_reopen": {
+      "contact_message_count": 29,
+      "contact_pair_count": 58,
+      "both_fingers_message_count": 29,
+      "unique_both_finger_stamps": 29,
+      "both_finger_stamp_span_s": 0.028,
+      "max_depth_m": 2.6433241494452225e-06,
+      "median_force_magnitude_n": 24.075152361477713,
+      "max_force_magnitude_n": 24.075154015887748,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    },
+    "initializing": {
+      "contact_message_count": 262,
+      "contact_pair_count": 524,
+      "both_fingers_message_count": 262,
+      "unique_both_finger_stamps": 262,
+      "both_finger_stamp_span_s": 0.313,
+      "max_depth_m": 2.644286890113659e-06,
+      "median_force_magnitude_n": 24.07940446773216,
+      "max_force_magnitude_n": 24.079469461883075,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    }
+  },
+  "attached_events": [],
+  "direct_motion_commands": [
+    {
+      "kind": "direct_fixture_trajectory",
+      "joint_names": [
+        "bluerov2/alpha5_axis_b",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_e"
+      ],
+      "positions": [
+        1.5698877622168368,
+        1.6084240262197647,
+        0.7129951434662853,
+        3.7439163684807037
+      ],
+      "seconds": 5,
+      "wall_unix_s": 1793822634.358144,
+      "phase": "0.185_move_without_attach"
+    }
+  ],
+  "note": "Sensor emits contact events, not an empty-message heartbeat in this runtime. Absence alone does not prove negative detection. Repeated two-finger contact does not prove transport; compare measured relative motion separately. Forces are simulator outputs, not calibrated physical hardware forces."
+}

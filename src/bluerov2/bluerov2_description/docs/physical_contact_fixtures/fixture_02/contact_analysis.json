@@ -1,0 +1,60 @@
+{
+  "phases": {
+    "0.185_closing": {
+      "contact_message_count": 2242,
+      "contact_pair_count": 4484,
+      "both_fingers_message_count": 2242,
+      "unique_both_finger_stamps": 2242,
+      "both_finger_stamp_span_s": 2.245,
+      "max_depth_m": 0.0007464897426253964,
+      "median_force_magnitude_n": 24.080140968252387,
+      "max_force_magnitude_n": 30.346883524105134,
+      "collision_pairs": [
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_130_link::bluerov2/alpha5_rs1_130_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ],
+        [
+          "carry_sphere_test::sphere::collision",
+          "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_tip_collision_collision_2"
+        ]
+      ]
+    },
+    "0.185_open": {
+      "contact_message_count": 0,
+      "contact_pair_count": 0,
+      "both_fingers_message_count": 0,
+      "unique_both_finger_stamps": 0,
+      "both_finger_stamp_span_s": null,
+      "max_depth_m": null,
+      "median_force_magnitude_n": null,
+      "max_force_magnitude_n": null,
+      "collision_pairs": []
+    },
+    "0.185_prepare": {
+      "contact_message_count": 0,
+      "contact_pair_count": 0,
+      "both_fingers_message_count": 0,
+      "unique_both_finger_stamps": 0,
+      "both_finger_stamp_span_s": null,
+      "max_depth_m": null,
+      "median_force_magnitude_n": null,
+      "max_force_magnitude_n": null,
+      "collision_pairs": []
+    },
+    "initializing": {
+      "contact_message_count": 0,
+      "contact_pair_count": 0,
+      "both_fingers_message_count": 0,
+      "unique_both_finger_stamps": 0,
+      "both_finger_stamp_span_s": null,
+      "max_depth_m": null,
+      "median_force_magnitude_n": null,
+      "max_force_magnitude_n": null,
+      "collision_pairs": []
+    }
+  },
+  "attached_events": [],
+  "direct_motion_commands": [],
+  "note": "Sensor emits contact events, not an empty-message heartbeat in this runtime. Absence alone does not prove negative detection. Repeated two-finger contact does not prove transport; compare measured relative motion separately. Forces are simulator outputs, not calibrated physical hardware forces."
+}
