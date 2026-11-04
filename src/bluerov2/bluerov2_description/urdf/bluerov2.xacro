@@ -107,6 +107,14 @@
     use_sim="$(arg use_sim)"
 />
 
+<!-- Fixed spherical-target grasp center; matches grasp_offset in the task. -->
+<link name="${ns}/alpha5_grasp_center"/>
+<joint name="${ns}/alpha5_grasp_center_joint" type="fixed">
+  <parent link="${ns}/alpha5_m1_link"/>
+  <child link="${ns}/alpha5_grasp_center"/>
+  <origin xyz="0 0 0.21" rpy="0 0 0"/>
+</joint>
+
 <xacro:alpha_5_system
     prefix="${ns}/alpha5_"
     serial_port="$(arg serial_port)"

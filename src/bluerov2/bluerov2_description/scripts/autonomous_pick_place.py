@@ -34,6 +34,7 @@ class AutonomousPickPlace(Node):
         self.set_parameters([Parameter("use_sim_time", value=True)])
         self.declare_parameter("planning_frame", "bluerov2/base_link")
         self.declare_parameter("ik_group", "alpha5_grasp")
+        self.declare_parameter("grasp_center_link", "bluerov2/alpha5_grasp_center")
         self.declare_parameter("target_pose_topic", "/bluerov2/detected_object_pose")
         self.declare_parameter("target_id", "carry_sphere_test")
         self.declare_parameter("parent_link", "bluerov2/alpha5_m1_link")
@@ -60,6 +61,7 @@ class AutonomousPickPlace(Node):
         self.planning_frame = self.get_parameter("planning_frame").value
         self.target_id = self.get_parameter("target_id").value
         self.parent_link = self.get_parameter("parent_link").value
+        self.grasp_center_link = self.get_parameter("grasp_center_link").value
         self.tcp_link = self.get_parameter("tcp_link").value
         self.grasp_offset = list(self.get_parameter("grasp_offset").value)
         self.grasp_alignment_tolerance = float(
@@ -406,15 +408,14 @@ class AutonomousPickPlace(Node):
             raise RuntimeError("Joint state omitted wrist roll joint")
         state.position[state.name.index(name)] = self.ik_wrist_roll_seed
     def enforce_wrist_roll(self, state, link_name, position):
-        if self.ik_wrist_roll_seed < 0.0:
-            return
         # KDL random restarts can change the redundant roll despite its seed.
         # Set that joint explicitly, then independently verify FK and collision.
         name = "bluerov2/alpha5_axis_b"
         joints = state.joint_state
         if name not in joints.name:
             raise RuntimeError("IK solution omitted wrist roll joint")
-        joints.position[joints.name.index(name)] = self.ik_wrist_roll_seed
+        if self.ik_wrist_roll_seed >= 0.0:
+            joints.position[joints.name.index(name)] = self.ik_wrist_roll_seed
         for client in (self.fk_client, self.validity_client):
             if not client.wait_for_service(timeout_sec=8.0):
                 raise RuntimeError("Wrist roll validation service unavailable")
@@ -438,7 +439,8 @@ class AutonomousPickPlace(Node):
         constraint.tolerance_above = self.ik_joint_tolerance
         constraint.tolerance_below = self.ik_joint_tolerance
         constraint.weight = 1.0
-        validity.constraints.joint_constraints = [constraint]
+        if self.ik_wrist_roll_seed >= 0.0:
+            validity.constraints.joint_constraints = [constraint]
         result = self.spin_future(
             self.validity_client.call_async(validity), 8.0, "wrist roll state validity"
         )
@@ -625,8 +627,9 @@ class AutonomousPickPlace(Node):
 
         target = self.get_target_in_planning_frame()
         q = self.grasp_orientation
-        offset = self.rotate_vector_xyzw(q, self.grasp_offset)
-        grasp_position = [target.x - offset[0], target.y - offset[1], target.z - offset[2]]
+        if any(abs(a-b) > 1e-9 for a,b in zip(self.grasp_offset, (0.0, 0.0, 0.21))):
+            raise RuntimeError("grasp_offset must match the modeled grasp_center link")
+        grasp_position = [target.x, target.y, target.z]
         approach = self.rotate_vector_xyzw(q, (0.0, 0.0, 1.0))
         approach_norm = math.sqrt(sum(value * value for value in approach))
         pregrasp_position = [
@@ -640,9 +643,9 @@ class AutonomousPickPlace(Node):
 
         self.set_jaw_angle(self.jaw_open_angle)
         self.wait_for_gripper(self.jaw_open_angle)
-        self.move_to("pregrasp", self.parent_link, pregrasp_position, q)
+        self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
         generation_before_alignment = self.detection_generation
-        self.move_to("grasp", self.parent_link, grasp_position, q)
+        self.move_to("grasp", self.grasp_center_link, grasp_position, q)
         aligned = False
         for correction in range(4):
             (
@@ -672,11 +675,15 @@ class AutonomousPickPlace(Node):
                 f"Grasp alignment error is {alignment_error:.3f} m; "
                 f"applying {self.grasp_correction_gain:.2f} position step "            f"({correction + 1}/3)"
             )
+            rotated_offset = self.rotate_vector_xyzw(parent_orientation, self.grasp_offset)
+            desired_center_position = [
+                desired_parent_position[i] + rotated_offset[i] for i in range(3)
+            ]
             generation_before_alignment = self.detection_generation
             self.move_to(
                 f"grasp_alignment_{correction + 1}",
-                self.parent_link,
-                desired_parent_position,
+                self.grasp_center_link,
+                desired_center_position,
                 parent_orientation,
             )
         if not aligned:
