@@ -51,6 +51,7 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("planning_time", 10.0)
         self.declare_parameter("planning_retries", 2)
         self.declare_parameter("ik_joint_tolerance", 0.01)
+        self.declare_parameter("ik_wrist_roll_seed", -1.0)
         self.declare_parameter("action_timeout", 300.0)
         self.declare_parameter("velocity_scaling", 0.10)
         self.declare_parameter("acceleration_scaling", 0.10)
@@ -110,6 +111,11 @@ class AutonomousPickPlace(Node):
         self.max_detection_age = float(self.get_parameter("max_detection_age").value)
         if not math.isfinite(self.max_detection_age) or self.max_detection_age <= 0.0:
             raise ValueError("max_detection_age must be positive and finite")
+        self.ik_wrist_roll_seed = float(self.get_parameter("ik_wrist_roll_seed").value)
+        if not math.isfinite(self.ik_wrist_roll_seed) or self.ik_wrist_roll_seed < -1.0:
+            raise ValueError("ik_wrist_roll_seed must be -1 (disabled) or nonnegative")
+        if -1.0 < self.ik_wrist_roll_seed < 0.0:
+            raise ValueError("ik_wrist_roll_seed must be -1 (disabled) or nonnegative")
         self.latest_detection = None
         self.detection_generation = 0
         self.latest_joint_state = None
@@ -388,6 +394,22 @@ class AutonomousPickPlace(Node):
             constraints.orientation_constraints = [orientation_constraint]
         return constraints
 
+    def apply_wrist_roll_seed(self, ik_request):
+        if self.ik_wrist_roll_seed < 0.0:
+            return
+        name = "bluerov2/alpha5_axis_b"
+        state = ik_request.robot_state.joint_state
+        if name not in state.name:
+            raise RuntimeError("Joint state omitted wrist roll joint")
+        state.position[state.name.index(name)] = self.ik_wrist_roll_seed
+        constraint = JointConstraint()
+        constraint.joint_name = name
+        constraint.position = self.ik_wrist_roll_seed
+        constraint.tolerance_above = self.ik_joint_tolerance
+        constraint.tolerance_below = self.ik_joint_tolerance
+        constraint.weight = 1.0
+        ik_request.constraints.joint_constraints.append(constraint)
+
     def move_to(self, label, link_name, position, orientation=None, point_offset=None):
         if point_offset is not None and orientation is not None:
             raise ValueError("Offset point goals currently require position-only planning")
@@ -424,6 +446,7 @@ class AutonomousPickPlace(Node):
              ik.ik_request.pose_stamped.pose.orientation.w) = orientation
             ik.ik_request.robot_state.joint_state = copy.deepcopy(self.latest_joint_state)
             ik.ik_request.robot_state.is_diff = True
+            self.apply_wrist_roll_seed(ik.ik_request)
             ik.ik_request.avoid_collisions = True
             ik.ik_request.timeout.sec = 0
             ik.ik_request.timeout.nanosec = 800_000_000
@@ -441,6 +464,10 @@ class AutonomousPickPlace(Node):
                     ik_result.solution.joint_state.position,
                 )
             )
+            if self.ik_wrist_roll_seed >= 0.0:
+                wrist = solution.get("bluerov2/alpha5_axis_b")
+                if wrist is None or abs(wrist - self.ik_wrist_roll_seed) > self.ik_joint_tolerance:
+                    raise RuntimeError("IK did not satisfy the requested wrist roll")
             constraints = Constraints()
             for joint_name in (
                 "bluerov2/alpha5_axis_b",
