@@ -353,12 +353,16 @@ class AutonomousPickPlace(Node):
                 return
         raise TimeoutError(f"Gazebo did not report grasp state {expected}")
 
-    def make_constraints(self, link_name, position, orientation=None):
+    def make_constraints(self, link_name, position, orientation=None, point_offset=None):
         constraints = Constraints()
         position_constraint = PositionConstraint()
         position_constraint.header.frame_id = self.planning_frame
         position_constraint.link_name = link_name
         position_constraint.weight = 1.0
+        if point_offset is not None:
+            (position_constraint.target_point_offset.x,
+             position_constraint.target_point_offset.y,
+             position_constraint.target_point_offset.z) = point_offset
         shape = SolidPrimitive()
         shape.type = SolidPrimitive.SPHERE
         shape.dimensions = [self.position_tolerance]
@@ -384,7 +388,9 @@ class AutonomousPickPlace(Node):
             constraints.orientation_constraints = [orientation_constraint]
         return constraints
 
-    def move_to(self, label, link_name, position, orientation=None):
+    def move_to(self, label, link_name, position, orientation=None, point_offset=None):
+        if point_offset is not None and orientation is not None:
+            raise ValueError("Offset point goals currently require position-only planning")
         if not self.move_group.wait_for_server(timeout_sec=12.0):
             raise RuntimeError("MoveGroup action server is unavailable")
         request = MoveGroup.Goal()
@@ -454,7 +460,7 @@ class AutonomousPickPlace(Node):
             request.request.goal_constraints = [constraints]
         else:
             request.request.goal_constraints = [
-                self.make_constraints(link_name, position)
+                self.make_constraints(link_name, position, point_offset=point_offset)
             ]
         request.planning_options.plan_only = False
         request.planning_options.replan = False
@@ -504,6 +510,44 @@ class AutonomousPickPlace(Node):
             raise RuntimeError(f"{label} did not produce a valid plan")
         points = result.planned_trajectory.joint_trajectory.points
         self.get_logger().info(f"{label} complete; trajectory points={len(points)}")
+
+    def attached_center_offset(self):
+        scene = self.planning_scene()
+        matches = [entry for entry in scene.robot_state.attached_collision_objects
+                   if entry.object.id == self.target_id]
+        if len(matches) != 1:
+            raise RuntimeError("Expected exactly one attached target before placing")
+        entry = matches[0]
+        obj = entry.object
+        if len(obj.primitives) != 1 or len(obj.primitive_poses) != 1:
+            raise RuntimeError("Placement requires a single target primitive")
+        if obj.primitives[0].type != SolidPrimitive.SPHERE:
+            raise RuntimeError("Placement center currently supports spherical targets")
+        q = obj.pose.orientation
+        quat = (q.x, q.y, q.z, q.w)
+        # An unset CollisionObject pose denotes the identity in our scene publisher.
+        if sum(v*v for v in quat) == 0.0:
+            quat = (0.0, 0.0, 0.0, 1.0)
+        p = obj.primitive_poses[0].position
+        rotated = self.rotate_vector_xyzw(quat, (p.x, p.y, p.z))
+        center = PoseStamped()
+        center.header.frame_id = obj.header.frame_id or entry.link_name
+        center.pose.orientation.w = 1.0
+        center.pose.position.x = obj.pose.position.x + rotated[0]
+        center.pose.position.y = obj.pose.position.y + rotated[1]
+        center.pose.position.z = obj.pose.position.z + rotated[2]
+        if center.header.frame_id != entry.link_name:
+            center = self.tf_buffer.transform(
+                center, entry.link_name, timeout=Duration(seconds=1.0)
+            )
+        p = center.pose.position
+        offset = (p.x, p.y, p.z)
+        if not all(math.isfinite(v) for v in offset):
+            raise RuntimeError("Attached target center is not finite")
+        self.get_logger().info(
+            f"Placing object center: link={entry.link_name}, offset={offset}"
+        )
+        return entry.link_name, offset
 
     def run_mission(self):
         self.wait_for_inputs()
@@ -580,7 +624,8 @@ class AutonomousPickPlace(Node):
         self.set_jaw_angle(self.jaw_close_angle)
         self.wait_for_gripper(self.jaw_close_angle)
         self.send_grasp_command("attach")
-        self.move_to("place", self.tcp_link, self.place_position)
+        place_link, place_offset = self.attached_center_offset()
+        self.move_to("place", place_link, self.place_position, point_offset=place_offset)
         # Open while the target is still fixed to the gripper so the fingers
         # cannot knock it away after detachment.
         self.set_jaw_angle(self.jaw_open_angle)
