@@ -60,3 +60,9 @@
 重复当前固定单球试验前可执行 `ros2 run bluerov2_description reset_pick_place_trial.py`；等待其退出成功，再启动任务，避免与复位轨迹并发。复位会将机械臂置于固定关节状态，并将试验球重生在 world (1.54,0.05,-1.15) m。
 
 任务使用独立 `alpha5_grasp` 链直接求解 `alpha5_grasp_center`，并对 IK 解做 FK 与碰撞校验；放置使用经实际附着球心检查的关节目标。
+
+## 重复与位置变化评估
+
+已记录六轮完整流程尝试（含失败），条件、版本与误差见 `src/bluerov2/bluerov2_description/docs/repeatability/README.md` 和 `trials.csv`。三种目标横向位置在不同迭代版本中分别完成过流程，尚未证明最终版本的稳定成功率。
+
+复位现会确认 Gazebo 实体消失/重建、新真值及新视觉输入；请使 `GZ_PARTITION` 与当前仿真一致。目标坐标可用 `--ros-args -p target_world_xyz:="[1.54, 0.00, -1.15]"` 指定。放置 IK 采用较小误差预算，实际释放仍由原 6 mm 估计球心门槛约束。

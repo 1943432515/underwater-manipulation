@@ -1,0 +1,6 @@
+[INFO] [1793807736.880497395] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(0.0035533296107348564, -0.002103806499130183, 0.2080193887821408)
+[INFO] [1793807736.895367473] [autonomous_pick_place]: Placement IK center error=0.0001 m
+[INFO] [1793807736.896958788] [autonomous_pick_place]: Planning place_recovery: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[INFO] [1793807739.431011563] [autonomous_pick_place]: place_recovery complete; trajectory points=14
+[INFO] [1793807739.432039345] [autonomous_pick_place]: Executed placement center error=0.0002 m
+PLACE_RECOVERY_COMPLETED
