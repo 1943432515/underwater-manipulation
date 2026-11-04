@@ -1,0 +1,8 @@
+{
+  "image_count": 451,
+  "files_sha256": {
+    "approach_trace.jsonl": "cc361614add32ca7fee1894d6f97cab65afda2d85b465131411c717bfa53711c",
+    "approach_images.zip": "11636d6d2aa7e15057f8950ac3f5beb84120f953f75d19cdc8cd097e06cbb7d0",
+    "release_truth.json": "c0388a6bdef5cd150eb2d3146eccd41b094a06da01fb6a803bbd48e8e90f9b3d"
+  }
+}

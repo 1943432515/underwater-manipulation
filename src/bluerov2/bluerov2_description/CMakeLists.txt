@@ -18,6 +18,8 @@ install(PROGRAMS
   scripts/run_frozen_evaluation.py
   scripts/audit_detection_sync.py
   scripts/compare_sphere_projection.py
+  scripts/record_approach_trace.py
+  scripts/audit_jaw_tip_gap.py
   scripts/audit_release.py
   scripts/autonomous_pick_place.py
   DESTINATION lib/${PROJECT_NAME})

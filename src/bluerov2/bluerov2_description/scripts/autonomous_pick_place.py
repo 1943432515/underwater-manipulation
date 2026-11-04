@@ -47,7 +47,8 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("grasp_orientation_xyzw", [-0.378, 0.654, -0.328, 0.567])
         self.declare_parameter("pregrasp_distance", 0.08)
         self.declare_parameter("place_position", [0.55, 0.20, -0.12])
-        self.declare_parameter("jaw_open_angle", 0.0)
+        # The current finger proxies cross at zero; .35 rad clears the 30 mm target.
+        self.declare_parameter("jaw_open_angle", 0.35)
         self.declare_parameter("jaw_close_angle", 0.08)
         self.declare_parameter("position_tolerance", 0.006)
         self.declare_parameter("planning_time", 10.0)
