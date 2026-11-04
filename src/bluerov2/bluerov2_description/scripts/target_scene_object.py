@@ -63,6 +63,14 @@ class TargetSceneObject(Node):
             raise ValueError("scene_refresh_period must be positive and finite")
         self.last_scene_refresh_wall = 0.0
         self.object_attached = False
+        self.declare_parameter("startup_payload_owned", False)
+        self.payload_owned = bool(self.get_parameter("startup_payload_owned").value)
+        self.scene_epoch = 0
+        self.inflight_scene_updates = []
+        self.scene_write_failed = False
+        self.pending_owner_ack = None
+        self.owner_state_pub = self.create_publisher(String, "scene_object_state", 10)
+        self.owner_timer = self.create_timer(0.05, self.publish_owner_ack)
         self.detached_at_ns = None
         self.pending_collision_object = None
         self.last_detection_time = None
@@ -111,13 +119,16 @@ class TargetSceneObject(Node):
             return
         query = GetPlanningScene.Request()
         query.components.components = 128  # ALLOWED_COLLISION_MATRIX
+        epoch = self.scene_epoch
         future = self.scene_query_client.call_async(query)
         future.add_done_callback(
-            lambda result: self.on_current_acm(result, collision_object)
+            lambda result: self.on_current_acm(result, collision_object, epoch)
         )
 
-    def on_current_acm(self, future, collision_object):
-        if self.object_attached and collision_object.operation == CollisionObject.ADD:
+    def on_current_acm(self, future, collision_object, epoch=None):
+        if epoch is not None and epoch != self.scene_epoch:
+            return
+        if (self.object_attached or self.payload_owned) and collision_object.operation == CollisionObject.ADD:
             self.pending_collision_object = None
             return
         try:
@@ -156,7 +167,7 @@ class TargetSceneObject(Node):
         self.send_scene_update(collision_object, acm)
 
     def send_scene_update(self, collision_object, acm=None):
-        if self.object_attached and collision_object.operation == CollisionObject.ADD:
+        if (self.object_attached or self.payload_owned) and collision_object.operation == CollisionObject.ADD:
             self.pending_collision_object = None
             return
         if not self.scene_client.service_is_ready():
@@ -171,10 +182,12 @@ class TargetSceneObject(Node):
             scene.allowed_collision_matrix = acm
         request = ApplyPlanningScene.Request()
         request.scene = scene
-        self.scene_client.call_async(request).add_done_callback(self.on_scene_result)
+        future = self.scene_client.call_async(request)
+        self.inflight_scene_updates.append(future)
+        future.add_done_callback(self.on_scene_result)
 
     def retry_pending_update(self):
-        if self.object_attached:
+        if self.object_attached or self.payload_owned:
             self.pending_collision_object = None
             return
         if self.pending_collision_object is not None and self.scene_client.service_is_ready():
@@ -182,7 +195,7 @@ class TargetSceneObject(Node):
             self.apply_collision_object(collision_object)
 
     def expire_lost_detection(self):
-        if self.object_attached or self.last_detection_time is None:
+        if self.object_attached or self.payload_owned or self.last_detection_time is None:
             return
         elapsed = (self.get_clock().now() - self.last_detection_time).nanoseconds / 1e9
         if elapsed < self.detection_timeout:
@@ -210,7 +223,7 @@ class TargetSceneObject(Node):
             self.pending_collision_object = None
 
     def on_pose(self, msg):
-        if self.object_attached:
+        if self.object_attached or self.payload_owned:
             return
         p = msg.pose.position
         q = msg.pose.orientation
@@ -269,7 +282,29 @@ class TargetSceneObject(Node):
         collision_object.operation = CollisionObject.ADD
         self.apply_collision_object(collision_object)
 
+    def publish_owner_ack(self):
+        if self.pending_owner_ack and not self.scene_write_failed and all(f.done() for f in self.inflight_scene_updates):
+            try:
+                if not all(f.result().success for f in self.inflight_scene_updates):
+                    return
+            except Exception:
+                return
+            self.owner_state_pub.publish(String(data=self.pending_owner_ack))
+            self.pending_owner_ack = None
+
     def on_command(self, msg):
+        command, _, token = msg.data.partition(":")
+        if command in ("claim_payload", "release_payload") and token:
+            self.scene_epoch += 1
+            self.payload_owned = command == "claim_payload"
+            self.pending_collision_object = None
+            self.last_pose_key = None
+            self.last_detection_time = None
+            if not self.payload_owned:
+                self.detached_at_ns = self.get_clock().now().nanoseconds
+            self.pending_owner_ack = ("payload_owned:" if self.payload_owned else "perception_owned:") + token
+            self.publish_owner_ack()
+            return
         if msg.data.strip().lower() != "remove":
             self.get_logger().warning("Only the remove scene command is supported")
             return
@@ -281,14 +316,18 @@ class TargetSceneObject(Node):
         self.apply_collision_object(collision_object)
 
     def on_scene_result(self, future):
+        if future in self.inflight_scene_updates:
+            self.inflight_scene_updates.remove(future)
         try:
             response = future.result()
         except Exception as exc:
+            self.scene_write_failed = True
             self.get_logger().error(f"Planning scene update failed: {exc}")
             return
         if response.success:
             self.get_logger().info(f"Updated planning-scene object {self.object_id}")
         else:
+            self.scene_write_failed = True
             self.get_logger().error("MoveIt rejected the planning-scene update")
 
 

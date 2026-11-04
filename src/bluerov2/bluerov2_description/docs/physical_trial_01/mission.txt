@@ -1,0 +1,14 @@
+[INFO] [1793823635.055164328] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793823635.059187054] [autonomous_pick_place]: Target in bluerov2/base_link: (0.555, 0.050, -0.070)
+[INFO] [1793823635.333914216] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.476, 0.050, -0.059)
+[INFO] [1793823827.429113055] [autonomous_pick_place]: pregrasp complete; trajectory points=684
+[INFO] [1793823827.440740894] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.555, 0.050, -0.070)
+[INFO] [1793823862.256607917] [autonomous_pick_place]: grasp complete; trajectory points=121
+[INFO] [1793823862.675059278] [autonomous_pick_place]: Grasp alignment in bluerov2/alpha5_m1_link: measured=(-0.001, 0.004, 0.187) m; expected=(0.000, 0.000, 0.185) m; error=0.004 m
+[INFO] [1793823863.588762988] [autonomous_pick_place]: Sustained target contact confirmed on both fingers
+[INFO] [1793823863.589819334] [autonomous_pick_place]: Physical phase: contacts_confirmed
+[INFO] [1793823863.598092009] [autonomous_pick_place]: Physical phase: payload_scene_added
+[INFO] [1793823863.602247482] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(-0.0010147282181084923, 0.004013637051471795, 0.18660241312844109)
+[INFO] [1793823863.636477675] [autonomous_pick_place]: Placement IK center error=0.0001 m
+[INFO] [1793823863.638074221] [autonomous_pick_place]: Planning place: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[ERROR] [1793823864.180873932] [autonomous_pick_place]: Pick-and-place mission stopped: place failed with MoveIt error code -3 after 1 attempt(s)

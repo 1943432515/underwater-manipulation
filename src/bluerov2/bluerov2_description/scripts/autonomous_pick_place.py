@@ -148,6 +148,9 @@ class AutonomousPickPlace(Node):
         self.contact_fault = None
         self.active_motion_handle = None
         self.payload_offset = None
+        self.scene_owner_state = None
+        self.owner_command_pub = self.create_publisher(String, "/bluerov2/scene_object_command", 10)
+        self.create_subscription(String, "/bluerov2/scene_object_state", self.on_scene_owner_state, 10)
         self.phase_pub = self.create_publisher(String, "/bluerov2/manipulation_phase", 10)
         self.create_timer(0.05, self.check_physical_contact)
         self.contact_confirmation = BilateralContactConfirmation(
@@ -203,6 +206,26 @@ class AutonomousPickPlace(Node):
         self.check_physical_contact()
         if self.contact_fault:
             raise RuntimeError(self.contact_fault)
+
+    def on_scene_owner_state(self, msg):
+        self.scene_owner_state = msg.data
+
+    def handoff_payload_scene(self, owned):
+        token = str(time.time_ns())
+        command = ("claim_payload:" if owned else "release_payload:") + token
+        expected = ("payload_owned:" if owned else "perception_owned:") + token
+        deadline = time.monotonic() + 8.0
+        while self.owner_command_pub.get_subscription_count() == 0:
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Target scene owner command unavailable")
+            rclpy.spin_once(self, timeout_sec=0.05)
+        self.owner_command_pub.publish(String(data=command))
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.05)
+            if self.scene_owner_state == expected:
+                return
+            self.require_physical_contact()
+        raise TimeoutError("Target scene ownership handoff not acknowledged")
 
     def apply_payload_scene(self, attached):
         scene = PlanningScene()
@@ -948,6 +971,7 @@ class AutonomousPickPlace(Node):
             self.monitor_physical_contact = True
             self.require_physical_contact()
             self.phase("contacts_confirmed")
+            self.handoff_payload_scene(True)
             self.apply_payload_scene(True)
             self.phase("payload_scene_added")
         else:
@@ -965,6 +989,7 @@ class AutonomousPickPlace(Node):
         self.wait_for_gripper(self.jaw_open_angle)
         if self.transport_mode == "physical_contact":
             self.apply_payload_scene(False)
+            self.handoff_payload_scene(False)
             self.phase("released")
         else:
             self.send_grasp_command("detach")

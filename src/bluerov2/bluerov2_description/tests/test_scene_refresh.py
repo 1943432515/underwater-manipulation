@@ -10,7 +10,7 @@ p=PoseStamped()
 p.header.frame_id='camera'
 p.pose.position.x=.5
 p.pose.orientation.w=1.
-n=NS(object_attached=False,detached_at_ns=None,tf_buffer=NS(transform=Mock(return_value=p)),
+n=NS(payload_owned=False,object_attached=False,detached_at_ns=None,tf_buffer=NS(transform=Mock(return_value=p)),
      planning_frame='world',last_pose_key=(.5,0.,0.),pose_update_threshold=.005,
      scene_refresh_period=2.,last_scene_refresh_wall=100.,get_clock=lambda:Mock(),
      radius=.015,object_id='target',apply_collision_object=Mock())
