@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "detections": 0,
+    "duplicate_stamps": 0,
+    "truth_frame_rejected": 0,
+    "unpaired": 0,
+    "tf_unavailable": 0
+  },
+  "sample_count": 0,
+  "max_allowed_pair_dt_s": 0.005,
+  "note": "Truth header ocean is Gazebo world ocean; coordinates mapped to TF world. Estimate uses image-capture-time TF. Nearest source timestamps, not reception pairing.",
+  "samples": []
+}
