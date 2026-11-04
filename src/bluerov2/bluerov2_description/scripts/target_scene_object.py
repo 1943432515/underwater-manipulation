@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import copy
 import math
+import time
 
 import rclpy
 from geometry_msgs.msg import PoseStamped
@@ -24,6 +25,7 @@ class TargetSceneObject(Node):
         self.declare_parameter("radius", 0.015)
         self.declare_parameter("pose_update_threshold", 0.005)
         self.declare_parameter("detection_timeout", 1.0)
+        self.declare_parameter("scene_refresh_period", 2.0)
         self.declare_parameter(
             "touch_links",
             [
@@ -56,6 +58,10 @@ class TargetSceneObject(Node):
         if not math.isfinite(self.detection_timeout) or self.detection_timeout <= 0.0:
             raise ValueError("detection_timeout must be positive and finite")
 
+        self.scene_refresh_period = float(self.get_parameter("scene_refresh_period").value)
+        if not math.isfinite(self.scene_refresh_period) or self.scene_refresh_period <= 0.0:
+            raise ValueError("scene_refresh_period must be positive and finite")
+        self.last_scene_refresh_wall = 0.0
         self.object_attached = False
         self.detached_at_ns = None
         self.pending_collision_object = None
@@ -243,9 +249,13 @@ class TargetSceneObject(Node):
         if self.last_pose_key is not None:
             old_x, old_y, old_z = self.last_pose_key
             distance = math.sqrt((p.x-old_x)**2 + (p.y-old_y)**2 + (p.z-old_z)**2)
-            if distance < self.pose_update_threshold:
+            if (distance < self.pose_update_threshold
+                    and time.monotonic() - self.last_scene_refresh_wall < self.scene_refresh_period):
                 return
         self.last_pose_key = pose_key
+        # Periodically reapply even an unchanged observation: MoveIt can restart
+        # while this publisher retains its previous pose-deduplication cache.
+        self.last_scene_refresh_wall = time.monotonic()
 
         primitive = SolidPrimitive()
         primitive.type = SolidPrimitive.SPHERE
