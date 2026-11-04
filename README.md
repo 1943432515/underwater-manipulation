@@ -40,7 +40,7 @@
 
     source /opt/ros/jazzy/setup.bash
     source ~/underwater_ws/install/setup.bash
-    ros2 run bluerov2_description autonomous_pick_place.py
+    ros2 run bluerov2_description autonomous_pick_place.py --ros-args -p ik_wrist_roll_seed:=1.57079632679
 
 抓取节点会使用视觉目标位姿和 TF；到达 grasp 位姿后还会检查目标相对夹爪的位置，必要时做最多三次半步纠偏。目标仍超出 4 cm 容差时，节点会在闭爪和 attach 前停止，避免把 Gazebo 的逻辑附着误当成成功抓取。
 
@@ -52,3 +52,11 @@
 - 各 ROS 包原有的许可证文件保留在对应目录中。
 
 本快照不包含 ROS 构建产物、仿真日志或运行时缓存。
+
+## 当前验证状态
+
+已从固定初始状态连续完成一轮视觉抓取、搬运和释放。详见 `src/bluerov2/bluerov2_description/docs/full_cycle_validation.md`，包括独立真值误差及验证范围。该结果尚不代表多轮成功率。
+
+重复当前固定单球试验前可执行 `ros2 run bluerov2_description reset_pick_place_trial.py`；等待其退出成功，再启动任务，避免与复位轨迹并发。复位会将机械臂置于固定关节状态，并将试验球重生在 world (1.54,0.05,-1.15) m。
+
+任务使用独立 `alpha5_grasp` 链直接求解 `alpha5_grasp_center`，并对 IK 解做 FK 与碰撞校验；放置使用经实际附着球心检查的关节目标。

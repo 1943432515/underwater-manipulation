@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "state": "attached",
+      "received_wall": 6343.656717866
+    },
+    {
+      "state": "detached",
+      "received_wall": 6363.160893178
+    }
+  ],
+  "note": "Both truth topics lack source timestamps; reception pairing only. Command [.55,.20,-.12] is in base_link.",
+  "sample_count": 1110,
+  "first": {
+    "after_detach_wall_s": 0.00047502300003543496,
+    "base_pose_age_wall_s": 0.00012607500048034126,
+    "object_in_base_m": [
+      0.5523410606195693,
+      0.20368928640518535,
+      -0.12385847066235682
+    ],
+    "error_to_command_m": 0.005829167595484956
+  },
+  "last": {
+    "after_detach_wall_s": 1.9996193959996162,
+    "base_pose_age_wall_s": 6.742699952155817e-05,
+    "object_in_base_m": [
+      0.5520606577281041,
+      0.20477659847898202,
+      -0.12415811462239501
+    ],
+    "error_to_command_m": 0.006659738772263026
+  }
+}
