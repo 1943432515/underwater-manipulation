@@ -1,0 +1,54 @@
+# BlueROV2 水下机械臂取放仿真
+
+这是 ROS 2 Jazzy + Gazebo Harmonic 下的 BlueROV2 与 Reach Alpha 5 水下机械臂仿真工作区源码快照。当前包含机器人描述、推进器/控制相关包、机械臂模型、视觉目标检测、MoveIt 规划场景同步，以及自动抓取与放置节点。
+
+## 环境
+
+- Ubuntu 24.04（WSL2）
+- ROS 2 Jazzy
+- Gazebo Sim 8（Harmonic）
+- MoveIt 2
+
+## 编译
+
+    source /opt/ros/jazzy/setup.bash
+    cd ~/underwater_ws
+    rosdep install --from-paths src --ignore-src -r -y --rosdistro jazzy
+    colcon build --symlink-install
+    source install/setup.bash
+
+如果只想重新编译 BlueROV2 描述包：
+
+    colcon build --symlink-install --packages-up-to bluerov2_description
+    source install/setup.bash
+
+## 启动仿真
+
+终端 1：
+
+    source /opt/ros/jazzy/setup.bash
+    source ~/underwater_ws/install/setup.bash
+    ros2 launch bluerov2_description stable_underwater_launch.py gui:=true spawn_test_target:=true use_vision_target:=true
+
+终端 2：
+
+    source /opt/ros/jazzy/setup.bash
+    source ~/underwater_ws/install/setup.bash
+    ros2 launch bluerov2_description moveit_planning_launch.py
+
+终端 3（运行一次自动取放）：
+
+    source /opt/ros/jazzy/setup.bash
+    source ~/underwater_ws/install/setup.bash
+    ros2 run bluerov2_description autonomous_pick_place.py
+
+抓取节点会使用视觉目标位姿和 TF；到达 grasp 位姿后还会检查目标相对夹爪的位置，必要时做最多三次半步纠偏。目标仍超出 4 cm 容差时，节点会在闭爪和 attach 前停止，避免把 Gazebo 的逻辑附着误当成成功抓取。
+
+## 仓库说明
+
+- src/ 包含当前工作区源码快照及本项目对上游代码的修改。
+- UPSTREAMS.md 记录各源码仓库的上游地址和导入时的基线提交，便于追溯。
+- build/、install/、log/ 不纳入 Git；它们可以通过 rosdep 和 colcon 重新生成。
+- 各 ROS 包原有的许可证文件保留在对应目录中。
+
+本快照不包含 ROS 构建产物、仿真日志或运行时缓存。

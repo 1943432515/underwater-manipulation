@@ -1,0 +1,587 @@
+#!/usr/bin/env python3
+"""Run one perception-guided Alpha 5 pick-and-place cycle in simulation."""
+
+import copy
+import math
+import time
+
+import rclpy
+import tf2_geometry_msgs  # noqa: F401; registers PoseStamped transforms
+from geometry_msgs.msg import Pose, PoseStamped
+from moveit_msgs.action import MoveGroup
+from moveit_msgs.msg import (
+    BoundingVolume,
+    Constraints,
+    JointConstraint,
+    OrientationConstraint,
+    PositionConstraint,
+)
+from moveit_msgs.srv import GetPlanningScene, GetPositionIK
+from rclpy.action import ActionClient
+from rclpy.duration import Duration
+from rclpy.node import Node
+from rclpy.parameter import Parameter
+from rclpy.parameter_client import AsyncParameterClient
+from sensor_msgs.msg import JointState
+from shape_msgs.msg import SolidPrimitive
+from std_msgs.msg import String
+from tf2_ros import Buffer, TransformException, TransformListener
+
+
+class AutonomousPickPlace(Node):
+    def __init__(self):
+        super().__init__("autonomous_pick_place")
+        self.set_parameters([Parameter("use_sim_time", value=True)])
+        self.declare_parameter("planning_frame", "bluerov2/base_link")
+        self.declare_parameter("target_pose_topic", "/bluerov2/detected_object_pose")
+        self.declare_parameter("target_id", "carry_sphere_test")
+        self.declare_parameter("parent_link", "bluerov2/alpha5_m1_link")
+        self.declare_parameter("tcp_link", "bluerov2/alpha5_tcp")
+        self.declare_parameter("grasp_offset", [0.0, 0.0, 0.21])
+        self.declare_parameter("grasp_alignment_tolerance", 0.04)
+        self.declare_parameter("grasp_correction_gain", 0.5)
+        # This Alpha 5 wrist orientation was used in the successful grasp-frame trial.
+        self.declare_parameter("grasp_orientation_xyzw", [-0.378, 0.654, -0.328, 0.567])
+        self.declare_parameter("pregrasp_distance", 0.08)
+        self.declare_parameter("place_position", [0.55, 0.20, -0.12])
+        self.declare_parameter("jaw_open_angle", 0.0)
+        self.declare_parameter("jaw_close_angle", 0.08)
+        self.declare_parameter("position_tolerance", 0.006)
+        self.declare_parameter("planning_time", 10.0)
+        self.declare_parameter("planning_retries", 2)
+        self.declare_parameter("ik_joint_tolerance", 0.01)
+        self.declare_parameter("action_timeout", 300.0)
+        self.declare_parameter("velocity_scaling", 0.10)
+        self.declare_parameter("acceleration_scaling", 0.10)
+
+        self.planning_frame = self.get_parameter("planning_frame").value
+        self.target_id = self.get_parameter("target_id").value
+        self.parent_link = self.get_parameter("parent_link").value
+        self.tcp_link = self.get_parameter("tcp_link").value
+        self.grasp_offset = list(self.get_parameter("grasp_offset").value)
+        self.grasp_alignment_tolerance = float(
+            self.get_parameter("grasp_alignment_tolerance").value
+        )
+        self.grasp_correction_gain = float(
+            self.get_parameter("grasp_correction_gain").value
+        )
+        self.grasp_orientation = list(
+            self.get_parameter("grasp_orientation_xyzw").value
+        )
+        self.pregrasp_distance = float(self.get_parameter("pregrasp_distance").value)
+        self.place_position = list(self.get_parameter("place_position").value)
+        self.jaw_open_angle = float(self.get_parameter("jaw_open_angle").value)
+        self.jaw_close_angle = float(self.get_parameter("jaw_close_angle").value)
+        self.position_tolerance = float(self.get_parameter("position_tolerance").value)
+        self.planning_time = float(self.get_parameter("planning_time").value)
+        self.planning_retries = int(self.get_parameter("planning_retries").value)
+        self.ik_joint_tolerance = float(self.get_parameter("ik_joint_tolerance").value)
+        self.action_timeout = float(self.get_parameter("action_timeout").value)
+        self.velocity_scaling = float(self.get_parameter("velocity_scaling").value)
+        self.acceleration_scaling = float(self.get_parameter("acceleration_scaling").value)
+        if len(self.grasp_offset) != 3 or len(self.grasp_orientation) != 4:
+            raise ValueError("grasp_offset must have 3 values and grasp_orientation_xyzw 4")
+        if len(self.place_position) != 3:
+            raise ValueError("place_position must have 3 values")
+        numeric = (
+            self.grasp_offset
+            + self.grasp_orientation
+            + self.place_position
+            + [self.pregrasp_distance, self.position_tolerance, self.planning_time,
+               self.action_timeout, self.jaw_open_angle, self.jaw_close_angle,
+               self.velocity_scaling, self.acceleration_scaling]
+        )
+        if not all(math.isfinite(float(value)) for value in numeric):
+            raise ValueError("mission parameters must be finite")
+        if self.planning_retries < 0:
+            raise ValueError("planning_retries must be nonnegative")
+        if not 0.0 < self.grasp_correction_gain <= 1.0:
+            raise ValueError("grasp_correction_gain must be in (0, 1]")
+        if not math.isfinite(self.ik_joint_tolerance) or self.ik_joint_tolerance <= 0.0:
+            raise ValueError("ik_joint_tolerance must be positive and finite")
+        if self.pregrasp_distance <= 0 or self.position_tolerance <= 0:
+            raise ValueError("pregrasp_distance and position_tolerance must be positive")
+        if not 0.0 < self.velocity_scaling <= 1.0 or not 0.0 < self.acceleration_scaling <= 1.0:
+            raise ValueError("velocity_scaling and acceleration_scaling must be in (0, 1]")
+        if not 0.0 <= self.jaw_open_angle <= 0.5 or not 0.0 <= self.jaw_close_angle <= 0.5:
+            raise ValueError("jaw angles must be in [0, 0.5] radians")
+
+        self.latest_detection = None
+        self.detection_generation = 0
+        self.latest_joint_state = None
+        self.grasp_state = None
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(self.tf_buffer, self)
+        self.create_subscription(
+            PoseStamped,
+            self.get_parameter("target_pose_topic").value,
+            self.on_detection,
+            10,
+        )
+        self.create_subscription(
+            JointState, "/bluerov2/joint_states", self.on_joint_state, 10
+        )
+        self.create_subscription(String, "/bluerov2/grasp_state", self.on_grasp_state, 10)
+        self.grasp_command_pub = self.create_publisher(
+            String, "/bluerov2/grasp_command", 10
+        )
+        self.move_group = ActionClient(self, MoveGroup, "/move_action")
+        self.ik_client = self.create_client(GetPositionIK, "/compute_ik")
+        self.scene_client = self.create_client(GetPlanningScene, "/get_planning_scene")
+        self.hold_parameters = AsyncParameterClient(
+            self, "/bluerov2/pose_and_arm_hold"
+        )
+
+    def on_detection(self, msg):
+        self.latest_detection = copy.deepcopy(msg)
+        self.detection_generation += 1
+
+    def verify_grasp_alignment(self, after_generation, timeout=5.0):
+        deadline = time.monotonic() + timeout
+        detection = None
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            if self.detection_generation > after_generation:
+                detection = copy.deepcopy(self.latest_detection)
+                break
+        if detection is None:
+            raise TimeoutError(
+                "No new target detection arrived after the grasp motion; refusing to attach"
+            )
+        if not detection.header.frame_id:
+            raise RuntimeError("Fresh target detection has no frame_id")
+        try:
+            target = self.tf_buffer.transform(
+                detection, self.planning_frame, timeout=Duration(seconds=0.5)
+            )
+            parent_tf = self.tf_buffer.lookup_transform(
+                self.planning_frame,
+                self.parent_link,
+                rclpy.time.Time.from_msg(detection.header.stamp),
+                timeout=Duration(seconds=0.5),
+            ).transform
+        except TransformException as exc:
+            raise RuntimeError(
+                f"Cannot verify target-to-gripper alignment at detection time: {exc}"
+            ) from exc
+
+        t = parent_tf.translation
+        q = parent_tf.rotation
+        p = target.pose.position
+        delta_in_planning = (p.x - t.x, p.y - t.y, p.z - t.z)
+        delta_in_parent = self.rotate_vector_xyzw(
+            (-q.x, -q.y, -q.z, q.w), delta_in_planning
+        )
+        error = math.sqrt(
+            sum((delta_in_parent[i] - self.grasp_offset[i]) ** 2 for i in range(3))
+        )
+        self.get_logger().info(
+            f"Grasp alignment in {self.parent_link}: measured="
+            f"({delta_in_parent[0]:.3f}, {delta_in_parent[1]:.3f}, {delta_in_parent[2]:.3f}) m; "
+            f"expected=({self.grasp_offset[0]:.3f}, {self.grasp_offset[1]:.3f}, "
+            f"{self.grasp_offset[2]:.3f}) m; error={error:.3f} m"
+        )
+        return (
+            (p.x, p.y, p.z),
+            (q.x, q.y, q.z, q.w),
+            (t.x, t.y, t.z),
+            error,
+        )
+
+    def on_joint_state(self, msg):
+        self.latest_joint_state = copy.deepcopy(msg)
+
+    def on_grasp_state(self, msg):
+        self.grasp_state = msg.data.strip().lower()
+
+    def spin_future(self, future, timeout, label):
+        rclpy.spin_until_future_complete(self, future, timeout_sec=timeout)
+        if not future.done():
+            raise TimeoutError(f"Timed out waiting for {label}")
+        return future.result()
+
+    def wait_for_inputs(self):
+        deadline = time.monotonic() + 30.0
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            if self.latest_joint_state is None or self.latest_detection is None:
+                continue
+            frame = self.latest_detection.header.frame_id
+            if not frame:
+                continue
+            # TransformListener callbacks share this executor; keep spinning until
+            # the camera-to-planning-frame transform is actually in the buffer.
+            if self.tf_buffer.can_transform(
+                self.planning_frame, frame, rclpy.time.Time()
+            ):
+                self.get_logger().info(
+                    f"Inputs ready: target frame {frame} transforms to {self.planning_frame}"
+                )
+                return
+        raise TimeoutError(
+            "No joint state, fresh target detection, or camera-to-planning-frame TF was received"
+        )
+
+    def get_target_in_planning_frame(self):
+        msg = copy.deepcopy(self.latest_detection)
+        if not msg.header.frame_id:
+            raise RuntimeError("Target detection has no frame_id")
+        # Use the newest common transform because camera and joint-state stamps can differ.
+        msg.header.stamp.sec = 0
+        msg.header.stamp.nanosec = 0
+        try:
+            target = self.tf_buffer.transform(
+                msg, self.planning_frame, timeout=Duration(seconds=1.0)
+            )
+        except TransformException as exc:
+            raise RuntimeError(f"Cannot transform target pose: {exc}") from exc
+        return target.pose.position
+
+    @staticmethod
+    def rotate_vector_xyzw(quaternion, vector):
+        qx, qy, qz, qw = quaternion
+        norm = math.sqrt(qx*qx + qy*qy + qz*qz + qw*qw)
+        if norm < 1e-9:
+            raise ValueError("grasp_orientation_xyzw cannot be a zero quaternion")
+        qx, qy, qz, qw = qx/norm, qy/norm, qz/norm, qw/norm
+        vx, vy, vz = vector
+        tx = 2.0 * (qy*vz - qz*vy)
+        ty = 2.0 * (qz*vx - qx*vz)
+        tz = 2.0 * (qx*vy - qy*vx)
+        return (
+            vx + qw*tx + qy*tz - qz*ty,
+            vy + qw*ty + qz*tx - qx*tz,
+            vz + qw*tz + qx*ty - qy*tx,
+        )
+
+    def planning_scene(self):
+        if not self.scene_client.wait_for_service(timeout_sec=8.0):
+            raise RuntimeError("MoveIt planning-scene service is unavailable")
+        request = GetPlanningScene.Request()
+        request.components.components = 255
+        response = self.spin_future(
+            self.scene_client.call_async(request), 10.0, "planning scene"
+        )
+        return response.scene
+
+    def wait_for_scene_attachment(self, should_be_attached):
+        deadline = time.monotonic() + 12.0
+        while rclpy.ok() and time.monotonic() < deadline:
+            scene = self.planning_scene()
+            attached = any(
+                entry.object.id == self.target_id
+                for entry in scene.robot_state.attached_collision_objects
+            )
+            if attached == should_be_attached:
+                return
+            time.sleep(0.25)
+        expected = "attached" if should_be_attached else "detached"
+        raise TimeoutError(f"MoveIt did not report target as {expected}")
+
+    def set_jaw_angle(self, angle):
+        if not self.hold_parameters.wait_for_services(timeout_sec=8.0):
+            raise RuntimeError("pose_and_arm_hold parameter service is unavailable")
+        parameter = Parameter("jaw_angle", value=float(angle)).to_parameter_msg()
+        response = self.spin_future(
+            self.hold_parameters.set_parameters([parameter]),
+            8.0,
+            "gripper parameter update",
+        )
+        results = response.results
+        if not results or not results[0].successful:
+            reason = results[0].reason if results else "no response"
+            raise RuntimeError(f"Could not set jaw_angle: {reason}")
+
+    def wait_for_gripper(self, angle, timeout=12.0):
+        left = "bluerov2/alpha5_rs1_130_joint"
+        right = "bluerov2/alpha5_rs1_139_joint"
+        deadline = time.monotonic() + timeout
+        stable = 0
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            if self.latest_joint_state is None:
+                continue
+            positions = dict(zip(self.latest_joint_state.name, self.latest_joint_state.position))
+            if left not in positions or right not in positions:
+                continue
+            if abs(positions[left] - angle) <= 0.05 and abs(positions[right] - angle) <= 0.05:
+                stable += 1
+                if stable >= 5:
+                    return
+            else:
+                stable = 0
+        raise TimeoutError(f"Gripper joints did not reach {angle:.3f} rad")
+
+    def send_grasp_command(self, command):
+        self.grasp_state = None
+        msg = String()
+        msg.data = command
+        deadline = time.monotonic() + 5.0
+        while rclpy.ok() and time.monotonic() < deadline:
+            if self.grasp_command_pub.get_subscription_count() > 0:
+                break
+            rclpy.spin_once(self, timeout_sec=0.1)
+        if self.grasp_command_pub.get_subscription_count() == 0:
+            raise RuntimeError("GraspManager is not subscribed to grasp_command")
+        self.grasp_command_pub.publish(msg)
+        expected = "attached" if command == "attach" else "detached"
+        deadline = time.monotonic() + 15.0
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            if self.grasp_state == expected:
+                self.wait_for_scene_attachment(command == "attach")
+                return
+        raise TimeoutError(f"Gazebo did not report grasp state {expected}")
+
+    def make_constraints(self, link_name, position, orientation=None):
+        constraints = Constraints()
+        position_constraint = PositionConstraint()
+        position_constraint.header.frame_id = self.planning_frame
+        position_constraint.link_name = link_name
+        position_constraint.weight = 1.0
+        shape = SolidPrimitive()
+        shape.type = SolidPrimitive.SPHERE
+        shape.dimensions = [self.position_tolerance]
+        center = Pose()
+        center.position.x, center.position.y, center.position.z = position
+        center.orientation.w = 1.0
+        position_constraint.constraint_region = BoundingVolume(
+            primitives=[shape], primitive_poses=[center]
+        )
+        constraints.position_constraints = [position_constraint]
+        if orientation is not None:
+            orientation_constraint = OrientationConstraint()
+            orientation_constraint.header.frame_id = self.planning_frame
+            orientation_constraint.link_name = link_name
+            (orientation_constraint.orientation.x,
+             orientation_constraint.orientation.y,
+             orientation_constraint.orientation.z,
+             orientation_constraint.orientation.w) = orientation
+            orientation_constraint.absolute_x_axis_tolerance = 0.30
+            orientation_constraint.absolute_y_axis_tolerance = 0.30
+            orientation_constraint.absolute_z_axis_tolerance = 0.30
+            orientation_constraint.weight = 1.0
+            constraints.orientation_constraints = [orientation_constraint]
+        return constraints
+
+    def move_to(self, label, link_name, position, orientation=None):
+        if not self.move_group.wait_for_server(timeout_sec=12.0):
+            raise RuntimeError("MoveGroup action server is unavailable")
+        request = MoveGroup.Goal()
+        request.request.group_name = "alpha5"
+        request.request.pipeline_id = "ompl"
+        request.request.start_state.joint_state = copy.deepcopy(self.latest_joint_state)
+        request.request.num_planning_attempts = 5
+        request.request.allowed_planning_time = self.planning_time
+        request.request.max_velocity_scaling_factor = self.velocity_scaling
+        request.request.max_acceleration_scaling_factor = self.acceleration_scaling
+        request.request.workspace_parameters.header.frame_id = self.planning_frame
+        request.request.workspace_parameters.min_corner.x = -1.0
+        request.request.workspace_parameters.min_corner.y = -1.0
+        request.request.workspace_parameters.min_corner.z = -1.0
+        request.request.workspace_parameters.max_corner.x = 1.0
+        request.request.workspace_parameters.max_corner.y = 1.0
+        request.request.workspace_parameters.max_corner.z = 1.0
+        if orientation is not None:
+            if not self.ik_client.wait_for_service(timeout_sec=8.0):
+                raise RuntimeError("MoveIt IK service is unavailable")
+            ik = GetPositionIK.Request()
+            ik.ik_request.group_name = "alpha5"
+            ik.ik_request.ik_link_name = link_name
+            ik.ik_request.pose_stamped.header.frame_id = self.planning_frame
+            (ik.ik_request.pose_stamped.pose.position.x,
+             ik.ik_request.pose_stamped.pose.position.y,
+             ik.ik_request.pose_stamped.pose.position.z) = position
+            (ik.ik_request.pose_stamped.pose.orientation.x,
+             ik.ik_request.pose_stamped.pose.orientation.y,
+             ik.ik_request.pose_stamped.pose.orientation.z,
+             ik.ik_request.pose_stamped.pose.orientation.w) = orientation
+            ik.ik_request.robot_state.joint_state = copy.deepcopy(self.latest_joint_state)
+            ik.ik_request.robot_state.is_diff = True
+            ik.ik_request.avoid_collisions = True
+            ik.ik_request.timeout.sec = 0
+            ik.ik_request.timeout.nanosec = 800_000_000
+            ik_result = self.spin_future(
+                self.ik_client.call_async(ik), 5.0, f"{label} inverse kinematics"
+            )
+            if ik_result.error_code.val != 1:
+                raise RuntimeError(
+                    f"No collision-free IK solution for {label}: "
+                    f"error code {ik_result.error_code.val}"
+                )
+            solution = dict(
+                zip(
+                    ik_result.solution.joint_state.name,
+                    ik_result.solution.joint_state.position,
+                )
+            )
+            constraints = Constraints()
+            for joint_name in (
+                "bluerov2/alpha5_axis_b",
+                "bluerov2/alpha5_axis_c",
+                "bluerov2/alpha5_axis_d",
+                "bluerov2/alpha5_axis_e",
+            ):
+                if joint_name not in solution:
+                    raise RuntimeError(f"IK response omitted {joint_name}")
+                joint_constraint = JointConstraint()
+                joint_constraint.joint_name = joint_name
+                joint_constraint.position = solution[joint_name]
+                joint_constraint.tolerance_above = self.ik_joint_tolerance
+                joint_constraint.tolerance_below = self.ik_joint_tolerance
+                joint_constraint.weight = 1.0
+                constraints.joint_constraints.append(joint_constraint)
+            request.request.goal_constraints = [constraints]
+        else:
+            request.request.goal_constraints = [
+                self.make_constraints(link_name, position)
+            ]
+        request.planning_options.plan_only = False
+        request.planning_options.replan = False
+        request.planning_options.look_around = False
+        self.get_logger().info(
+            f"Planning {label}: {link_name} -> "
+            f"({position[0]:.3f}, {position[1]:.3f}, {position[2]:.3f})"
+        )
+        result = None
+        total_attempts = self.planning_retries + 1
+        for attempt in range(1, total_attempts + 1):
+            if self.latest_joint_state is not None:
+                request.request.start_state.joint_state = copy.deepcopy(
+                    self.latest_joint_state
+                )
+            handle = self.spin_future(
+                self.move_group.send_goal_async(request), 20.0,
+                f"{label} goal response (attempt {attempt})"
+            )
+            if handle is None or not handle.accepted:
+                raise RuntimeError(f"MoveGroup rejected {label} attempt {attempt}")
+            result_future = handle.get_result_async()
+            rclpy.spin_until_future_complete(
+                self, result_future, timeout_sec=self.action_timeout
+            )
+            if not result_future.done():
+                cancel_future = handle.cancel_goal_async()
+                rclpy.spin_until_future_complete(self, cancel_future, timeout_sec=10.0)
+                raise TimeoutError(
+                    f"Timed out waiting for {label}; cancellation was requested"
+                )
+            result = result_future.result().result
+            if result.error_code.val == 1:
+                break
+            # PLANNING_FAILED=-1 and INVALID_MOTION_PLAN=-2 do not execute a path.
+            if result.error_code.val not in (-1, -2) or attempt == total_attempts:
+                raise RuntimeError(
+                    f"{label} failed with MoveIt error code {result.error_code.val} "
+                    f"after {attempt} attempt(s)"
+                )
+            self.get_logger().warning(
+                f"{label} plan attempt {attempt}/{total_attempts} returned "
+                f"MoveIt error {result.error_code.val}; retrying from current state"
+            )
+            rclpy.spin_once(self, timeout_sec=0.2)
+        if result is None or result.error_code.val != 1:
+            raise RuntimeError(f"{label} did not produce a valid plan")
+        points = result.planned_trajectory.joint_trajectory.points
+        self.get_logger().info(f"{label} complete; trajectory points={len(points)}")
+
+    def run_mission(self):
+        self.wait_for_inputs()
+        scene = self.planning_scene()
+        if any(
+            entry.object.id == self.target_id
+            for entry in scene.robot_state.attached_collision_objects
+        ):
+            raise RuntimeError("Target is already attached; release/reset before a new run")
+        if not any(obj.id == self.target_id for obj in scene.world.collision_objects):
+            raise RuntimeError("Target is absent from MoveIt world collision objects")
+
+        target = self.get_target_in_planning_frame()
+        q = self.grasp_orientation
+        offset = self.rotate_vector_xyzw(q, self.grasp_offset)
+        grasp_position = [target.x - offset[0], target.y - offset[1], target.z - offset[2]]
+        approach = self.rotate_vector_xyzw(q, (0.0, 0.0, 1.0))
+        approach_norm = math.sqrt(sum(value * value for value in approach))
+        pregrasp_position = [
+            grasp_position[i] - self.pregrasp_distance * approach[i] / approach_norm
+            for i in range(3)
+        ]
+        self.get_logger().info(
+            f"Target in {self.planning_frame}: "
+            f"({target.x:.3f}, {target.y:.3f}, {target.z:.3f})"
+        )
+
+        self.set_jaw_angle(self.jaw_open_angle)
+        self.wait_for_gripper(self.jaw_open_angle)
+        self.move_to("pregrasp", self.parent_link, pregrasp_position, q)
+        generation_before_alignment = self.detection_generation
+        self.move_to("grasp", self.parent_link, grasp_position, q)
+        aligned = False
+        for correction in range(4):
+            (
+                target_position,
+                parent_orientation,
+                parent_position,
+                alignment_error,
+            ) = self.verify_grasp_alignment(generation_before_alignment)
+            if alignment_error <= self.grasp_alignment_tolerance:
+                aligned = True
+                break
+            if correction == 3:
+                break
+            full_correction = [
+                target_position[i] - self.rotate_vector_xyzw(
+                    parent_orientation, self.grasp_offset
+                )[i]
+                for i in range(3)
+            ]
+            desired_parent_position = [
+                parent_position[i]
+                + self.grasp_correction_gain
+                * (full_correction[i] - parent_position[i])
+                for i in range(3)
+            ]
+            self.get_logger().warning(
+                f"Grasp alignment error is {alignment_error:.3f} m; "
+                f"applying {self.grasp_correction_gain:.2f} position step "            f"({correction + 1}/3)"
+            )
+            generation_before_alignment = self.detection_generation
+            self.move_to(
+                f"grasp_alignment_{correction + 1}",
+                self.parent_link,
+                desired_parent_position,
+                parent_orientation,
+            )
+        if not aligned:
+            raise RuntimeError(
+                f"Target remains outside the {self.grasp_alignment_tolerance:.3f} m "
+                "grasp tolerance after 3 position corrections; refusing to close/attach"
+            )
+        self.set_jaw_angle(self.jaw_close_angle)
+        self.wait_for_gripper(self.jaw_close_angle)
+        self.send_grasp_command("attach")
+        self.move_to("place", self.tcp_link, self.place_position)
+        # Open while the target is still fixed to the gripper so the fingers
+        # cannot knock it away after detachment.
+        self.set_jaw_angle(self.jaw_open_angle)
+        self.wait_for_gripper(self.jaw_open_angle)
+        self.send_grasp_command("detach")
+        self.get_logger().info("Pick-and-place cycle completed")
+
+
+def main():
+    rclpy.init()
+    node = AutonomousPickPlace()
+    try:
+        node.run_mission()
+        return 0
+    except Exception as exc:
+        node.get_logger().error(f"Pick-and-place mission stopped: {exc}")
+        return 1
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

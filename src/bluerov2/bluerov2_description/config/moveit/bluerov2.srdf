@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot name="bluerov2">
+  <group name="alpha5">
+    <chain base_link="bluerov2/alpha5_base_link" tip_link="bluerov2/alpha5_tcp"/>
+  </group>
+  <group_state name="hold" group="alpha5">
+    <joint name="bluerov2/alpha5_axis_b" value="0.0"/>
+    <joint name="bluerov2/alpha5_axis_c" value="3.0"/>
+    <joint name="bluerov2/alpha5_axis_d" value="-1.57"/>
+    <joint name="bluerov2/alpha5_axis_e" value="0.0"/>
+  </group_state>
+  <disable_collisions link1="bluerov2/alpha5_base_link" link2="bluerov2/alpha5_m3_inline_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_m2_link" link2="bluerov2/alpha5_m3_inline_link" reason="Intentional collision-proxy overlap at shoulder"/>
+  <disable_collisions link1="bluerov2/alpha5_rs1_130_link" link2="bluerov2/alpha5_rs1_139_link" reason="Intentional gripper finger contact"/>
+  <disable_collisions link1="bluerov2/alpha5_m3_inline_link" link2="bluerov2/alpha5_m2_1_1_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_m2_1_1_link" link2="bluerov2/alpha5_m2_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_m2_link" link2="bluerov2/alpha5_m2_1_3_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_m2_1_3_link" link2="bluerov2/alpha5_m1_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_m1_link" link2="bluerov2/alpha5_rs1_124_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_rs1_124_link" link2="bluerov2/alpha5_rs1_130_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_rs1_124_link" link2="bluerov2/alpha5_rs1_139_link" reason="Adjacent"/>
+  <disable_collisions link1="bluerov2/alpha5_rs1_124_link" link2="bluerov2/alpha5_tcp" reason="Adjacent"/>
+</robot>

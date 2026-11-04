@@ -1,0 +1,7 @@
+# Unfolded posture for the BlueROV2-mounted Alpha 5.
+initial_positions:
+  axis_a: 0.0
+  axis_b: 0.0
+  axis_c: 3.0
+  axis_d: -1.57
+  axis_e: 0.0

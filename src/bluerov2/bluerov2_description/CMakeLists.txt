@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.5)
+project(bluerov2_description)
+
+find_package(ament_cmake REQUIRED)
+
+ament_environment_hooks("hooks/resource_paths.dsv.in")
+install(DIRECTORY config launch meshes models urdf DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS
+  scripts/open_alpha5.py
+  scripts/pose_hold_publisher.py
+  scripts/grasp_manager.py
+  scripts/target_scene_object.py
+  scripts/gazebo_target_pose.py
+  scripts/visual_target_detector.py
+  scripts/autonomous_pick_place.py
+  DESTINATION lib/${PROJECT_NAME})
+
+ament_package()

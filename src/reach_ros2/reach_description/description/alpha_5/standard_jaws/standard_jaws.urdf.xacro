@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:macro name="standard_jaws"
+               params="parent prefix mimic_joint use_sim:=false">
+
+    <!-- links -->
+    <link name="${prefix}rs1_130_link">
+      <visual>
+        <geometry>
+          <mesh filename="file://$(find reach_description)/meshes/alpha_5/end_effectors/RS1-130.dae" />
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+      </visual>
+      <!--
+        Use a short, narrow root collision and separate distal/tip proxies.
+        This leaves clearance behind the finger contact region and avoids
+        overlapping the two finger roots in the simulation.
+      -->
+      <collision name="jaw_root_collision">
+        <geometry>
+          <box size="0.010 0.010 0.045" />
+        </geometry>
+        <origin xyz="0.0 -0.009 0.0225" rpy="0 0 0" />
+      </collision>
+      <collision name="jaw_distal_collision">
+        <geometry>
+          <box size="0.006 0.010 0.015" />
+        </geometry>
+        <origin xyz="0.0 -0.0127 0.0675" rpy="0 0 0" />
+      </collision>
+      <collision name="jaw_tip_collision">
+        <geometry>
+          <box size="0.006 0.007 0.010" />
+        </geometry>
+        <origin xyz="0.0 -0.01765 0.080" rpy="0 0 0" />
+      </collision>
+      <inertial>
+        <mass value="0.055" />
+        <origin xyz="0.0 -0.008 0.045" rpy="0 0 0" />
+        <inertia ixx="0.00004125"
+                 ixy="0"
+                 ixz="0"
+                 iyy="0.000037785"
+                 iyz="0"
+                 izz="0.000004785" />
+      </inertial>
+    </link>
+
+    <!-- Increase simulated contact friction on both jaws for reliable object transport. -->
+    <gazebo reference="${prefix}rs1_130_link">
+      <mu1>2.0</mu1>
+      <mu2>2.0</mu2>
+    </gazebo>
+    <gazebo reference="${prefix}rs1_139_link">
+      <mu1>2.0</mu1>
+      <mu2>2.0</mu2>
+    </gazebo>
+
+    <link name="${prefix}rs1_139_link">
+      <visual>
+        <geometry>
+          <mesh filename="file://$(find reach_description)/meshes/alpha_5/end_effectors/RS1-139.dae" />
+        </geometry>
+        <origin xyz="0 0 0"
+                rpy="0 0 0" />
+      </visual>
+      <collision name="jaw_root_collision">
+        <geometry>
+          <box size="0.010 0.010 0.045" />
+        </geometry>
+        <origin xyz="0.0 0.009 0.0225" rpy="0 0 0" />
+      </collision>
+      <collision name="jaw_distal_collision">
+        <geometry>
+          <box size="0.006 0.010 0.015" />
+        </geometry>
+        <origin xyz="0.0 0.0127 0.0675" rpy="0 0 0" />
+      </collision>
+      <collision name="jaw_tip_collision">
+        <geometry>
+          <box size="0.006 0.007 0.010" />
+        </geometry>
+        <origin xyz="0.0 0.01755 0.080" rpy="0 0 0" />
+      </collision>
+      <inertial>
+        <mass value="0.055" />
+        <origin xyz="0.0 0.008 0.045"
+                rpy="0 0 0" />
+        <inertia ixx="0.00004125"
+                 ixy="0"
+                 ixz="0"
+                 iyy="0.000037785"
+                 iyz="0"
+                 izz="0.000004785" />
+      </inertial>
+    </link>
+
+    <!-- define a tcp link for planning/control purposes -->
+    <link name="${prefix}tcp">
+      <inertial>
+        <mass value="0.0001" />
+        <inertia ixx="0.0001"
+                 ixy="0"
+                 ixz="0"
+                 iyy="0.0001"
+                 iyz="0"
+                 izz="0.0001" />
+      </inertial>
+    </link>
+
+    <!-- joints -->
+    <joint name="${prefix}rs1_130_joint"
+           type="revolute">
+      <origin xyz="0 0.0155 0.0069" rpy="0 0 0" />
+      <parent link="${parent}" />
+      <child link="${prefix}rs1_130_link" />
+      <axis xyz="-1 0 0" />
+      <limit lower="0" upper="0.5" effort="10" velocity="10" />
+      <!-- In Gazebo, both jaw joints are controlled explicitly because the
+           selected physics engine does not enforce mimic constraints. -->
+      <xacro:unless value="${use_sim}">
+        <mimic joint="${mimic_joint}"
+               multiplier="51"
+               offset="0" />
+      </xacro:unless>
+    </joint>
+
+    <!-- Gazebo backends do not enforce URDF mimic constraints. In simulation,
+         position-control both jaws directly; the ROS node sends the same angle. -->
+    <xacro:if value="${use_sim}">
+      <gazebo>
+        <plugin filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+          <joint_name>${prefix}rs1_130_joint</joint_name>
+          <topic>/model/${prefix}rs1_130_joint/0/cmd_pos</topic>
+          <p_gain>10.0</p_gain>
+          <i_gain>0.0</i_gain>
+          <d_gain>0.1</d_gain>
+          <i_max>0.2</i_max>
+          <i_min>-0.2</i_min>
+          <cmd_max>2.0</cmd_max>
+          <cmd_min>-2.0</cmd_min>
+        </plugin>
+      </gazebo>
+      <gazebo>
+        <plugin filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+          <joint_name>${prefix}rs1_139_joint</joint_name>
+          <topic>/model/${prefix}rs1_139_joint/0/cmd_pos</topic>
+          <p_gain>10.0</p_gain>
+          <i_gain>0.0</i_gain>
+          <d_gain>0.1</d_gain>
+          <i_max>0.2</i_max>
+          <i_min>-0.2</i_min>
+          <cmd_max>2.0</cmd_max>
+          <cmd_min>-2.0</cmd_min>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+
+    <joint name="${prefix}rs1_139_joint"
+           type="revolute">
+      <origin xyz="0 -0.0155 0.0069"
+              rpy="0 0 0" />
+      <parent link="${parent}" />
+      <child link="${prefix}rs1_139_link" />
+      <axis xyz="1 0 0" />
+      <limit lower="0"
+             upper="0.5"
+             effort="10"
+             velocity="10" />
+      <xacro:unless value="${use_sim}">
+        <mimic joint="${prefix}rs1_130_joint"
+               multiplier="1"
+               offset="0" />
+      </xacro:unless>
+    </joint>
+
+    <joint name="${prefix}tcp_joint"
+           type="fixed">
+      <origin xyz="0 0 0.04"
+              rpy="0 ${-pi / 2} 0" />
+      <parent link="${parent}" />
+      <child link="${prefix}tcp" />
+    </joint>
+
+  </xacro:macro>
+
+</robot>

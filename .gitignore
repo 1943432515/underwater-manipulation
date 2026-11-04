@@ -1,0 +1,9 @@
+/build/
+/install/
+/log/
+/.ros/
+**/__pycache__/
+**/*.py[cod]
+*.bag
+*.db3
+*.mcap
