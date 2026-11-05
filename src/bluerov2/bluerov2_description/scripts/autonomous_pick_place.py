@@ -866,7 +866,7 @@ class AutonomousPickPlace(Node):
             seed = copy.deepcopy(result.solution.joint_state)
         raise RuntimeError("Could not align attached center with placement goal")
 
-    def verify_placement_center(self, link_name, point_offset, timeout=3.0):
+    def verify_placement_center(self, link_name, point_offset, timeout=3.0, *, raise_on_error=True):
         deadline = time.monotonic() + timeout
         last_error = None
         while rclpy.ok() and time.monotonic() < deadline:
@@ -883,8 +883,40 @@ class AutonomousPickPlace(Node):
             last_error = math.dist(center, self.place_position)
             if math.isfinite(last_error) and last_error <= self.position_tolerance:
                 self.get_logger().info(f"Executed placement center error={last_error:.4f} m")
-                return
+                return last_error
+        if not raise_on_error:
+            return last_error
         raise RuntimeError(f"Placement center outside release tolerance: error={last_error}; retaining attachment")
+
+    def verify_physical_placement(self, link_name):
+        offset = self.measure_contact_payload_offset()
+        self.get_logger().info(f"Payload offset change during transport={math.dist(self.payload_offset, offset):.4f} m")
+        self.payload_offset = offset
+        error = self.verify_placement_center(link_name, offset, timeout=0.5, raise_on_error=False)
+        if error is not None and error <= self.position_tolerance:
+            return
+        if error is None or not math.isfinite(error) or error > 0.020:
+            raise RuntimeError(f"Cannot make a bounded physical placement correction: error={error}")
+
+        self.require_physical_contact()
+        self.apply_payload_scene(True)
+        scene_link, scene_offset = self.attached_center_offset()
+        if scene_link != link_name or math.dist(offset, scene_offset) > 0.0001:
+            raise RuntimeError("Corrected payload pose did not reach the planning scene")
+        self.get_logger().info(f"Correcting physical placement by {error:.4f} m")
+        self.move_to("place_contact_correction", link_name, self.place_position, point_offset=offset)
+        self.payload_offset = self.measure_contact_payload_offset()
+        self.verify_placement_center(link_name, self.payload_offset)
+
+    def release_physical_payload(self):
+        self.require_physical_contact()
+        self.phase("transport_complete")
+        self.monitor_physical_contact = False
+        self.set_jaw_angle(self.jaw_open_angle)
+        self.wait_for_gripper(self.jaw_open_angle)
+        self.apply_payload_scene(False)
+        self.handoff_payload_scene(False)
+        self.phase("released")
 
     def move_to(self, label, link_name, position, orientation=None, point_offset=None):
         if point_offset is not None and orientation is not None:
@@ -1191,22 +1223,12 @@ class AutonomousPickPlace(Node):
         place_link, place_offset = self.attached_center_offset()
         self.move_to("place", place_link, self.place_position, point_offset=place_offset)
         if self.transport_mode == "physical_contact":
-            place_offset = self.measure_contact_payload_offset()
-            self.get_logger().info(f"Payload offset change during transport={math.dist(self.payload_offset, place_offset):.4f} m")
-            self.payload_offset = place_offset
-        self.verify_placement_center(place_link, place_offset)
-        if self.transport_mode == "physical_contact":
-            self.require_physical_contact()
-            self.phase("transport_complete")
-            self.monitor_physical_contact = False
-        # Physical mode releases by opening; logical mode opens before detach.
-        self.set_jaw_angle(self.jaw_open_angle)
-        self.wait_for_gripper(self.jaw_open_angle)
-        if self.transport_mode == "physical_contact":
-            self.apply_payload_scene(False)
-            self.handoff_payload_scene(False)
-            self.phase("released")
+            self.verify_physical_placement(place_link)
+            self.release_physical_payload()
         else:
+            self.verify_placement_center(place_link, place_offset)
+            self.set_jaw_angle(self.jaw_open_angle)
+            self.wait_for_gripper(self.jaw_open_angle)
             self.send_grasp_command("detach")
         self.get_logger().info("Pick-and-place cycle completed")
 
