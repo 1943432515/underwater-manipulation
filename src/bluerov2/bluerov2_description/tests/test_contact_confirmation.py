@@ -71,3 +71,28 @@ with patch.object(m.rclpy,'ok',return_value=True),patch.object(m.rclpy,'spin_onc
 node.grasp_command_pub.publish.assert_not_called()
 assert node.contact_confirmation.confirmed.call_count==2
 print('PASS: contact expiring during subscriber discovery cannot authorize attach')
+
+
+# Two non-antipodal contacts are a chord. Its midpoint misses the sphere center.
+from math import dist, sqrt
+
+sphere = BilateralContactConfirmation("sphere", ["left", "right"])
+def chord_contact(finger, x):
+    y = sqrt(0.015**2 - x*x)
+    return NS(collision1=NS(name="sphere::body::surface"),
+              collision2=NS(name=f"bluerov2::{finger}::tip"),
+              positions=[NS(x=x, y=y, z=0.0)],
+              normals=[NS(x=-x/0.015, y=-y/0.015, z=0.0)])
+
+left = chord_contact("left", -0.012)
+right = chord_contact("right", 0.012)
+# Collision order or normal sign cannot change the accepted sphere center.
+right.collision1, right.collision2 = right.collision2, right.collision1
+right.normals[0].x *= -1
+right.normals[0].y *= -1
+residual, center = sphere.estimate_sphere_center([left, right], 0.015)
+assert residual < 1e-12 and dist(center, (0, 0, 0)) < 1e-12
+assert sphere.estimate_sphere_center([left], 0.015) is None
+right.positions[0].z = 0.005
+assert sphere.estimate_sphere_center([left, right], 0.015) is None
+print("PASS: normal geometry recovers the center from a chord and rejects one-sided or inconsistent geometry")

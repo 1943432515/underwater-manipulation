@@ -155,6 +155,7 @@ class AutonomousPickPlace(Node):
         self.contact_fault = None
         self.active_motion_handle = None
         self.payload_offset = None
+        self.latest_target_contacts = None
         self.scene_payload_owned = False
         self.approach_guard_active = False
         self.approach_guard_since_ns = 0
@@ -335,10 +336,13 @@ class AutonomousPickPlace(Node):
 
     def on_target_contacts(self, msg):
         stamp_ns = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        previous_stamp = self.contact_confirmation.last_ns
         self.contact_confirmation.update(
             stamp_ns, self.get_clock().now().nanoseconds, time.monotonic(),
             [(v.collision1.name, v.collision2.name) for v in msg.contacts],
         )
+        if stamp_ns != previous_stamp and stamp_ns == self.contact_confirmation.last_ns:
+            self.latest_target_contacts = msg
         if (self.approach_guard_active and stamp_ns > self.approach_guard_since_ns
                 and 0 <= self.get_clock().now().nanoseconds - stamp_ns <= 200_000_000):
             for contact in msg.contacts:
@@ -346,6 +350,40 @@ class AutonomousPickPlace(Node):
                 if models == {self.target_id, "bluerov2"}:
                     self.fail_physical_contact("Unexpected target contact during open-gripper approach")
                     break
+
+    def measure_contact_payload_offset(self, timeout=2.0):
+        deadline = time.monotonic() + timeout
+        sample = None
+        while rclpy.ok() and time.monotonic() < deadline:
+            self.require_physical_contact()
+            msg = self.latest_target_contacts
+            if sample is None and msg is not None and msg.header.frame_id in ("", "world", "ocean"):
+                stamp = rclpy.time.Time.from_msg(msg.header.stamp)
+                if 0 <= self.get_clock().now().nanoseconds - stamp.nanoseconds <= 200_000_000:
+                    estimate = self.contact_confirmation.estimate_sphere_center(msg.contacts, 0.015)
+                    if estimate is not None:
+                        residual, center = estimate
+                        sample = PoseStamped()
+                        # The Gazebo contact bridge supplies world coordinates.
+                        sample.header.frame_id = "world"
+                        sample.header.stamp = msg.header.stamp
+                        sample.pose.position.x, sample.pose.position.y, sample.pose.position.z = center
+                        sample.pose.orientation.w = 1.0
+            if sample is not None:
+                try:
+                    point = self.tf_buffer.transform(sample, self.parent_link, timeout=Duration(seconds=0.0)).pose.position
+                except TransformException:
+                    # Hold the contact sample while TF catches up to its source stamp.
+                    rclpy.spin_once(self, timeout_sec=0.05)
+                    continue
+                offset = (point.x, point.y, point.z)
+                distance = math.dist(offset, self.grasp_offset)
+                if not math.isfinite(distance) or distance > 0.025:
+                    raise RuntimeError("Contact-derived sphere center is outside the grasp region")
+                self.get_logger().info(f"Contact sphere center in {self.parent_link}: {offset}, normal agreement={residual:.5f} m")
+                return offset
+            rclpy.spin_once(self, timeout_sec=0.05)
+        raise RuntimeError("No valid bilateral sphere center with source-stamped TF")
 
     def close_and_verify_grasp(self, timeout=12.0):
         if not self.require_bilateral_contact:
@@ -1138,12 +1176,17 @@ class AutonomousPickPlace(Node):
             self.monitor_physical_contact = True
             self.require_physical_contact()
             self.phase("contacts_confirmed")
+            self.payload_offset = self.measure_contact_payload_offset()
             self.apply_payload_scene(True)
             self.phase("payload_scene_added")
         else:
             self.send_grasp_command("attach")
         place_link, place_offset = self.attached_center_offset()
         self.move_to("place", place_link, self.place_position, point_offset=place_offset)
+        if self.transport_mode == "physical_contact":
+            place_offset = self.measure_contact_payload_offset()
+            self.get_logger().info(f"Payload offset change during transport={math.dist(self.payload_offset, place_offset):.4f} m")
+            self.payload_offset = place_offset
         self.verify_placement_center(place_link, place_offset)
         if self.transport_mode == "physical_contact":
             self.require_physical_contact()

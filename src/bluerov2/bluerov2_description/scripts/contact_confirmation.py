@@ -31,13 +31,7 @@ class BilateralContactConfirmation:
             return
         if self.last_ns is not None and stamp_ns<=self.last_ns:
             return
-        touched=set()
-        for a,b in collision_pairs:
-            a,b=a.split('::'),b.split('::')
-            for target,other in [(a,b),(b,a)]:
-                if (target[0]==self.target and len(other)>=3
-                        and other[0]==self.robot_model and other[1] in self.fingers):
-                    touched.add(other[1])
+        touched = {self.matching_finger(a, b) for a, b in collision_pairs} - {None}
         if touched!=self.fingers:
             self.start_ns=None
             self.last_ns=stamp_ns
@@ -52,3 +46,39 @@ class BilateralContactConfirmation:
         return (self.start_ns is not None and self.last_ns-self.start_ns>=self.hold_ns
                 and 0<=now_ns-self.last_ns<=self.max_age_ns
                 and 0<=wall_s-self.last_wall<=self.max_wall_age_s)
+
+    def matching_finger(self, collision1, collision2):
+        a, b = collision1.split('::'), collision2.split('::')
+        for target, other in ((a, b), (b, a)):
+            if (target[0] == self.target and len(other) >= 3
+                    and other[0] == self.robot_model and other[1] in self.fingers):
+                return other[1]
+        return None
+
+    def estimate_sphere_center(self, contacts, radius):
+        """Find agreeing centers one radius along the two surface normals."""
+        samples = {finger: [] for finger in self.fingers}
+        for contact in contacts:
+            finger = self.matching_finger(contact.collision1.name, contact.collision2.name)
+            if finger is None or len(contact.positions) != len(contact.normals):
+                continue
+            for point, normal in zip(contact.positions, contact.normals):
+                position = (point.x, point.y, point.z)
+                direction = (normal.x, normal.y, normal.z)
+                length = math.hypot(*direction)
+                if not all(math.isfinite(v) for v in position) or not 0.9 <= length <= 1.1:
+                    continue
+                step = tuple(radius * v / length for v in direction)
+                for sign in (-1.0, 1.0):
+                    center = tuple(p + sign * v for p, v in zip(position, step))
+                    samples[finger].append((position, center))
+        left, right = samples.values()
+        best = None
+        for pa, ca in left:
+            for pb, cb in right:
+                if math.dist(pa, pb) < radius:
+                    continue  # Near-coincident points do not constrain a center.
+                residual = math.dist(ca, cb)
+                if residual <= 0.002 and (best is None or residual < best[0]):
+                    best = residual, tuple((a + b) / 2.0 for a, b in zip(ca, cb))
+        return best
