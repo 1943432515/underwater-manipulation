@@ -143,6 +143,7 @@ class AutonomousPickPlace(Node):
         if not math.isfinite(self.visual_lock_max_age) or self.visual_lock_max_age <= 0:
             raise ValueError("visual_lock_max_age must be positive and finite")
         self.visual_lock = None
+        self.visual_lock_confirmed_ns = None
         self.latest_detection = None
         self.detection_generation = 0
         self.latest_joint_state = None
@@ -393,11 +394,23 @@ class AutonomousPickPlace(Node):
                 continue  # Spin TF callbacks while keeping this capture time.
         raise TimeoutError("No fresh world-frame visual lock at the required capture time")
 
+    def confirm_stationary_visual_lock(self, initial, observation):
+        a, b = initial.pose.position, observation.pose.position
+        innovation = math.dist((a.x, a.y, a.z), (b.x, b.y, b.z))
+        if not math.isfinite(innovation) or innovation > 0.01:
+            raise RuntimeError("Target moved over 10 mm before visual lock; refusing final approach")
+        # Keep the clear initial sphere geometry. At pregrasp a finger can
+        # clip the silhouette, biasing the fresh projection by millimeters.
+        # Track observation time separately from the position provenance.
+        self.visual_lock = copy.deepcopy(initial)
+        stamp = observation.header.stamp
+        self.visual_lock_confirmed_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
+        self.get_logger().info(f"Stationary target confirmed at pregrasp: visual difference={innovation:.4f} m")
+
     def locked_target_in_frame(self, frame):
-        if self.visual_lock is None:
+        if self.visual_lock is None or self.visual_lock_confirmed_ns is None:
             raise RuntimeError("No pregrasp visual lock")
-        stamp = self.visual_lock.header.stamp
-        age = self.get_clock().now().nanoseconds - (stamp.sec * 1_000_000_000 + stamp.nanosec)
+        age = self.get_clock().now().nanoseconds - self.visual_lock_confirmed_ns
         if not 0 <= age <= self.visual_lock_max_age * 1e9:
             raise RuntimeError("Pregrasp visual lock exceeded its prediction horizon")
         # This is an explicitly stationary world-target prediction, not a fresh
@@ -1025,7 +1038,7 @@ class AutonomousPickPlace(Node):
 
         target = self.get_target_in_planning_frame()
         if self.transport_mode == "physical_contact":
-            self.initial_visual_world = self.capture_world_detection()
+            initial_visual_world = self.capture_world_detection()
         q = self.grasp_orientation
         if any(abs(a-b) > 1e-9 for a,b in zip(self.grasp_offset, self.modeled_grasp_offset)):
             raise RuntimeError("grasp_offset must match the modeled grasp_center link")
@@ -1055,10 +1068,8 @@ class AutonomousPickPlace(Node):
         self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
         if self.transport_mode == "physical_contact":
             finished_ns = self.get_clock().now().nanoseconds
-            self.visual_lock = self.capture_world_detection(after_ns=finished_ns)
-            a, b = self.initial_visual_world.pose.position, self.visual_lock.pose.position
-            if math.dist((a.x,a.y,a.z), (b.x,b.y,b.z)) > 0.01:
-                raise RuntimeError("Target moved over 10 mm before visual lock; refusing final approach")
+            observation = self.capture_world_detection(after_ns=finished_ns)
+            self.confirm_stationary_visual_lock(initial_visual_world, observation)
             self.update_locked_scene_target()
             locked = self.locked_target_in_frame(self.planning_frame).pose.position
             grasp_position = [locked.x, locked.y, locked.z]

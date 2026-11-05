@@ -22,6 +22,7 @@ assert locked.header.frame_id=='world' and locked.header.stamp.nanosec==100_000_
 assert all(v.args[0].header.stamp.sec==20 and v.args[0].header.stamp.nanosec==100_000_000 for v in node.tf_buffer.transform.call_args_list)
 assert all(v.kwargs['timeout'].nanoseconds==0 for v in node.tf_buffer.transform.call_args_list)
 node.visual_lock=locked;node.visual_lock_max_age=45.
+node.visual_lock_confirmed_ns=20_100_000_000
 node.tf_buffer.transform.side_effect=None;node.tf_buffer.transform.return_value=world
 m.AutonomousPickPlace.locked_target_in_frame(node,'base')
 assert node.tf_buffer.transform.call_args.args[0].header.stamp.sec==0
@@ -45,3 +46,15 @@ n=NS(require_physical_contact=Mock(),locked_target_in_frame=Mock(return_value=ta
 assert m.AutonomousPickPlace.predict_locked_alignment(n)[-1]<1e-12
 n.require_physical_contact.assert_called_once()
 print('PASS: pregrasp lock rejects stale/future/pre-motion images, retains capture-time TF during catch-up, bounds prediction age and preserves provenance; predicted alignment remains distinct from contact confirmation')
+
+initial=PoseStamped();initial.header.stamp.sec=1;initial.pose.position.x=.55
+observation=PoseStamped();observation.header.stamp.sec=20;observation.pose.position.x=.556
+node.get_logger=lambda:Mock()
+m.AutonomousPickPlace.confirm_stationary_visual_lock(node,initial,observation)
+assert node.visual_lock.pose.position.x==.55 and node.visual_lock.header.stamp.sec==1
+assert node.visual_lock_confirmed_ns==20_000_000_000
+observation.pose.position.x=.57
+try:m.AutonomousPickPlace.confirm_stationary_visual_lock(node,initial,observation)
+except RuntimeError:pass
+else:raise AssertionError('Shifted target accepted as stationary')
+print('PASS: pregrasp confirmation preserves clear initial geometry and rejects large target displacement')
