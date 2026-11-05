@@ -65,6 +65,7 @@ class AutonomousPickPlace(Node):
         # The current finger proxies cross at zero; .35 rad clears the 30 mm target.
         self.declare_parameter("jaw_open_angle", 0.35)
         self.declare_parameter("jaw_close_angle", 0.08)
+        self.declare_parameter("physical_release_ramp_seconds", 0.0)
         self.declare_parameter("require_bilateral_contact", physical)
         self.declare_parameter("position_tolerance", 0.006)
         self.declare_parameter("planning_time", 10.0)
@@ -98,6 +99,11 @@ class AutonomousPickPlace(Node):
         self.place_position = list(self.get_parameter("place_position").value)
         self.jaw_open_angle = float(self.get_parameter("jaw_open_angle").value)
         self.jaw_close_angle = float(self.get_parameter("jaw_close_angle").value)
+        self.physical_release_ramp_seconds = float(self.get_parameter("physical_release_ramp_seconds").value)
+        if not 0.0 <= self.physical_release_ramp_seconds <= 5.0:
+            raise ValueError("physical_release_ramp_seconds must be in [0, 5]")
+        if physical and self.physical_release_ramp_seconds > 0 and self.jaw_open_angle <= self.jaw_close_angle:
+            raise ValueError("Physical release ramp requires an open angle above the close angle")
         self.position_tolerance = float(self.get_parameter("position_tolerance").value)
         self.planning_time = float(self.get_parameter("planning_time").value)
         self.planning_retries = int(self.get_parameter("planning_retries").value)
@@ -908,11 +914,31 @@ class AutonomousPickPlace(Node):
         self.payload_offset = self.measure_contact_payload_offset()
         self.verify_placement_center(link_name, self.payload_offset)
 
+    def open_physical_release_jaws(self):
+        duration = self.physical_release_ramp_seconds
+        if duration == 0:
+            self.set_jaw_angle(self.jaw_open_angle)
+            return
+        steps = math.ceil(duration / 0.05)
+        step_ns = round(duration * 1e9 / steps)
+        deadline = time.monotonic() + 30.0
+        for index in range(1, steps + 1):
+            # Time from the preceding setpoint, so a slow service call never
+            # causes a burst of skipped intermediate angles.
+            next_stamp = self.get_clock().now().nanoseconds + step_ns
+            while self.get_clock().now().nanoseconds < next_stamp:
+                if not rclpy.ok() or time.monotonic() >= deadline:
+                    raise TimeoutError("Physical release ramp did not advance")
+                rclpy.spin_once(self, timeout_sec=0.02)
+            fraction = index / steps
+            self.set_jaw_angle(self.jaw_close_angle + fraction * (self.jaw_open_angle - self.jaw_close_angle))
+
     def release_physical_payload(self):
         self.require_physical_contact()
         self.phase("transport_complete")
+        self.phase("release_started")
         self.monitor_physical_contact = False
-        self.set_jaw_angle(self.jaw_open_angle)
+        self.open_physical_release_jaws()
         self.wait_for_gripper(self.jaw_open_angle)
         self.apply_payload_scene(False)
         self.handoff_payload_scene(False)

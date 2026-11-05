@@ -86,3 +86,25 @@ except RuntimeError:pass
 else:raise AssertionError("Stale planning payload authorized correction")
 node.move_to.assert_not_called()
 print("PASS: placement correction is bounded, verifies planning payload readback and remeasures before release")
+
+
+from unittest.mock import patch
+node = NS(physical_release_ramp_seconds=0.0, jaw_close_angle=.08,
+          jaw_open_angle=.35, set_jaw_angle=Mock())
+m.AutonomousPickPlace.open_physical_release_jaws(node)
+node.set_jaw_angle.assert_called_once_with(.35)
+
+# Each intermediate command must wait for another simulated-time interval.
+now = 0
+commands = []
+def spin(*args, **kwargs):
+    global now
+    now += 25_000_000
+node.physical_release_ramp_seconds = .20
+node.get_clock = lambda: NS(now=lambda:NS(nanoseconds=now))
+node.set_jaw_angle = lambda value: commands.append((now,value))
+with patch.object(m.rclpy,'ok',return_value=True), patch.object(m.rclpy,'spin_once',side_effect=spin):
+    m.AutonomousPickPlace.open_physical_release_jaws(node)
+assert [t for t,_ in commands] == [50_000_000,100_000_000,150_000_000,200_000_000]
+assert all(abs(value-expected)<1e-12 for (_,value),expected in zip(commands,(.1475,.215,.2825,.35)))
+print("PASS: physical release ramp uses ordered simulated-time setpoints and preserves immediate release option")
