@@ -1,0 +1,6 @@
+[INFO] [1793909122.069039264] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793909122.076715463] [autonomous_pick_place]: Target in bluerov2/base_link: (0.556, 0.051, -0.071)
+[INFO] [1793909122.173897746] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793909122.180430464] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.476, 0.051, -0.059)
+[INFO] [1793909249.941861526] [autonomous_pick_place]: pregrasp complete; trajectory points=597
+[ERROR] [1793909250.264745369] [autonomous_pick_place]: Pick-and-place mission stopped: Target moved over 10 mm before visual lock; refusing final approach

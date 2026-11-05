@@ -1,0 +1,20 @@
+{
+  "revision": "c15362f",
+  "transport_mode": "physical_contact",
+  "ROS_DOMAIN_ID": 168,
+  "GZ_PARTITION": "candidate_clean_repro",
+  "pregrasp_distance_m": 0.13,
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "status": "workflow_completed",
+  "phase": "done",
+  "reset_exit_code": 0,
+  "mission_exit_code": 0,
+  "observer_exit_code": 0,
+  "audit_exit_code": 0,
+  "first_error_m": 0.01183165837018703,
+  "two_second_error_m": 0.01194493681548182
+}
