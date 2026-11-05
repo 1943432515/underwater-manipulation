@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "observed_attachment_events": 0,
+  "fixtures": [
+    {
+      "fixture": 1,
+      "offset_source_trial": 14,
+      "contact_gate_confirmed": true,
+      "stationary_shift_mm": 0.011186799936292938,
+      "motion_shift_mm": 8.852977156441709,
+      "bilateral_motion_samples": 2577,
+      "bilateral_motion_span_sim_s": 3.528,
+      "bilateral_motion_max_gap_sim_s": 0.006,
+      "profile": "transport_then_timed",
+      "pre_correction_normal_opposition_median": 0.7362629117200844,
+      "pre_correction_normal_opposition_samples": 74,
+      "transport_shift_mm": 10.897023153325948,
+      "correction_start_difference_mm": 0.2232222722528049,
+      "bilateral_transport_samples": 7637,
+      "bilateral_transport_max_gap_sim_s": 0.01,
+      "feedback_samples_in_command_window": 135,
+      "source_path_rms_joint_distance_rad": 0.004588670342338191,
+      "settled_endpoint_joint_distance_rad": 1.5280329201558088e-07
+    },
+    {
+      "fixture": 2,
+      "offset_source_trial": 14,
+      "contact_gate_confirmed": true,
+      "stationary_shift_mm": 0.011236568351568646,
+      "motion_shift_mm": 8.64731927920976,
+      "bilateral_motion_samples": 2498,
+      "bilateral_motion_span_sim_s": 3.475,
+      "bilateral_motion_max_gap_sim_s": 0.009,
+      "profile": "transport_then_timed",
+      "pre_correction_normal_opposition_median": 0.7361330568151724,
+      "pre_correction_normal_opposition_samples": 79,
+      "transport_shift_mm": 10.900896303952832,
+      "correction_start_difference_mm": 0.20519819105097417,
+      "bilateral_transport_samples": 7535,
+      "bilateral_transport_max_gap_sim_s": 0.012,
+      "feedback_samples_in_command_window": 135,
+      "source_path_rms_joint_distance_rad": 0.004596478279460323,
+      "settled_endpoint_joint_distance_rad": 2.0389040377702571e-07
+    }
+  ],
+  "source_waypoints": 111,
+  "source_duration_sim_s": 2.718,
+  "source_max_gap_sim_s": 0.035,
+  "source_vs_straight_max_joint_distance_rad": 0.016360878045173822,
+  "tracking_note": "Measured and reference times are aligned at command issuance. Transport and controller latency are included in the tracking residual."
+}
