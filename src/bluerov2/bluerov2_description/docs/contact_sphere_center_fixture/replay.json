@@ -1,0 +1,8 @@
+{
+  "candidate_samples": 598,
+  "accepted_samples": 598,
+  "median_error_m": 0.00013266393114185263,
+  "max_error_m": 0.00014170407755788067,
+  "median_agreement_residual_m": 0.00038936328041019636,
+  "note": "Fixture contact points in world coordinates, nearest recorded target truth within 20 ms simulated time."
+}
