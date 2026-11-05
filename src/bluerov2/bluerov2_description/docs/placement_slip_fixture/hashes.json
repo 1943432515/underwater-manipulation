@@ -1,0 +1,15 @@
+{
+  "README.md": "6d73e9335c32450d82d66982077b1f9188136fb32f7f19b8eff6f40382ecc1ae",
+  "analysis.json": "d6001636aa997043353b4aedae186bfc69a04e4598b303181b422127b29372ea",
+  "analyze_physical_handoff.py": "d51054789259fdbd3818adfaad34569fe0937509188c63e6ddac579c273e3811",
+  "pre_fixture_scene_recovery.json": "3a3ce7ca9e73089ef6ca06dddf24d338708b15c992c6babc281bb73bf5582a2e",
+  "prepare_placement_slip_fixture.py": "a5fad496c5aa46e30bd25fdebd14631741eadfae045182a050a90b2aa2d5fca7",
+  "run_jaw_contact_fixture05.py": "c2538334f91b12a251f5618700de0d4b33f9166e5ba1c37b573904f2a65b7e59",
+  "run_placement_slip_fixture.py": "ef6c14e738df16df3e73d7bac62ba651f6a53c9a649465d51f97e7d96eb1b795",
+  "setup_attempt_1.json": "c5cbca00719129ca33937b92b68275185ad19098558da1e90ba4bd22963e3b0e",
+  "setup_attempt_2.json": "9f0425953fd9e5b1440f1d7950c333a0cf4b5f559d5f10f4372e5d51325de719",
+  "setup_attempt_3.json": "2b06dd83d1298e2d628cb8a2f33247078c94f964d26b6868eb9c57d062fdeb2a",
+  "summarize_placement_slip_fixture.py": "176a8ce13abab7eaf47b9789522302b5711691c5439ceff38e77f91d226b7dda",
+  "summary.json": "c7a65105940c2250c3056e9dc1f1f77f8ebff53991fdc72c22bba5ca66c4f5e3",
+  "trace.zip": "5ec2738dbaae23750eb707c027734177b0e1ac09b0185d71b3fad886d39fb38f"
+}

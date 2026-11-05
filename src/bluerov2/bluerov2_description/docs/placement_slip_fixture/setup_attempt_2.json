@@ -1,0 +1,25 @@
+{
+  "status": "failed",
+  "fixtures": [],
+  "note": "Ground-truth TF fixture placement. The same joint-space move tests two initial sphere positions with no attachment. Raw contacts recorded independently.",
+  "joint_names": [
+    "bluerov2/alpha5_axis_b",
+    "bluerov2/alpha5_axis_c",
+    "bluerov2/alpha5_axis_d",
+    "bluerov2/alpha5_axis_e"
+  ],
+  "start_joints_rad": [
+    0.001352782914894431,
+    1.7584889090970508,
+    0.6902460345055237,
+    3.7547271943372484
+  ],
+  "end_joints_rad": [
+    0.0013110085698188607,
+    1.8430941480716347,
+    0.7626788458447401,
+    3.768539250480682
+  ],
+  "motion_sim_s": 4,
+  "failure": "Lookup would require extrapolation into the past.  Requested time 2450.030000 but the earliest data is at time 2450.353000, when looking up transform from frame [bluerov2/alpha5_m1_link] to frame [world]"
+}
