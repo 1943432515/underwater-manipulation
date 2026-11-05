@@ -1,0 +1,6 @@
+[INFO] [1793910007.783657935] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793910007.788393842] [autonomous_pick_place]: Target in bluerov2/base_link: (0.554, 0.051, -0.072)
+[INFO] [1793910008.660138117] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793910008.674374450] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.426, 0.051, -0.053)
+[INFO] [1793910144.625537889] [autonomous_pick_place]: pregrasp complete; trajectory points=699
+[ERROR] [1793910149.626867209] [autonomous_pick_place]: Pick-and-place mission stopped: No fresh world-frame visual lock at the required capture time

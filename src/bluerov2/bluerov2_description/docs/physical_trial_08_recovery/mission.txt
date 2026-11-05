@@ -1,0 +1,9 @@
+[ERROR] [1793910564.280932638] [autonomous_pick_place]: Bilateral target contact lost during physical transport
+Traceback (most recent call last):
+  File "/mnt/c/Users/A/Documents/ChatGPT/大四毕设/output/run_physical_trial08_recovery.py", line 38, in <module>
+    node.handoff_payload_scene(True)
+  File "/home/qx012/underwater_ws/src/bluerov2/bluerov2_description/scripts/autonomous_pick_place.py", line 244, in handoff_payload_scene
+    self.require_physical_contact()
+  File "/home/qx012/underwater_ws/src/bluerov2/bluerov2_description/scripts/autonomous_pick_place.py", line 223, in require_physical_contact
+    raise RuntimeError(self.contact_fault)
+RuntimeError: Bilateral target contact lost during physical transport

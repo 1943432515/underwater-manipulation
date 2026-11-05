@@ -54,3 +54,35 @@ assert scene.world.collision_objects[0].header.frame_id=='world'
 assert scene.world.collision_objects[0].primitive_poses[0].position.x==1.
 node.grasp_command_pub.publish.assert_not_called()
 print('PASS: physical mode forbids Gazebo attach/detach; contact loss cancels and propagates; payload bookkeeping changes only MoveIt scene')
+
+
+def correction_case(error, offset=(0., 0., .18)):
+    return NS(payload_offset=(0.,0.,.187), position_tolerance=.006,
+              place_position=(.55,.2,-.12), get_logger=lambda:Mock(),
+              measure_contact_payload_offset=Mock(return_value=offset),
+              verify_placement_center=Mock(return_value=error),
+              require_physical_contact=Mock(), apply_payload_scene=Mock(),
+              attached_center_offset=Mock(return_value=("wrist",offset)), move_to=Mock())
+
+node = correction_case(.0073)
+m.AutonomousPickPlace.verify_physical_placement(node,"wrist")
+node.apply_payload_scene.assert_called_once_with(True)
+node.move_to.assert_called_once_with("place_contact_correction","wrist",node.place_position,point_offset=(0.,0.,.18))
+assert node.measure_contact_payload_offset.call_count == 2
+assert node.verify_placement_center.call_count == 2
+node = correction_case(.004)
+m.AutonomousPickPlace.verify_physical_placement(node,"wrist")
+node.move_to.assert_not_called()
+for error in (None,.021,float("nan")):
+    node = correction_case(error)
+    try:m.AutonomousPickPlace.verify_physical_placement(node,"wrist")
+    except RuntimeError:pass
+    else:raise AssertionError("Unsafe or unavailable placement measurement authorized motion")
+    node.move_to.assert_not_called()
+node = correction_case(.0073)
+node.attached_center_offset.return_value = ("wrist",(0.,0.,.187))
+try:m.AutonomousPickPlace.verify_physical_placement(node,"wrist")
+except RuntimeError:pass
+else:raise AssertionError("Stale planning payload authorized correction")
+node.move_to.assert_not_called()
+print("PASS: placement correction is bounded, verifies planning payload readback and remeasures before release")
