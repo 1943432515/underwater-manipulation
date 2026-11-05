@@ -918,6 +918,19 @@ class AutonomousPickPlace(Node):
         self.handoff_payload_scene(False)
         self.phase("released")
 
+    def constrain_physical_wrist_path(self, request, label):
+        if self.transport_mode != "physical_contact" or self.ik_wrist_roll_seed < 0 or label == "pregrasp":
+            return
+        # Pregrasp establishes the roll. Later motion must hold it along the
+        # path as well as at the IK goal, to avoid reorienting the contact plane.
+        constraint = JointConstraint()
+        constraint.joint_name = "bluerov2/alpha5_axis_b"
+        constraint.position = self.ik_wrist_roll_seed
+        constraint.tolerance_above = 0.04
+        constraint.tolerance_below = 0.04
+        constraint.weight = 1.0
+        request.path_constraints.joint_constraints.append(constraint)
+
     def move_to(self, label, link_name, position, orientation=None, point_offset=None):
         if point_offset is not None and orientation is not None:
             raise ValueError("Offset point goals currently require position-only planning")
@@ -931,6 +944,7 @@ class AutonomousPickPlace(Node):
         request.request.allowed_planning_time = self.planning_time
         request.request.max_velocity_scaling_factor = self.velocity_scaling
         request.request.max_acceleration_scaling_factor = self.acceleration_scaling
+        self.constrain_physical_wrist_path(request.request, label)
         request.request.workspace_parameters.header.frame_id = self.planning_frame
         request.request.workspace_parameters.min_corner.x = -1.0
         request.request.workspace_parameters.min_corner.y = -1.0

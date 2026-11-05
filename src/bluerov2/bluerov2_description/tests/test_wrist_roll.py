@@ -46,3 +46,25 @@ else:
     raise AssertionError('Inconsistent FK accepted')
 node.validity_client.call_async.assert_not_called()
 print('PASS: wrist seed, disabled mode, missing joint and inconsistent FK rejection')
+
+
+from moveit_msgs.msg import MotionPlanRequest
+from types import SimpleNamespace
+
+for mode, seed, label, expected in [
+    ("physical_contact", 0.0, "grasp", 1),
+    ("physical_contact", 1.57, "place_contact_correction", 1),
+    ("physical_contact", 1.57, "pregrasp", 0),
+    ("physical_contact", -1.0, "place", 0),
+    ("logical_attach", 1.57, "place", 0),
+]:
+    request = MotionPlanRequest()
+    node = SimpleNamespace(transport_mode=mode, ik_wrist_roll_seed=seed)
+    m.AutonomousPickPlace.constrain_physical_wrist_path(node, request, label)
+    constraints = request.path_constraints.joint_constraints
+    assert len(constraints) == expected
+    if expected:
+        assert constraints[0].joint_name == "bluerov2/alpha5_axis_b"
+        assert constraints[0].position == seed
+        assert constraints[0].tolerance_below == constraints[0].tolerance_above == 0.04
+print("PASS: physical wrist roll stays bounded after pregrasp; unspecified and logical paths unchanged")
