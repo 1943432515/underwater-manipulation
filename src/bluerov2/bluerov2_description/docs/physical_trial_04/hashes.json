@@ -1,0 +1,15 @@
+{
+  "README.md": "e26aafbbbd2bca74547b6ee01eff3f6e74019ee714d7588ce2a6fcd1dc2e7637",
+  "analysis.json": "18947be22e417067f3ab340823e7a2c13426bad483dead2f434dbde2df55aef1",
+  "analyze_physical_handoff.py": "84df5ab0f174759baae7288ac52909476938a29723384a49ad1245d9b176ea87",
+  "approach.txt": "b9f6f72587743dc303d2de92119e127235539276cd276e7c634198fa0f597004",
+  "contacts.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mission.txt": "e5b30da58967c703dfb4655f77b45be193eff406566c676c975a92ce45d531e5",
+  "observer.txt": "f5cb34466d7072fb69960567848906c6e2b15a13a651f7e2841e85f703226b51",
+  "partially_occluded_pregrasp.png": "ee7a3cee2b4f1b9c88338053147ea6e2baed28d10dde8e564a23f5912193e4ec",
+  "raw_records.zip": "2d42fb0c83c4a49f7daba13dba70b3e9f4c1a303f92224fd51f075486b9b33e9",
+  "reset.txt": "6052003d767aaa16cc6a04bfeab6efd00ebcdac59847adc9719c67008db90e68",
+  "run.json": "7c3edfc5e052aea52fe134e11a2653eae94fb184c5dd9006f8a8d3cbea172ae8",
+  "run_physical_trial04.py": "b4db0aade5a60372f227584c03f6fed694857af27efd5da420e9f443e30fa59f",
+  "service_logs.zip": "c554ac995dab7af3d05a89358e8d74c5be0a439d8a28abde1fd2f51c989754da"
+}
