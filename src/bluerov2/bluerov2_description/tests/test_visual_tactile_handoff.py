@@ -1,0 +1,47 @@
+import importlib.util
+from pathlib import Path
+import sys
+from types import SimpleNamespace as NS
+from unittest.mock import Mock,patch
+from geometry_msgs.msg import PoseStamped,Transform
+root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'scripts'))
+spec=importlib.util.spec_from_file_location('mission',root/'scripts/autonomous_pick_place.py')
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+node=NS(latest_detection=None,max_detection_age=1.,get_clock=lambda:NS(now=lambda:NS(nanoseconds=20_300_000_000)),
+        tf_buffer=Mock())
+node.detection_is_fresh=lambda msg:m.AutonomousPickPlace.detection_is_fresh(node,msg)
+stamps=iter([(19,0),(21,0),(20,100_000_000),(20,200_000_000)])
+def spin(*args,**kwargs):
+    sec,nsec=next(stamps);p=PoseStamped();p.header.frame_id='camera';p.header.stamp.sec=sec;p.header.stamp.nanosec=nsec
+    node.latest_detection=p
+world=PoseStamped();world.header.frame_id='world'
+node.tf_buffer.transform.side_effect=[m.TransformException('future'),world]
+with patch.object(m.rclpy,'ok',return_value=True),patch.object(m.rclpy,'spin_once',side_effect=spin):
+    locked=m.AutonomousPickPlace.capture_world_detection(node,after_ns=20_000_000_000)
+assert locked.header.frame_id=='world' and locked.header.stamp.nanosec==100_000_000
+assert all(v.args[0].header.stamp.sec==20 and v.args[0].header.stamp.nanosec==100_000_000 for v in node.tf_buffer.transform.call_args_list)
+assert all(v.kwargs['timeout'].nanoseconds==0 for v in node.tf_buffer.transform.call_args_list)
+node.visual_lock=locked;node.visual_lock_max_age=45.
+node.tf_buffer.transform.side_effect=None;node.tf_buffer.transform.return_value=world
+m.AutonomousPickPlace.locked_target_in_frame(node,'base')
+assert node.tf_buffer.transform.call_args.args[0].header.stamp.sec==0
+assert node.visual_lock.header.stamp.sec==20 # Latest-time prediction never rewrites capture provenance.
+for now in [19_000_000_000,66_000_000_000]:
+    node.get_clock=lambda:NS(now=lambda:NS(nanoseconds=now))
+    node.tf_buffer.transform.reset_mock()
+    try:m.AutonomousPickPlace.locked_target_in_frame(node,'base')
+    except RuntimeError:pass
+    else:raise AssertionError('Unbounded or future lock accepted')
+    node.tf_buffer.transform.assert_not_called()
+node.visual_lock=None
+try:m.AutonomousPickPlace.locked_target_in_frame(node,'base')
+except RuntimeError:pass
+else:raise AssertionError('Missing lock accepted')
+tf=Transform();tf.translation.x=1.;tf.rotation.w=1.
+target=PoseStamped();target.pose.position.x=1.;target.pose.position.z=.185
+n=NS(require_physical_contact=Mock(),locked_target_in_frame=Mock(return_value=target),planning_frame='base',parent_link='wrist',
+     tf_buffer=NS(lookup_transform=Mock(return_value=NS(transform=tf))),grasp_offset=[0.,0.,.185],
+     rotate_vector_xyzw=m.AutonomousPickPlace.rotate_vector_xyzw,get_logger=lambda:Mock())
+assert m.AutonomousPickPlace.predict_locked_alignment(n)[-1]<1e-12
+n.require_physical_contact.assert_called_once()
+print('PASS: pregrasp lock rejects stale/future/pre-motion images, retains capture-time TF during catch-up, bounds prediction age and preserves provenance; predicted alignment remains distinct from contact confirmation')

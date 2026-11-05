@@ -55,6 +55,7 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("grasp_offset", self.modeled_grasp_offset)
         self.declare_parameter("grasp_alignment_tolerance", 0.006 if physical else 0.04)
         self.declare_parameter("max_detection_age", 1.0)
+        self.declare_parameter("visual_lock_max_age", 45.0)
         self.declare_parameter("grasp_correction_gain", 0.5)
         # This Alpha 5 wrist orientation was used in the successful grasp-frame trial.
         self.declare_parameter("grasp_orientation_xyzw", [-0.378, 0.654, -0.328, 0.567])
@@ -138,6 +139,10 @@ class AutonomousPickPlace(Node):
             raise ValueError("ik_wrist_roll_seed must be -1 (disabled) or nonnegative")
         if -1.0 < self.ik_wrist_roll_seed < 0.0:
             raise ValueError("ik_wrist_roll_seed must be -1 (disabled) or nonnegative")
+        self.visual_lock_max_age = float(self.get_parameter("visual_lock_max_age").value)
+        if not math.isfinite(self.visual_lock_max_age) or self.visual_lock_max_age <= 0:
+            raise ValueError("visual_lock_max_age must be positive and finite")
+        self.visual_lock = None
         self.latest_detection = None
         self.detection_generation = 0
         self.latest_joint_state = None
@@ -363,6 +368,66 @@ class AutonomousPickPlace(Node):
     def on_detection(self, msg):
         self.latest_detection = copy.deepcopy(msg)
         self.detection_generation += 1
+
+    def capture_world_detection(self, after_ns=None, timeout=5.0):
+        deadline = time.monotonic() + timeout
+        selected = None
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.05)
+            if selected is None and self.latest_detection is not None:
+                candidate = self.latest_detection
+                stamp = candidate.header.stamp.sec * 1_000_000_000 + candidate.header.stamp.nanosec
+                if (candidate.header.frame_id and self.detection_is_fresh(candidate)
+                        and (after_ns is None or stamp > after_ns)):
+                    selected = copy.deepcopy(candidate)
+            if selected is None:
+                continue
+            if not self.detection_is_fresh(selected):
+                selected = None
+                continue
+            try:
+                world = self.tf_buffer.transform(selected, "world", timeout=Duration(seconds=0.0))
+                world.header.stamp = selected.header.stamp
+                return world
+            except TransformException:
+                continue  # Spin TF callbacks while keeping this capture time.
+        raise TimeoutError("No fresh world-frame visual lock at the required capture time")
+
+    def locked_target_in_frame(self, frame):
+        if self.visual_lock is None:
+            raise RuntimeError("No pregrasp visual lock")
+        stamp = self.visual_lock.header.stamp
+        age = self.get_clock().now().nanoseconds - (stamp.sec * 1_000_000_000 + stamp.nanosec)
+        if not 0 <= age <= self.visual_lock_max_age * 1e9:
+            raise RuntimeError("Pregrasp visual lock exceeded its prediction horizon")
+        # This is an explicitly stationary world-target prediction, not a fresh
+        # observation. Exact target bilateral contacts still authorize carrying.
+        prediction = copy.deepcopy(self.visual_lock)
+        prediction.header.stamp = rclpy.time.Time().to_msg()
+        return self.tf_buffer.transform(prediction, frame, timeout=Duration(seconds=0.0))
+
+    def update_locked_scene_target(self):
+        scene = PlanningScene(is_diff=True)
+        obj = CollisionObject(id=self.target_id, operation=CollisionObject.ADD)
+        obj.header = self.visual_lock.header
+        obj.primitives = [SolidPrimitive(type=SolidPrimitive.SPHERE, dimensions=[0.015])]
+        obj.primitive_poses = [self.visual_lock.pose]
+        scene.world.collision_objects = [obj]
+        response = self.spin_future(self.apply_scene_client.call_async(ApplyPlanningScene.Request(scene=scene)),
+                                    10., "locked visual target scene")
+        if response is None or not response.success:
+            raise RuntimeError("Locked visual target scene update rejected")
+
+    def predict_locked_alignment(self):
+        self.require_physical_contact()
+        target = self.locked_target_in_frame(self.planning_frame).pose.position
+        tf = self.tf_buffer.lookup_transform(self.planning_frame, self.parent_link, rclpy.time.Time()).transform
+        q, t = tf.rotation, tf.translation
+        delta = self.rotate_vector_xyzw((-q.x, -q.y, -q.z, q.w),
+                                        (target.x-t.x, target.y-t.y, target.z-t.z))
+        error = math.dist(delta, self.grasp_offset)
+        self.get_logger().info(f"Predicted alignment from pregrasp visual lock: error={error:.4f} m; contact confirmation still required")
+        return ((target.x, target.y, target.z), (q.x,q.y,q.z,q.w), (t.x,t.y,t.z), error)
 
     def verify_grasp_alignment(self, after_generation, timeout=5.0):
         deadline = time.monotonic() + timeout
@@ -959,6 +1024,8 @@ class AutonomousPickPlace(Node):
             raise RuntimeError("Target is absent from MoveIt world collision objects")
 
         target = self.get_target_in_planning_frame()
+        if self.transport_mode == "physical_contact":
+            self.initial_visual_world = self.capture_world_detection()
         q = self.grasp_orientation
         if any(abs(a-b) > 1e-9 for a,b in zip(self.grasp_offset, self.modeled_grasp_offset)):
             raise RuntimeError("grasp_offset must match the modeled grasp_center link")
@@ -986,6 +1053,16 @@ class AutonomousPickPlace(Node):
             self.approach_guard_active = True
             self.phase("approach_started")
         self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
+        if self.transport_mode == "physical_contact":
+            finished_ns = self.get_clock().now().nanoseconds
+            self.visual_lock = self.capture_world_detection(after_ns=finished_ns)
+            a, b = self.initial_visual_world.pose.position, self.visual_lock.pose.position
+            if math.dist((a.x,a.y,a.z), (b.x,b.y,b.z)) > 0.01:
+                raise RuntimeError("Target moved over 10 mm before visual lock; refusing final approach")
+            self.update_locked_scene_target()
+            locked = self.locked_target_in_frame(self.planning_frame).pose.position
+            grasp_position = [locked.x, locked.y, locked.z]
+            self.phase("visual_lock_acquired")
         generation_before_alignment = self.detection_generation
         self.move_to("grasp", self.grasp_center_link, grasp_position, q)
         aligned = False
@@ -995,7 +1072,8 @@ class AutonomousPickPlace(Node):
                 parent_orientation,
                 parent_position,
                 alignment_error,
-            ) = self.verify_grasp_alignment(generation_before_alignment)
+            ) = (self.predict_locked_alignment() if self.transport_mode == "physical_contact"
+                 else self.verify_grasp_alignment(generation_before_alignment))
             if alignment_error <= self.grasp_alignment_tolerance:
                 aligned = True
                 break
@@ -1034,7 +1112,9 @@ class AutonomousPickPlace(Node):
                 f"Target remains outside the {self.grasp_alignment_tolerance:.3f} m "
                 "grasp tolerance after 3 position corrections; refusing to close/attach"
             )
-        # Freeze the last fresh visual alignment estimate in the wrist frame.
+        # Physical mode freezes the bounded pregrasp prediction; logical mode
+        # freezes a fresh post-motion observation. Contacts remain mandatory in
+        # physical mode before the estimated payload is used for transport.
         delta = [target_position[i] - parent_position[i] for i in range(3)]
         self.payload_offset = self.rotate_vector_xyzw(
             (-parent_orientation[0], -parent_orientation[1], -parent_orientation[2], parent_orientation[3]), delta
