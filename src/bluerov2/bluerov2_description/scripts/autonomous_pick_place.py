@@ -56,6 +56,7 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("grasp_alignment_tolerance", 0.006 if physical else 0.04)
         self.declare_parameter("max_detection_age", 1.0)
         self.declare_parameter("visual_lock_max_age", 45.0)
+        self.declare_parameter("physical_pregrasp_lateral_offset", 0.0)
         self.declare_parameter("grasp_correction_gain", 0.5)
         # This Alpha 5 wrist orientation was used in the successful grasp-frame trial.
         self.declare_parameter("grasp_orientation_xyzw", [-0.378, 0.654, -0.328, 0.567])
@@ -142,6 +143,9 @@ class AutonomousPickPlace(Node):
         self.visual_lock_max_age = float(self.get_parameter("visual_lock_max_age").value)
         if not math.isfinite(self.visual_lock_max_age) or self.visual_lock_max_age <= 0:
             raise ValueError("visual_lock_max_age must be positive and finite")
+        self.physical_pregrasp_lateral_offset = float(self.get_parameter("physical_pregrasp_lateral_offset").value)
+        if not math.isfinite(self.physical_pregrasp_lateral_offset):
+            raise ValueError("physical_pregrasp_lateral_offset must be finite")
         self.visual_lock = None
         self.visual_lock_confirmed_ns = None
         self.latest_detection = None
@@ -1103,6 +1107,9 @@ class AutonomousPickPlace(Node):
             self.approach_guard_since_ns = self.get_clock().now().nanoseconds
             self.approach_guard_active = True
             self.phase("approach_started")
+        if self.transport_mode == "physical_contact":
+            # A lateral view offset can keep the fingers out of the camera ray.
+            pregrasp_position[1] += self.physical_pregrasp_lateral_offset
         self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
         if self.transport_mode == "physical_contact":
             finished_ns = self.get_clock().now().nanoseconds
