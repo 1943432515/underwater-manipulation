@@ -1,0 +1,37 @@
+{
+  "stages": {
+    "final_approach": {
+      "wall_s": 44.559487104415894,
+      "max_abs_roll_rad": 0.009566559096574686
+    },
+    "transport": {
+      "wall_s": 21.97952890396118,
+      "max_abs_roll_rad": 0.002976733540301162
+    },
+    "correction": {
+      "wall_s": 5.373725175857544,
+      "max_abs_roll_rad": 0.0018882506545764232
+    }
+  },
+  "wrist_audit": {
+    "samples": 282,
+    "matched_truth": 282,
+    "median_error_m": 1.7054780942103522e-05
+  },
+  "release": {
+    "first_error_m": 0.005036976619766882,
+    "last_error_m": 0.007442022085879115,
+    "base_frame_displacement_m": 0.002485076768750635,
+    "approx_world_displacement_m": 0.0023854424012425186,
+    "approx_world_delta_m": [
+      -0.001335168502937023,
+      0.0015258610019257546,
+      0.0012567452889160613
+    ],
+    "matching_wall_time_differences_s": [
+      0.0040051119758572895,
+      0.015644370245354366
+    ],
+    "note": "World samples are nearest recorder receipts to release log plus observer wall interval. The observation begins after release acknowledgement."
+  }
+}
