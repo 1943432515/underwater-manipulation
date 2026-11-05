@@ -1,0 +1,37 @@
+[INFO] [1793912084.047695782] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793912084.053839757] [autonomous_pick_place]: Target in bluerov2/base_link: (0.556, 0.051, -0.072)
+[INFO] [1793912085.590519968] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793912085.609542763] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.427, -0.009, -0.053)
+[INFO] [1793912217.037424260] [autonomous_pick_place]: pregrasp complete; trajectory points=627
+[INFO] [1793912217.213673680] [autonomous_pick_place]: Stationary target confirmed at pregrasp: visual difference=0.0012 m
+[INFO] [1793912217.216818984] [autonomous_pick_place]: Physical phase: visual_lock_acquired
+[INFO] [1793912217.227386755] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.555, 0.050, -0.077)
+[WARN] [1793912217.285159574] [autonomous_pick_place]: grasp plan attempt 1/3 returned MoveIt error -2; retrying from current state
+[INFO] [1793912292.398765539] [autonomous_pick_place]: grasp complete; trajectory points=345
+[INFO] [1793912292.401048737] [autonomous_pick_place]: Predicted alignment from pregrasp visual lock: error=0.0094 m; contact confirmation still required
+[WARN] [1793912292.402291359] [autonomous_pick_place]: Grasp alignment error is 0.009 m; applying 0.50 position step (1/3)
+[INFO] [1793912292.410026675] [autonomous_pick_place]: Planning grasp_alignment_1: bluerov2/alpha5_contact_center -> (0.556, 0.049, -0.073)
+[INFO] [1793912294.741454523] [autonomous_pick_place]: grasp_alignment_1 complete; trajectory points=11
+[INFO] [1793912294.742867527] [autonomous_pick_place]: Predicted alignment from pregrasp visual lock: error=0.0060 m; contact confirmation still required
+[INFO] [1793912294.744265888] [autonomous_pick_place]: Physical phase: closing
+[INFO] [1793912295.485940182] [autonomous_pick_place]: Sustained target contact confirmed on both fingers
+[INFO] [1793912295.486764004] [autonomous_pick_place]: Physical phase: contacts_confirmed
+[INFO] [1793912295.512765203] [autonomous_pick_place]: Contact sphere center in bluerov2/alpha5_m1_link: (0.0023591294892626458, -0.00016455970888018534, 0.18989579028768167), normal agreement=0.00049 m
+[INFO] [1793912295.524534911] [autonomous_pick_place]: Physical phase: payload_scene_added
+[INFO] [1793912295.528885264] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(0.0023591294892626354, -0.00016455970888021708, 0.18989579028768172)
+[INFO] [1793912295.549163352] [autonomous_pick_place]: Placement IK center error=0.0000 m
+[INFO] [1793912295.550308552] [autonomous_pick_place]: Planning place: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[INFO] [1793912318.792273184] [autonomous_pick_place]: place complete; trajectory points=101
+[INFO] [1793912318.879505520] [autonomous_pick_place]: Contact sphere center in bluerov2/alpha5_m1_link: (-0.007761525623752874, -0.00018232527575812174, 0.18235313753837268), normal agreement=0.00000 m
+[INFO] [1793912318.881374913] [autonomous_pick_place]: Payload offset change during transport=0.0126 m
+[INFO] [1793912319.392348782] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(-0.00776152562375289, -0.000182325275758182, 0.18235313753837265)
+[INFO] [1793912319.393732042] [autonomous_pick_place]: Correcting physical placement by 0.0133 m
+[INFO] [1793912319.414242970] [autonomous_pick_place]: Placement IK center error=0.0002 m
+[INFO] [1793912319.415469302] [autonomous_pick_place]: Planning place_contact_correction: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[INFO] [1793912324.452608341] [autonomous_pick_place]: place_contact_correction complete; trajectory points=23
+[INFO] [1793912324.533083322] [autonomous_pick_place]: Contact sphere center in bluerov2/alpha5_m1_link: (-0.00385375890339712, -0.00017894411308172486, 0.17932672599554567), normal agreement=0.00000 m
+[INFO] [1793912324.535231657] [autonomous_pick_place]: Executed placement center error=0.0052 m
+[INFO] [1793912324.536393991] [autonomous_pick_place]: Physical phase: transport_complete
+[INFO] [1793912324.537649039] [autonomous_pick_place]: Physical phase: release_started
+[INFO] [1793912326.301721201] [autonomous_pick_place]: Physical phase: released
+[INFO] [1793912326.302691939] [autonomous_pick_place]: Pick-and-place cycle completed

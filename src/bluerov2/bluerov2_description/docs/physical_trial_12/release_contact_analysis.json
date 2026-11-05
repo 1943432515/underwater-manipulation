@@ -1,0 +1,15 @@
+{
+  "last_jaw_contact_sim_ns": 1807801000000,
+  "contact_after_ramp_start_sim_s": 0.556,
+  "open_or_ack_after_contact_sim_s": 0.249,
+  "status": "measured",
+  "world_drift_after_1_sim_s_m": 0.038884613930986425,
+  "world_delta_after_1_sim_s_m": [
+    0.03231593507428121,
+    -0.015141419752073587,
+    -0.015441209432172753
+  ],
+  "base_error_at_last_contact_m": 0.014611610431851526,
+  "base_error_after_1_sim_s_m": 0.031836922256251954,
+  "note": "Last received jaw contact is a proxy for separation. Truth is interpolated by source stamps, and 1 s is simulated time."
+}

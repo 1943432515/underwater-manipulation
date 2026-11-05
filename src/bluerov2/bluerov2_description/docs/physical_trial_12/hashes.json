@@ -1,0 +1,22 @@
+{
+  "README.md": "eea14781774b259da2a46899089eec22b67c853bcc6a47396440f878484e0b67",
+  "analysis.json": "7f09c4a1130ddd9115a4ec0d1c5830e307082ecfcc093057a5946b07dd254f3b",
+  "analyze_physical_handoff.py": "d51054789259fdbd3818adfaad34569fe0937509188c63e6ddac579c273e3811",
+  "approach.txt": "72a4ec7240245987f1cc938d3e600deb80e33e397879e2a4d159a9241215efb5",
+  "contacts.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "measure_contact_release.py": "06690800556003e56bac4839ed39cd73ae735df5141d8b8311280840f7401b05",
+  "mission.txt": "021e8d3e320e25ff8d91db80bd4075e2db362d8750529e348721e0a4e99f7e1a",
+  "observer.txt": "09111d9c803f2f11cfa6c15bc373a8847ba8bebd463657c3e0c028fe8fb9334e",
+  "raw_records.zip": "f03f32645b5ace207847e128f2930688b1762630b75e11e7024978110a5f6058",
+  "record_physical_contacts_normals.py": "dcad994a819c35816803bd5f92ca8f385f86fa61e8c520a07c4ea0c1cc8af6e3",
+  "record_release_source_truth.py": "9be0b987177191a551ad65a6cc1a4c12f55d24ca42fbe32e25a62d097c372076",
+  "release_contact_analysis.json": "62ad60425be4f38e3231c509ae70e3740353dbe84772d30b167b90eaeb55a7fb",
+  "release_source_truth.jsonl": "f4e4edc815a89e0e45dca0f74a3bfbacc7c4a885f6b0f84f6e6f590ec5266176",
+  "reset.txt": "6052003d767aaa16cc6a04bfeab6efd00ebcdac59847adc9719c67008db90e68",
+  "run.json": "596066b9138a08dae548b5d6b26b696144a0ed58f297241bf16b62a49eabf230",
+  "run_physical_trial12.py": "0c08d3c84bde4d756c5dec8f87847b7f05fc893146949aefc5085d989d49049b",
+  "scene_audit.json": "e6317c741ee00a6aeecced0aeaea6337fa9db8b70ad5b2b66a750a1e78f3158b",
+  "scene_audit.txt": "ec5eca6a573862f6a79614293c75b726d7619552537c998450cffa786aa7a2ba",
+  "service_logs.zip": "b65dd31594a312ed21f3b04ae92eeee6158a122b4ecb1b12f90bddc746eacca2",
+  "truth.json": "a6241e104949dabb774bfb0a53e1e9f9dec5b8c846f9a51ded92e8d53fe1d4d2"
+}
