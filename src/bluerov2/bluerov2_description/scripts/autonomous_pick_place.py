@@ -872,20 +872,23 @@ class AutonomousPickPlace(Node):
             seed = copy.deepcopy(result.solution.joint_state)
         raise RuntimeError("Could not align attached center with placement goal")
 
+    def placement_center(self, link_name, point_offset):
+        tf = self.tf_buffer.lookup_transform(
+            self.planning_frame, link_name, rclpy.time.Time()
+        ).transform
+        q, p = tf.rotation, tf.translation
+        rotated = self.rotate_vector_xyzw((q.x, q.y, q.z, q.w), point_offset)
+        return (p.x + rotated[0], p.y + rotated[1], p.z + rotated[2])
+
     def verify_placement_center(self, link_name, point_offset, timeout=3.0, *, raise_on_error=True):
         deadline = time.monotonic() + timeout
         last_error = None
         while rclpy.ok() and time.monotonic() < deadline:
             rclpy.spin_once(self, timeout_sec=0.1)
             try:
-                tf = self.tf_buffer.lookup_transform(
-                    self.planning_frame, link_name, rclpy.time.Time()
-                ).transform
+                center = self.placement_center(link_name, point_offset)
             except TransformException:
                 continue
-            q, p = tf.rotation, tf.translation
-            rotated = self.rotate_vector_xyzw((q.x, q.y, q.z, q.w), point_offset)
-            center = (p.x + rotated[0], p.y + rotated[1], p.z + rotated[2])
             last_error = math.dist(center, self.place_position)
             if math.isfinite(last_error) and last_error <= self.position_tolerance:
                 self.get_logger().info(f"Executed placement center error={last_error:.4f} m")
@@ -895,24 +898,34 @@ class AutonomousPickPlace(Node):
         raise RuntimeError(f"Placement center outside release tolerance: error={last_error}; retaining attachment")
 
     def verify_physical_placement(self, link_name):
-        offset = self.measure_contact_payload_offset()
-        self.get_logger().info(f"Payload offset change during transport={math.dist(self.payload_offset, offset):.4f} m")
-        self.payload_offset = offset
-        error = self.verify_placement_center(link_name, offset, timeout=0.5, raise_on_error=False)
-        if error is not None and error <= self.position_tolerance:
-            return
-        if error is None or not math.isfinite(error) or error > 0.020:
-            raise RuntimeError(f"Cannot make a bounded physical placement correction: error={error}")
+        previous_error = math.inf
+        max_corrections = 3
+        for attempt in range(max_corrections + 1):
+            offset = self.measure_contact_payload_offset()
+            self.get_logger().info(f"Payload offset change since previous motion={math.dist(self.payload_offset, offset):.4f} m")
+            self.payload_offset = offset
+            error = self.verify_placement_center(link_name, offset, timeout=0.5, raise_on_error=False)
+            if error is not None and math.isfinite(error) and error <= self.position_tolerance:
+                return
+            if error is None or not math.isfinite(error) or error > 0.020:
+                raise RuntimeError(f"Cannot make a bounded physical placement correction: error={error}")
+            if attempt == max_corrections:
+                raise RuntimeError(f"Placement error {error:.4f} m after {max_corrections} corrections; retaining grip")
 
-        self.require_physical_contact()
-        self.apply_payload_scene(True)
-        scene_link, scene_offset = self.attached_center_offset()
-        if scene_link != link_name or math.dist(offset, scene_offset) > 0.0001:
-            raise RuntimeError("Corrected payload pose did not reach the planning scene")
-        self.get_logger().info(f"Correcting physical placement by {error:.4f} m")
-        self.move_to("place_contact_correction", link_name, self.place_position, point_offset=offset)
-        self.payload_offset = self.measure_contact_payload_offset()
-        self.verify_placement_center(link_name, self.payload_offset)
+            self.require_physical_contact()
+            self.apply_payload_scene(True)
+            scene_link, scene_offset = self.attached_center_offset()
+            if scene_link != link_name or math.dist(offset, scene_offset) > 0.0001:
+                raise RuntimeError("Corrected payload pose did not reach the planning scene")
+            center = self.placement_center(link_name, offset)
+            error = math.dist(center, self.place_position)
+            if not math.isfinite(error) or error > 0.020:
+                raise RuntimeError(f"Placement correction became invalid: error={error}")
+            gain = 0.5 if error <= 0.006 or error >= previous_error else 1.0
+            goal = [p + gain * (g - p) for p, g in zip(center, self.place_position)]
+            self.get_logger().info(f"Correcting physical placement {attempt + 1}/{max_corrections}: error={error:.4f} m, gain={gain:.1f}")
+            self.move_to("place_contact_correction", link_name, goal, point_offset=offset)
+            previous_error = error
 
     def open_physical_release_jaws(self):
         duration = self.physical_release_ramp_seconds

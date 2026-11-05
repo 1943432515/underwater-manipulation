@@ -44,6 +44,7 @@ tf.translation.y=.2
 tf.translation.z=-.33
 n.tf_buffer=NS(lookup_transform=lambda *args:NS(transform=tf))
 n.place_position=[.55,.2,-.12]
+n.placement_center=lambda link,offset:m.AutonomousPickPlace.placement_center(n,link,offset)
 with patch.object(m.rclpy,'ok',return_value=True),patch.object(m.rclpy,'spin_once'):
     m.AutonomousPickPlace.verify_placement_center(n,'parent',[0.,0.,.21])
 tf.translation.x=.65
