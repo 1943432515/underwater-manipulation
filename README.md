@@ -46,6 +46,8 @@
 
 ## 物理接触抓取与端到端评估
 
+[物理取放评估报告](src/bluerov2/bluerov2_description/docs/physical_evaluation_report.md)汇总试验方法、通过轮次、失败阶段及精度指标。
+
 用以下流程运行独立的集成试验。Gazebo 中的夹爪靠双侧接触夹持球体。运行器会启动新的无界面水下世界，校验车辆往返和相机倾角，复位机械臂与目标，再执行视觉定位、MoveIt 规划、搬运及释放。
 
 将本仓库的 `codex/physical-grasp` 分支检出为 WSL 工作区，在仓库根目录完成上面的编译步骤。以下以 `~/underwater_ws` 为检出位置。为每次试验使用未占用的 ROS 域、Gazebo 分区和全新的输出目录。
