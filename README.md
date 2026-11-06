@@ -46,6 +46,8 @@
 
 ## 物理接触抓取与端到端评估
 
+[端到端演示视频](src/bluerov2/bluerov2_description/docs/demo/README.md)展示车辆往返遥测及同轮相机画面。
+
 [物理取放评估报告](src/bluerov2/bluerov2_description/docs/physical_evaluation_report.md)汇总试验方法、通过轮次、失败阶段及精度指标。
 
 用以下流程运行独立的集成试验。Gazebo 中的夹爪靠双侧接触夹持球体。运行器会启动新的无界面水下世界，校验车辆往返和相机倾角，复位机械臂与目标，再执行视觉定位、MoveIt 规划、搬运及释放。
