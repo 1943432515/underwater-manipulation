@@ -1,0 +1,32 @@
+{
+  "motions": [
+    {
+      "label": "place",
+      "start_wall_unix_s": 1793987573.1067479,
+      "start_offset_m": [
+        0.00022631478703383223,
+        -0.00017287828421208573,
+        0.18551057887972833
+      ],
+      "end_wall_unix_s": 1793987617.0154805,
+      "end_offset_m": [
+        -0.0013891174422946406,
+        -0.0001846307001545089,
+        0.18557217271297344
+      ],
+      "offset_shift_m": 0.0016166487581189273,
+      "samples": 832,
+      "joint_excursion_rad": {
+        "bluerov2/alpha5_axis_a": 0.00020396081890586434,
+        "bluerov2/alpha5_axis_b": 0.00011277532750920993,
+        "bluerov2/alpha5_axis_c": 0.646510178660537,
+        "bluerov2/alpha5_axis_d": 0.5465557223843944,
+        "bluerov2/alpha5_axis_e": 0.42805121556478287,
+        "bluerov2/alpha5_rs1_130_joint": 0.003055973081471597,
+        "bluerov2/alpha5_rs1_139_joint": 0.0031456351458449827
+      },
+      "world_target_displacement_m": 0.14966289162570112
+    }
+  ],
+  "note": "Motion windows use log and recorder wall time. Joint states are last received at each truth sample. Offset estimates are from the contact feedback log."
+}

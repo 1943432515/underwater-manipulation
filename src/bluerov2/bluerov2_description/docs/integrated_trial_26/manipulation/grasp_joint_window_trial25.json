@@ -1,0 +1,27 @@
+{
+  "joint_stamp_ns": 129772000000,
+  "reference_joints_rad": {
+    "bluerov2/alpha5_axis_b": 0.005475063960665585,
+    "bluerov2/alpha5_axis_c": 1.1659427666646691,
+    "bluerov2/alpha5_axis_d": 0.18301057969794768,
+    "bluerov2/alpha5_axis_e": 3.330913191566646
+  },
+  "reference_center_base_m": [
+    0.5372987200205255,
+    0.052367663464715206,
+    -0.15433691448997794
+  ],
+  "windows": [
+    {
+      "joint_tolerance_rad": 0.01,
+      "samples": 81,
+      "max_sampled_center_displacement_m": 0.005355234400145126
+    },
+    {
+      "joint_tolerance_rad": 0.003,
+      "samples": 81,
+      "max_sampled_center_displacement_m": 0.0016049268640544283
+    }
+  ],
+  "note": "Kinematic sensitivity around measured terminal joints. A box sample is not the actual commanded or executed goal error."
+}
