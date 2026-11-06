@@ -1,0 +1,4 @@
+{
+  "status": "no_source_time_release_window",
+  "note": "Last received jaw contact is a proxy for separation. Truth is interpolated by source stamps, and 1 s is simulated time."
+}

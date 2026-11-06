@@ -1,0 +1,10 @@
+{
+  "samples": 488,
+  "discarded": 0,
+  "unprocessed_at_stop": 0,
+  "mean_error_m": 0.0028769891387504286,
+  "median_error_m": 0.0015896823188476083,
+  "max_error_m": 0.05378128873201743,
+  "first_capture_sim_ns": 54850000000,
+  "last_capture_sim_ns": 106200000000
+}
