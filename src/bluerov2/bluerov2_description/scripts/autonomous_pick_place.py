@@ -1180,8 +1180,12 @@ class AutonomousPickPlace(Node):
                     if reply.error_code.val != 1:
                         raise RuntimeError(f"{label} execution failed with MoveIt error code {reply.error_code.val}")
                 break
-            # PLANNING_FAILED=-1 and INVALID_MOTION_PLAN=-2 do not execute a path.
-            if result.error_code.val not in (-1, -2) or attempt == total_attempts:
+            # The MoveGroup action can collapse a ValidateSolution rejection
+            # to FAILURE. Retry that code only when execution was disabled.
+            retryable = result.error_code.val in (-1, -2) or (
+                bounded_approach and result.error_code.val == 99999
+            )
+            if not retryable or attempt == total_attempts:
                 raise RuntimeError(
                     f"{label} failed with MoveIt error code {result.error_code.val} "
                     f"after {attempt} attempt(s)"

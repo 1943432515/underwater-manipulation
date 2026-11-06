@@ -96,7 +96,8 @@ stub = NS(transport_mode='physical_contact', move_group=Mock(), execute_trajecto
           planning_frame='base', constrain_physical_wrist_path=Mock(), make_constraints=lambda *a, **kw: Constraints(),
           get_logger=lambda: Mock(), planning_retries=1, visual_lock_remaining_seconds=lambda: 44.)
 stub.approach_plan_fits = lambda trajectory, label: m.AutonomousPickPlace.approach_plan_fits(stub, trajectory, label)
-replies = iter([too_long, usable, NS(error_code=NS(val=1))])
+stub.planning_retries = 2
+replies = iter([NS(error_code=NS(val=99999)), too_long, usable, NS(error_code=NS(val=1))])
 
 
 def run_action(client, request, label):
@@ -105,6 +106,18 @@ def run_action(client, request, label):
 
 
 stub.run_motion_action = run_action
-m.AutonomousPickPlace.move_to(stub, 'grasp', 'contact_center', [0., 0., 0.])
-assert sent == [(stub.move_group, True), (stub.move_group, True), (stub.execute_trajectory, usable.planned_trajectory)]
+with patch.object(m.rclpy, "spin_once"):
+    m.AutonomousPickPlace.move_to(stub, 'grasp', 'contact_center', [0., 0., 0.])
+assert sent == [(stub.move_group, True)] * 3 + [(stub.execute_trajectory, usable.planned_trajectory)]
+sent.clear()
+stub.transport_mode = 'logical_attach'
+replies = iter([NS(error_code=NS(val=99999))])
+try:
+    m.AutonomousPickPlace.move_to(stub, 'grasp', 'contact_center', [0., 0., 0.])
+except RuntimeError as exc:
+    assert '99999' in str(exc)
+    assert sent == [(stub.move_group, False)]
+else:
+    raise AssertionError('Generic failure was retried on a plan-and-execute action')
+print('PASS: generic failure retries only on a plan-only approach')
 print('PASS: an overlong plan is discarded before dispatch and only the fitting replan executes')
