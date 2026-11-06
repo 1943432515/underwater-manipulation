@@ -1,0 +1,28 @@
+{
+  "joint_positions_rad": {
+    "bluerov2/alpha5_axis_b": 0.0,
+    "bluerov2/alpha5_axis_c": 3.0,
+    "bluerov2/alpha5_axis_d": -1.57,
+    "bluerov2/alpha5_axis_e": 0.01
+  },
+  "total_mass_kg": 16.624399999999998,
+  "displaced_water_kg": 16.611422911909653,
+  "gravity_center_m": [
+    0.027953381655584014,
+    6.942630530722382e-05,
+    -0.11735054321534413
+  ],
+  "buoyancy_center_m": [
+    0.01596924389793408,
+    -6.98473626490463e-06,
+    -0.036204737348531045
+  ],
+  "gravity_minus_buoyancy_kg_m": [
+    0.19943633402307526,
+    0.0012701970779738945,
+    -1.349470167118107
+  ],
+  "predicted_pitch_deg": 8.40681094257204,
+  "candidate_hull_cog_x_delta_m": -0.013475427974532111,
+  "note": "Fully submerged primitive collisions, no overlapping-volume correction or thruster moment. Static estimate only."
+}

@@ -13,6 +13,7 @@
   <xacro:arg name="controllers_file" default="$(find bluerov2_description)/urdf/alpha5_controllers.yaml"/>
   
   <xacro:arg name="density" default="1000"/>
+  <xacro:arg name="hull_cog_x" default="0.0"/>
   
   <xacro:property name="ns" value="$(arg namespace)"/>
   <xacro:property name="density" value="$(arg density)"/>
@@ -41,7 +42,7 @@
     <link name="${ns}/base_link">
     <inertial>
         <mass value="${mass}"/>
-        <origin xyz="0 0 ${z_cog}"/>
+        <origin xyz="$(arg hull_cog_x) 0 ${z_cog}"/>
         
     <!-- BlueROV2 values from "Model Predictive Control for the BlueROV2", 
         Emil Már Einarsson, Andris Lipenitis, Master thesis, 2020 
