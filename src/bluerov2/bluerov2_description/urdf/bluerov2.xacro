@@ -14,6 +14,8 @@
   
   <xacro:arg name="density" default="1000"/>
   <xacro:arg name="hull_cog_x" default="0.0"/>
+  <xacro:arg name="camera_noise_stddev" default="0.0"/>
+  <xacro:property name="camera_noise_stddev" value="$(arg camera_noise_stddev)"/>
   
   <xacro:property name="ns" value="$(arg namespace)"/>
   <xacro:property name="density" value="$(arg density)"/>

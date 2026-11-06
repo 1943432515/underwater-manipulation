@@ -214,6 +214,13 @@
   <sensor name="camera" type="camera">
     <camera>
     <optical_frame_id>${ns}/camera_optical</optical_frame_id>
+    <xacro:if value="${float(camera_noise_stddev) > 0}">
+        <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>$(arg camera_noise_stddev)</stddev>
+        </noise>
+    </xacro:if>
     <horizontal_fov>1.047</horizontal_fov>
     <image>
         <width>640</width>

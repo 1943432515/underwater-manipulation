@@ -4,6 +4,7 @@ sl = SimpleLauncher(use_sim_time = True)
 
 sl.declare_arg('namespace', default_value='bluerov2')
 sl.declare_arg('hull_cog_x', default_value=0.0)
+sl.declare_arg('camera_noise_stddev', default_value=0.0)
 sl.declare_arg('ground_truth',default_value=True)
 sl.declare_arg('sliders',default_value=False)
 sl.declare_arg('camera', True)
@@ -30,7 +31,8 @@ def launch_setup():
     # robot state publisher
     sl.include('bluerov2_description', 'state_publisher_launch.py',
                launch_arguments={'namespace': ns, 'use_sim_time': sl.sim_time,
-                                 'hull_cog_x': sl.arg('hull_cog_x')})
+                                 'hull_cog_x': sl.arg('hull_cog_x'),
+                                 'camera_noise_stddev': sl.arg('camera_noise_stddev')})
                
     with sl.group(ns=ns):
                     
