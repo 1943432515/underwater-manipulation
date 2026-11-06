@@ -153,3 +153,19 @@ for mode, label, expected in [('physical_contact', 'grasp_alignment_2', .003),
     assert len(goal.joint_constraints) == 4
     assert all(joint.tolerance_above == joint.tolerance_below == expected for joint in goal.joint_constraints)
 print('PASS: only physical grasp alignment tightens the MoveIt joint target window')
+
+pregrasp = NS(grasp_center_link='contact_center', get_logger=lambda: Mock(),
+              move_to=Mock(side_effect=[m.NoCollisionFreeIK('first'), m.InvalidWristGoal('second'), None]))
+m.AutonomousPickPlace.move_physical_pregrasp(pregrasp, [.4, .05, -.1], [0., 0., 0., 1.], [1., 0., 0.])
+goals = [entry.args[2] for entry in pregrasp.move_to.call_args_list]
+assert len(goals) == 3 and all(p[1:] == [.05, -.1] for p in goals)
+assert all(abs(p[0] - expected) < 1e-12 for p, expected in zip(goals, (.4, .385, .37)))
+pregrasp.move_to.reset_mock()
+pregrasp.move_to.side_effect = TimeoutError('execution timeout')
+try:
+    m.AutonomousPickPlace.move_physical_pregrasp(pregrasp, [.4, .05, -.1], [0., 0., 0., 1.], [1., 0., 0.])
+except TimeoutError:
+    pregrasp.move_to.assert_called_once()
+else:
+    raise AssertionError('An execution failure triggered a pregrasp fallback')
+print('PASS: pregrasp only backs away after pre-execution goal rejection and preserves the view offset')

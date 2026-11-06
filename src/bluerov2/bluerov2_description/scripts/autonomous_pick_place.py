@@ -35,6 +35,10 @@ from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 
 
+class NoCollisionFreeIK(RuntimeError):
+    """MoveIt returned no solution before sending any motion action."""
+
+
 class InvalidWristGoal(RuntimeError):
     """The fixed-roll IK goal failed state validity before motion execution."""
 
@@ -303,6 +307,18 @@ class AutonomousPickPlace(Node):
     def validate_alignment_correction(self, error):
         if self.transport_mode == "physical_contact" and error > 0.02:
             raise RuntimeError("Target moved beyond 20 mm physical alignment limit; refusing corrective chase")
+
+    def move_physical_pregrasp(self, position, orientation, approach_direction):
+        # Keep the lateral camera offset and move away along the same approach axis.
+        for extra_standoff in (0.0, 0.015, 0.030):
+            candidate = [p - extra_standoff * direction for p, direction in zip(position, approach_direction)]
+            try:
+                self.move_to("pregrasp", self.grasp_center_link, candidate, orientation)
+                return
+            except (NoCollisionFreeIK, InvalidWristGoal) as exc:
+                if extra_standoff == 0.030:
+                    raise
+                self.get_logger().warning(f"Pregrasp candidate rejected at {extra_standoff:.3f} m extra standoff: {exc}")
 
     def move_grasp_alignment(self, correction, target, orientation, parent_position, error):
         self.validate_alignment_correction(error)
@@ -1108,11 +1124,10 @@ class AutonomousPickPlace(Node):
             ik_result = self.spin_future(
                 self.ik_client.call_async(ik), 5.0, f"{label} inverse kinematics"
             )
+            if ik_result.error_code.val == -31:
+                raise NoCollisionFreeIK(f"No collision-free IK solution for {label}: error code -31")
             if ik_result.error_code.val != 1:
-                raise RuntimeError(
-                    f"No collision-free IK solution for {label}: "
-                    f"error code {ik_result.error_code.val}"
-                )
+                raise RuntimeError(f"IK failed for {label}: error code {ik_result.error_code.val}")
             self.enforce_wrist_roll(ik_result.solution, link_name, position)
             solution = dict(
                 zip(
@@ -1283,7 +1298,10 @@ class AutonomousPickPlace(Node):
         if self.transport_mode == "physical_contact":
             # A lateral view offset can keep the fingers out of the camera ray.
             pregrasp_position[1] += self.physical_pregrasp_lateral_offset
-        self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
+            direction = [value / approach_norm for value in approach]
+            self.move_physical_pregrasp(pregrasp_position, q, direction)
+        else:
+            self.move_to("pregrasp", self.grasp_center_link, pregrasp_position, q)
         if self.transport_mode == "physical_contact":
             finished_ns = self.get_clock().now().nanoseconds
             observation = self.capture_world_detection(after_ns=finished_ns)
