@@ -1,0 +1,170 @@
+{
+  "profiles": [
+    {
+      "configuration": {
+        "controller_sha256": "2822060ba94b841a766a2ca3ec7d0537f615b0eebb82dc9e874d9eeda736e0ee",
+        "parameters": {
+          "transport_mode": "physical_contact",
+          "ik_wrist_roll_seed": 0.0,
+          "pregrasp_distance": 0.13,
+          "physical_pregrasp_lateral_offset": -0.06,
+          "physical_release_ramp_seconds": 0.0,
+          "position_tolerance": 0.003,
+          "grasp_alignment_tolerance": "0.003",
+          "grasp_correction_gain": 0.75,
+          "jaw_open_angle": "0.42"
+        },
+        "world_arguments": [
+          "ros2",
+          "launch",
+          "bluerov2_description",
+          "world_launch.py",
+          "gui:=false",
+          "spawn_test_target:=true",
+          "hull_cog_x:=-0.0135",
+          "use_vision_target:=true",
+          "vision_projection_model:=sphere_conic"
+        ],
+        "camera_tilt_rad": 0.147
+      },
+      "trials": [
+        {
+          "trial": "integrated_trial24",
+          "target_world_xyz": [
+            1.54,
+            0.1,
+            -1.15
+          ],
+          "stage": "done",
+          "transit_pass": true,
+          "worksite_hold_pass": true,
+          "camera_and_lock_observed": true,
+          "grasp_confirmed": true,
+          "transport_completed": true,
+          "integrated_pass": true,
+          "release_accuracy_pass": true,
+          "release_max_error_m": 0.0014996572065716525,
+          "release_two_seconds_error_m": 0.0013200754445207464,
+          "mission_wall_s": 317.2248388469998,
+          "transit_legs_wall_s": {
+            "staging": 21.936135689000366,
+            "worksite": 20.65883910499906
+          },
+          "hold": {
+            "samples": 1075,
+            "coverage_ok": true,
+            "max_position_error_m": 0.0004290573464353345,
+            "max_attitude_error_deg": 2.3388056970761673,
+            "max_sample_gap_sim_s": 0.105,
+            "observed_phases": [
+              "approach_started",
+              "closing",
+              "contacts_confirmed",
+              "payload_scene_added",
+              "release_started",
+              "released",
+              "startup_or_transit",
+              "visual_lock_acquired"
+            ],
+            "phase_source": "vehicle phase subscription"
+          },
+          "camera_by_phase": {
+            "approach_started": {
+              "samples": 692,
+              "median_error_m": 0.0007857089573397869,
+              "max_error_m": 0.002925842440480767,
+              "within_3mm": 692
+            },
+            "visual_lock_acquired": {
+              "samples": 244,
+              "median_error_m": 0.000751824647983725,
+              "max_error_m": 0.0031906241815324986,
+              "within_3mm": 239
+            }
+          },
+          "camera_retained_image_matches_by_phase": {
+            "approach_started": {
+              "recorded_images": 285,
+              "truth_matched_detections": 190
+            },
+            "visual_lock_acquired": {
+              "recorded_images": 106,
+              "truth_matched_detections": 59
+            }
+          },
+          "moveit_error_codes": [],
+          "moveit_path_validation_rejections": 0,
+          "moveit_logged_collision_pairs": [],
+          "unexpected_approach_target_contact": false,
+          "failure": null
+        },
+        {
+          "trial": "integrated_trial25",
+          "target_world_xyz": [
+            1.54,
+            0.05,
+            -1.15
+          ],
+          "stage": "mission",
+          "transit_pass": true,
+          "worksite_hold_pass": false,
+          "camera_and_lock_observed": true,
+          "grasp_confirmed": false,
+          "transport_completed": false,
+          "integrated_pass": false,
+          "release_accuracy_pass": false,
+          "release_max_error_m": null,
+          "release_two_seconds_error_m": null,
+          "mission_wall_s": 270.35158454499833,
+          "transit_legs_wall_s": {
+            "staging": 21.566086537997762,
+            "worksite": 21.27968494200104
+          },
+          "hold": {
+            "samples": 855,
+            "coverage_ok": false,
+            "max_position_error_m": 0.0011390914212669485,
+            "max_attitude_error_deg": 2.265651064025496,
+            "max_sample_gap_sim_s": 0.106,
+            "observed_phases": [
+              "approach_started",
+              "visual_lock_acquired"
+            ],
+            "phase_source": "contact phase events joined to vehicle samples by Gazebo clock"
+          },
+          "camera_by_phase": {
+            "approach_started": {
+              "samples": 625,
+              "median_error_m": 0.0009591480773718834,
+              "max_error_m": 0.0026164750441278347
+            },
+            "visual_lock_acquired": {
+              "samples": 231,
+              "median_error_m": 0.0010484654198822713,
+              "max_error_m": 0.0027267567002408405
+            }
+          },
+          "camera_retained_image_matches_by_phase": {
+            "approach_started": {
+              "recorded_images": 261,
+              "truth_matched_detections": 180
+            },
+            "visual_lock_acquired": {
+              "recorded_images": 97,
+              "truth_matched_detections": 68
+            }
+          },
+          "moveit_error_codes": [],
+          "moveit_path_validation_rejections": 0,
+          "moveit_logged_collision_pairs": [],
+          "unexpected_approach_target_contact": false,
+          "failure": "Target remains outside the 0.003 m grasp tolerance after 3 position corrections; refusing to close/attach"
+        }
+      ],
+      "attempts": 2,
+      "integrated_passes": 1,
+      "grasp_confirmations": 1
+    }
+  ],
+  "note": "Camera tilt, launch and controller parameters define groups. Counts describe these runs only. Image matches refer to the retained image subset and require transformable truth. Contact and MoveIt fields describe recorded events, with limited coverage of collisions and planning attempts."
+}

@@ -1,0 +1,7 @@
+# Integrated trial 25
+
+Trial 25 repeated trial 24's controller `15a99d8` and parameters with the initial target y coordinate reduced from 0.10 to 0.05 m. The controller SHA256, 0.147 rad camera tilt, 0.42 rad jaw opening, 0.75 grasp correction gain, and 3 mm grasp and release gates matched. Both unloaded transit legs passed. Fresh perception confirmed reset and acquired a visual lock with a 1.8 mm confirmation difference.
+
+MoveIt validated the 19.119 simulated second final approach, and all three corrective trajectories were accepted and executed. Predicted alignment error decreased from 13.8 to 7.2 to 4.0 to 3.5 mm. The last value exceeded the 3 mm closure gate, and the controller stopped with the jaws open. There was no contact grasp, transport, or release. No approach target contact was reported. The sampled vehicle position and attitude errors during the observed attempt stayed below 1.14 mm and 2.27 degrees. The hold coverage ended before grasp. The partial camera raw trace retained 625 pre-lock estimates with 0.959 mm median and 2.616 mm maximum error.
+
+Under the same frozen profile, trials 24 and 25 give one integrated pass in two attempts across two target positions. The follow-up revision narrows the physical grasp alignment joint target tolerance to at most 0.003 rad. It keeps the 3 mm closure gate, collision checks, wrist path constraints, and planned trajectory time gate. Trial 26 repeats the 0.05 m position using that revision.
