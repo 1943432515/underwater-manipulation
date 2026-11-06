@@ -35,6 +35,10 @@ from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 
 
+class InvalidWristGoal(RuntimeError):
+    """The fixed-roll IK goal failed state validity before motion execution."""
+
+
 class AutonomousPickPlace(Node):
     def __init__(self):
         super().__init__("autonomous_pick_place")
@@ -299,6 +303,27 @@ class AutonomousPickPlace(Node):
     def validate_alignment_correction(self, error):
         if self.transport_mode == "physical_contact" and error > 0.02:
             raise RuntimeError("Target moved beyond 20 mm physical alignment limit; refusing corrective chase")
+
+    def move_grasp_alignment(self, correction, target, orientation, parent_position, error):
+        self.validate_alignment_correction(error)
+        offset = self.rotate_vector_xyzw(orientation, self.grasp_offset)
+        center = [p + d for p, d in zip(parent_position, offset)]
+        gain = self.grasp_correction_gain
+        # Only a rejected goal state can trigger a smaller step. Execution errors
+        # still stop the task because the current pose may have changed.
+        for attempt in range(2):
+            goal = [p + gain * (t - p) for p, t in zip(center, target)]
+            self.get_logger().warning(
+                f"Grasp alignment error is {error:.3f} m; applying {gain:.2f} position step ({correction + 1}/3)"
+            )
+            try:
+                self.move_to(f"grasp_alignment_{correction + 1}", self.grasp_center_link, goal, orientation)
+                return
+            except InvalidWristGoal as exc:
+                if self.transport_mode != "physical_contact" or attempt == 1:
+                    raise
+                self.get_logger().warning(f"Alignment goal rejected before execution; retrying at half step: {exc}")
+                gain *= 0.5
 
     def apply_payload_scene(self, attached):
         scene = PlanningScene()
@@ -813,7 +838,10 @@ class AutonomousPickPlace(Node):
             self.validity_client.call_async(validity), 8.0, "wrist roll state validity"
         )
         if not result.valid:
-            raise RuntimeError("Requested wrist roll is not a valid collision-free state")
+            pairs = sorted({f"{contact.contact_body_1} / {contact.contact_body_2}"
+                            for contact in result.contacts})
+            details = ", ".join(pairs) if pairs else "no contact pair returned"
+            raise InvalidWristGoal(f"Requested wrist roll is not a valid collision-free state: {details}")
 
     def point_goal_joint_constraints(self, link_name, position, point_offset):
         """Solve at the configured tip, then verify the actual attached center."""
@@ -1260,34 +1288,8 @@ class AutonomousPickPlace(Node):
                 break
             if correction == 3:
                 break
-            self.validate_alignment_correction(alignment_error)
-            full_correction = [
-                target_position[i] - self.rotate_vector_xyzw(
-                    parent_orientation, self.grasp_offset
-                )[i]
-                for i in range(3)
-            ]
-            desired_parent_position = [
-                parent_position[i]
-                + self.grasp_correction_gain
-                * (full_correction[i] - parent_position[i])
-                for i in range(3)
-            ]
-            self.get_logger().warning(
-                f"Grasp alignment error is {alignment_error:.3f} m; "
-                f"applying {self.grasp_correction_gain:.2f} position step "            f"({correction + 1}/3)"
-            )
-            rotated_offset = self.rotate_vector_xyzw(parent_orientation, self.grasp_offset)
-            desired_center_position = [
-                desired_parent_position[i] + rotated_offset[i] for i in range(3)
-            ]
             generation_before_alignment = self.detection_generation
-            self.move_to(
-                f"grasp_alignment_{correction + 1}",
-                self.grasp_center_link,
-                desired_center_position,
-                parent_orientation,
-            )
+            self.move_grasp_alignment(correction, target_position, parent_orientation, parent_position, alignment_error)
         if not aligned:
             raise RuntimeError(
                 f"Target remains outside the {self.grasp_alignment_tolerance:.3f} m "

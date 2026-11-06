@@ -68,3 +68,34 @@ for mode, seed, label, expected in [
         assert constraints[0].position == seed
         assert constraints[0].tolerance_below == constraints[0].tolerance_above == 0.04
 print("PASS: physical wrist roll stays bounded after pregrasp; unspecified and logical paths unchanged")
+
+from moveit_msgs.msg import ContactInformation
+
+node = NS(ik_wrist_roll_seed=0., ik_joint_tolerance=.01, planning_frame='base', position_tolerance=.003,
+          fk_client=Mock(), validity_client=Mock())
+pose.pose.position.x = 0.
+node.spin_future = Mock(side_effect=[NS(error_code=NS(val=1), pose_stamped=[pose]),
+                                    NS(valid=False, contacts=[ContactInformation(contact_body_1='jaw',
+                                                                               contact_body_2='target')])])
+try:
+    m.AutonomousPickPlace.enforce_wrist_roll(node, state, 'gripper', (0., 0., 0.))
+except m.InvalidWristGoal as exc:
+    assert 'jaw / target' in str(exc)
+else:
+    raise AssertionError('Invalid wrist goal was accepted')
+
+node = NS(transport_mode='physical_contact', grasp_offset=[0., 0., .185], grasp_correction_gain=.75,
+          grasp_center_link='contact_center', get_logger=lambda: Mock(), validate_alignment_correction=Mock(),
+          rotate_vector_xyzw=m.AutonomousPickPlace.rotate_vector_xyzw,
+          move_to=Mock(side_effect=[m.InvalidWristGoal('jaw / target'), None]))
+m.AutonomousPickPlace.move_grasp_alignment(node, 1, [.004, 0., .185], [0., 0., 0., 1.], [0., 0., 0.], .004)
+assert [call.args[2][0] for call in node.move_to.call_args_list] == [.003, .0015]
+node.move_to.reset_mock()
+node.move_to.side_effect = RuntimeError('execution failed')
+try:
+    m.AutonomousPickPlace.move_grasp_alignment(node, 1, [.004, 0., .185], [0., 0., 0., 1.], [0., 0., 0.], .004)
+except RuntimeError:
+    node.move_to.assert_called_once()
+else:
+    raise AssertionError('Execution failure incorrectly retried')
+print('PASS: fixed-roll collision details and bounded pre-execution alignment backoff')
