@@ -121,3 +121,35 @@ else:
     raise AssertionError('Generic failure was retried on a plan-and-execute action')
 print('PASS: generic failure retries only on a plan-only approach')
 print('PASS: an overlong plan is discarded before dispatch and only the fitting replan executes')
+
+from moveit_msgs.msg import RobotState
+from sensor_msgs.msg import JointState
+
+state = RobotState()
+state.joint_state = JointState(name=[f'bluerov2/alpha5_axis_{axis}' for axis in 'bcde'], position=[0.] * 4)
+stub.latest_joint_state = state.joint_state
+stub.ik_client = Mock()
+stub.ik_wrist_roll_seed = 0.
+stub.ik_joint_tolerance = .01
+stub.get_parameter = Mock(return_value=NS(value='alpha5_contact'))
+stub.apply_wrist_roll_seed = Mock()
+stub.spin_future = Mock(return_value=NS(error_code=NS(val=1), solution=state))
+stub.enforce_wrist_roll = Mock()
+for mode, label, expected in [('physical_contact', 'grasp_alignment_2', .003),
+                              ('physical_contact', 'grasp', .01),
+                              ('logical_attach', 'grasp_alignment_2', .01)]:
+    stub.transport_mode = mode
+    requests = []
+
+    def capture(client, request, label):
+        if client is stub.move_group:
+            requests.append(request)
+            return usable
+        return NS(error_code=NS(val=1))
+
+    stub.run_motion_action = capture
+    m.AutonomousPickPlace.move_to(stub, label, 'contact_center', [0., 0., 0.], [0., 0., 0., 1.])
+    goal = requests[0].request.goal_constraints[0]
+    assert len(goal.joint_constraints) == 4
+    assert all(joint.tolerance_above == joint.tolerance_below == expected for joint in goal.joint_constraints)
+print('PASS: only physical grasp alignment tightens the MoveIt joint target window')

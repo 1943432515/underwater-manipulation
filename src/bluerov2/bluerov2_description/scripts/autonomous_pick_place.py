@@ -1125,6 +1125,11 @@ class AutonomousPickPlace(Node):
                 if wrist is None or abs(wrist - self.ik_wrist_roll_seed) > self.ik_joint_tolerance:
                     raise RuntimeError("IK did not satisfy the requested wrist roll")
             constraints = Constraints()
+            joint_tolerance = self.ik_joint_tolerance
+            if self.transport_mode == "physical_contact" and label.startswith("grasp_alignment_"):
+                # The normal tolerance permits millimeters of tip error, which
+                # can erase the final small correction before the closure gate.
+                joint_tolerance = min(joint_tolerance, 0.003)
             for joint_name in (
                 "bluerov2/alpha5_axis_b",
                 "bluerov2/alpha5_axis_c",
@@ -1136,8 +1141,8 @@ class AutonomousPickPlace(Node):
                 joint_constraint = JointConstraint()
                 joint_constraint.joint_name = joint_name
                 joint_constraint.position = solution[joint_name]
-                joint_constraint.tolerance_above = self.ik_joint_tolerance
-                joint_constraint.tolerance_below = self.ik_joint_tolerance
+                joint_constraint.tolerance_above = joint_tolerance
+                joint_constraint.tolerance_below = joint_tolerance
                 joint_constraint.weight = 1.0
                 constraints.joint_constraints.append(joint_constraint)
             request.request.goal_constraints = [constraints]
