@@ -1,0 +1,5 @@
+[INFO] [1793987831.416633529] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793987831.430461672] [autonomous_pick_place]: Initialized physical approach scene from current camera observation
+[INFO] [1793987831.432229607] [autonomous_pick_place]: Target in bluerov2/base_link: (0.539, 0.050, -0.149)
+[INFO] [1793987831.691878598] [autonomous_pick_place]: Physical phase: approach_started
+[ERROR] [1793987831.801018347] [autonomous_pick_place]: Pick-and-place mission stopped: No collision-free IK solution for pregrasp: error code -31

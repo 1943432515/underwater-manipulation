@@ -1,0 +1,2 @@
+{"capture_sim_ns": 42700000000, "truth_sim_ns": 42700000000, "phase_at_receipt": "approach_started", "estimate_world_m": [1.539230517408447, 0.05028957100656547, -1.1493380214776368], "truth_world_m": [1.54, 0.05, -1.1500000000000408], "error_m": 0.001055542699596091}
+{"capture_sim_ns": 42800000000, "truth_sim_ns": 42800000000, "phase_at_receipt": "approach_started", "estimate_world_m": [1.5392397627778927, 0.05029119546729622, -1.1493378875667586], "truth_world_m": [1.54, 0.05, -1.1500000000000408], "error_m": 0.0010493561399059258}
