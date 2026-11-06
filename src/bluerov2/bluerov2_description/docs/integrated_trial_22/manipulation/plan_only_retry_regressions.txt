@@ -1,0 +1,42 @@
+test_approach_permissions.py
+PASS: strict approach ACM preserves unrelated entries; payload permissions restored; malformed ACM and large physical chase rejected; fresh approach contact cancels
+PASS: physical approach initializes an owned scene from fresh camera data before enabling movement
+test_arm_reset.py
+PASS: identical explicit reset resends goal; invalid reset preserves prior goal
+test_contact_confirmation.py
+PASS: sustained exact-target bilateral contact; reject unilateral, wrong model, duplicates, future, stale, gaps and pre-command samples
+PASS: missing contact reopens jaws; expired contact blocks publishing attach; legacy path preserved
+PASS: contact expiring during subscriber discovery cannot authorize attach
+PASS: normal geometry recovers the center from a chord and rejects one-sided or inconsistent geometry
+test_detection_freshness.py
+PASS: old, equal-to-motion and future image stamps rejected; post-motion image accepted
+PASS: repeated stale detections time out before alignment can approve attach
+PASS: initial planning preserves image capture time and rejects stale data
+PASS: TF catch-up spins callbacks and preserves the selected image timestamp
+PASS: image aging during TF catch-up fails closed
+test_detector_projection_models.py
+PASS: legacy and candidate detector callbacks match five real-image fixtures and preserve source stamps
+test_object_placement.py
+PASS: object center offset, composed poses, position goal, and missing-target rejection
+test_physical_transport.py
+PASS: physical mode forbids Gazebo attach/detach; contact loss cancels and propagates; payload bookkeeping changes only MoveIt scene
+PASS: bounded physical corrections reduce gain near the target or without progress and remeasure before release
+PASS: physical release ramp uses ordered simulated-time setpoints and preserves immediate release option
+test_place_joint_goal.py
+PASS: actual-center correction produces joint goals; executed-center release gate rejects mismatch
+test_scene_ownership.py
+PASS: ownership waits for writes, fences old callbacks, acknowledges exact token, rejects unknown writes and marks release image boundary
+test_scene_refresh.py
+PASS: unchanged pose deduplicated briefly, refreshed periodically, suppressed while attached
+test_sphere_projection.py
+PASS: 24 ideal sphere round trips, five real-image fixtures, invalid-input rejection
+test_visual_tactile_handoff.py
+PASS: pregrasp lock rejects stale/future/pre-motion images, retains capture-time TF during catch-up, bounds prediction age and preserves provenance; predicted alignment remains distinct from contact confirmation
+PASS: pregrasp confirmation preserves clear initial geometry and rejects large target displacement
+PASS: overlong approach is rejected and corrective motion uses current lock budget
+PASS: generic failure retries only on a plan-only approach
+PASS: an overlong plan is discarded before dispatch and only the fitting replan executes
+test_wrist_roll.py
+PASS: wrist seed, disabled mode, missing joint and inconsistent FK rejection
+PASS: physical wrist roll stays bounded after pregrasp; unspecified and logical paths unchanged
+PASS: fixed-roll collision details and bounded pre-execution alignment backoff

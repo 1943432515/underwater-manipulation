@@ -1,0 +1,10 @@
+[INFO] [1793966413.394754423] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793966413.416008706] [autonomous_pick_place]: Initialized physical approach scene from current camera observation
+[INFO] [1793966413.417928134] [autonomous_pick_place]: Target in bluerov2/base_link: (0.539, 0.100, -0.149)
+[INFO] [1793966413.600279170] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793966413.612189508] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.410, 0.040, -0.130)
+[INFO] [1793966625.682108812] [autonomous_pick_place]: pregrasp complete; trajectory points=690
+[INFO] [1793966625.951971783] [autonomous_pick_place]: Stationary target confirmed at pregrasp: visual difference=0.0015 m
+[INFO] [1793966625.959794980] [autonomous_pick_place]: Physical phase: visual_lock_acquired
+[INFO] [1793966625.969847871] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.534, 0.100, -0.164)
+[ERROR] [1793966626.039345637] [autonomous_pick_place]: Pick-and-place mission stopped: grasp failed with MoveIt error code 99999 after 1 attempt(s)

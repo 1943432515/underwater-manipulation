@@ -1,0 +1,48 @@
+{
+  "integrated_pass": false,
+  "transit_pass": true,
+  "worksite_hold_pass": false,
+  "camera_and_lock_observed": true,
+  "release_accuracy_pass": false,
+  "manipulation_status": "failed",
+  "target_world_xyz": [
+    1.54,
+    0.1,
+    -1.15
+  ],
+  "hold": {
+    "samples": 691,
+    "coverage_ok": false,
+    "max_position_error_m": 0.00036808295454214085,
+    "max_attitude_error_deg": 2.3368807366128523,
+    "max_sample_gap_sim_s": 0.107,
+    "observed_phases": [
+      "approach_started",
+      "visual_lock_acquired"
+    ],
+    "phase_source": "contact phase events joined to vehicle samples by Gazebo clock"
+  },
+  "release": {
+    "workflow_status": "failed",
+    "tolerance_m": 0.006,
+    "transport_bilateral_samples": 0,
+    "gazebo_attached_events_observed": 0,
+    "release_accuracy_pass": false
+  },
+  "camera": {
+    "by_phase": {
+      "approach_started": {
+        "samples": 691,
+        "median_error_m": 0.0007949923879053907,
+        "max_error_m": 0.002901155252128308
+      },
+      "visual_lock_acquired": {
+        "samples": 1,
+        "median_error_m": 0.0005366566802582119,
+        "max_error_m": 0.0005366566802582119
+      }
+    },
+    "summary_source": "partial raw camera trace after observer interruption"
+  },
+  "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+}
