@@ -1,0 +1,59 @@
+{
+  "motions": [
+    {
+      "label": "place",
+      "start_wall_unix_s": 1793988333.3270826,
+      "start_offset_m": [
+        -0.00047631785551849326,
+        -0.0001703769641610009,
+        0.1870727417873692
+      ],
+      "end_wall_unix_s": 1793988374.6590939,
+      "end_offset_m": [
+        -0.004846536888206465,
+        -0.00018095768981751803,
+        0.18264476865229373
+      ],
+      "offset_shift_m": 0.006221404377660545,
+      "samples": 760,
+      "joint_excursion_rad": {
+        "bluerov2/alpha5_axis_a": 0.000276955567377992,
+        "bluerov2/alpha5_axis_b": 1.2276267763308192e-05,
+        "bluerov2/alpha5_axis_c": 0.6298507635624941,
+        "bluerov2/alpha5_axis_d": 0.539139839858075,
+        "bluerov2/alpha5_axis_e": 0.4275925612144773,
+        "bluerov2/alpha5_rs1_130_joint": 0.0019522787870006608,
+        "bluerov2/alpha5_rs1_139_joint": 0.0019506761581352672
+      },
+      "world_target_displacement_m": 0.14477607386370653
+    },
+    {
+      "label": "place_contact_correction",
+      "start_wall_unix_s": 1793988375.2284398,
+      "start_offset_m": [
+        -0.004846536888206465,
+        -0.00018095768981751803,
+        0.18264476865229373
+      ],
+      "end_wall_unix_s": 1793988379.3164492,
+      "end_offset_m": [
+        -0.00393298074461268,
+        -0.0001806989316004426,
+        0.18205224945734733
+      ],
+      "offset_shift_m": 0.0010888819453153317,
+      "samples": 68,
+      "joint_excursion_rad": {
+        "bluerov2/alpha5_axis_a": 1.4263763781219296e-15,
+        "bluerov2/alpha5_axis_b": 0.001502927777511744,
+        "bluerov2/alpha5_axis_c": 0.01767744174747321,
+        "bluerov2/alpha5_axis_d": 0.017903288600947143,
+        "bluerov2/alpha5_axis_e": 0.003026638561079764,
+        "bluerov2/alpha5_rs1_130_joint": 3.1096871026758954e-05,
+        "bluerov2/alpha5_rs1_139_joint": 2.778394807972928e-05
+      },
+      "world_target_displacement_m": 0.002945378610955722
+    }
+  ],
+  "note": "Motion windows use log and recorder wall time. Joint states are last received at each truth sample. Offset estimates are from the contact feedback log."
+}
