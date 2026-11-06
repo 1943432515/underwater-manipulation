@@ -1,0 +1,70 @@
+[
+  {
+    "trial": "physical_trial16",
+    "recorded_samples": 2363,
+    "moveit_trajectory_points": 490,
+    "observed_joint_span_sim_s": 48.898,
+    "planning_and_execution_wall_s": 132.07017993927002,
+    "axis": {
+      "b": {
+        "start_rad": 0.003942378195718542,
+        "end_rad": 0.004873735741344172,
+        "excursion_rad": 0.0009946131621105551,
+        "sampled_travel_rad": 0.0010578865787495544
+      },
+      "c": {
+        "start_rad": 0.48875581346133884,
+        "end_rad": 1.442654487204146,
+        "excursion_rad": 1.5392018822702975,
+        "sampled_travel_rad": 2.1245050907977876
+      },
+      "d": {
+        "start_rad": 0.1949475789016346,
+        "end_rad": 0.646048603980524,
+        "excursion_rad": 1.2491808665627033,
+        "sampled_travel_rad": 2.047264979602285
+      },
+      "e": {
+        "start_rad": 3.3889709081112005,
+        "end_rad": 3.4829069924802853,
+        "excursion_rad": 0.340159802334969,
+        "sampled_travel_rad": 0.5864074313335421
+      }
+    },
+    "note": "Window selected by mission log and recorder receipt times. Span uses joint source stamps."
+  },
+  {
+    "trial": "physical_trial17",
+    "recorded_samples": 896,
+    "moveit_trajectory_points": 202,
+    "observed_joint_span_sim_s": 20.112,
+    "planning_and_execution_wall_s": 49.62917447090149,
+    "axis": {
+      "b": {
+        "start_rad": 0.004925586020389813,
+        "end_rad": 0.0009600992060275831,
+        "excursion_rad": 0.005923360297043933,
+        "sampled_travel_rad": 0.007881233779725634
+      },
+      "c": {
+        "start_rad": 0.48319909151025475,
+        "end_rad": 1.4310209928716702,
+        "excursion_rad": 0.9478297449699975,
+        "sampled_travel_rad": 0.9478375885785796
+      },
+      "d": {
+        "start_rad": 0.2154424644340428,
+        "end_rad": 0.6364322193976382,
+        "excursion_rad": 0.42099012250493145,
+        "sampled_travel_rad": 0.4210017008395206
+      },
+      "e": {
+        "start_rad": 3.379256925043428,
+        "end_rad": 3.4810709780496087,
+        "excursion_rad": 0.14749557341994235,
+        "sampled_travel_rad": 0.19318170478900498
+      }
+    },
+    "note": "Window selected by mission log and recorder receipt times. Span uses joint source stamps."
+  }
+]

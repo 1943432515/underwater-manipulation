@@ -77,3 +77,34 @@ assert m.AutonomousPickPlace.approach_plan_fits(budget_node, trajectory, 'grasp_
 point.time_from_start.nanosec = 1
 assert not m.AutonomousPickPlace.approach_plan_fits(budget_node, trajectory, 'grasp_alignment_1')
 print('PASS: overlong approach is rejected and corrective motion uses current lock budget')
+
+
+from moveit_msgs.msg import Constraints
+
+def planned(seconds):
+    trajectory = RobotTrajectory()
+    point = JointTrajectoryPoint()
+    point.time_from_start.sec = seconds
+    trajectory.joint_trajectory.points = [point]
+    return NS(error_code=NS(val=1), planned_trajectory=trajectory)
+
+
+too_long, usable = planned(48), planned(18)
+sent = []
+stub = NS(transport_mode='physical_contact', move_group=Mock(), execute_trajectory=Mock(),
+          latest_joint_state=None, planning_time=5., velocity_scaling=.1, acceleration_scaling=.1,
+          planning_frame='base', constrain_physical_wrist_path=Mock(), make_constraints=lambda *a, **kw: Constraints(),
+          get_logger=lambda: Mock(), planning_retries=1, visual_lock_remaining_seconds=lambda: 44.)
+stub.approach_plan_fits = lambda trajectory, label: m.AutonomousPickPlace.approach_plan_fits(stub, trajectory, label)
+replies = iter([too_long, usable, NS(error_code=NS(val=1))])
+
+
+def run_action(client, request, label):
+    sent.append((client, request.planning_options.plan_only if client is stub.move_group else request.trajectory))
+    return next(replies)
+
+
+stub.run_motion_action = run_action
+m.AutonomousPickPlace.move_to(stub, 'grasp', 'contact_center', [0., 0., 0.])
+assert sent == [(stub.move_group, True), (stub.move_group, True), (stub.execute_trajectory, usable.planned_trajectory)]
+print('PASS: an overlong plan is discarded before dispatch and only the fitting replan executes')
