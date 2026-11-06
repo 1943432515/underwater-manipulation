@@ -1,0 +1,7 @@
+{
+  "startup_or_transit": {
+    "samples": 41,
+    "max_position_error_m": 0.03593306193200943,
+    "max_attitude_error_deg": 0.993980638112678
+  }
+}
