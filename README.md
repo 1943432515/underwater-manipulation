@@ -22,7 +22,7 @@
     colcon build --symlink-install --packages-up-to bluerov2_description
     source install/setup.bash
 
-## 启动仿真
+## 启动旧版逻辑附着演示
 
 终端 1：
 
@@ -43,6 +43,31 @@
     ros2 run bluerov2_description autonomous_pick_place.py --ros-args -p ik_wrist_roll_seed:=1.57079632679
 
 抓取节点会使用视觉目标位姿和 TF；到达 grasp 位姿后还会检查目标相对夹爪的位置，必要时做最多三次半步纠偏。目标仍超出 4 cm 容差时，节点会在闭爪和 attach 前停止，避免把 Gazebo 的逻辑附着误当成成功抓取。
+
+## 物理接触抓取与端到端评估
+
+用以下流程运行独立的集成试验。Gazebo 中的夹爪靠双侧接触夹持球体。运行器会启动新的无界面水下世界，校验车辆往返和相机倾角，复位机械臂与目标，再执行视觉定位、MoveIt 规划、搬运及释放。
+
+将本仓库的 `codex/physical-grasp` 分支检出为 WSL 工作区，在仓库根目录完成上面的编译步骤。以下以 `~/underwater_ws` 为检出位置。为每次试验使用未占用的 ROS 域、Gazebo 分区和全新的输出目录。
+
+```bash
+cd ~/underwater_ws
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+pkg="$PWD/src/bluerov2/bluerov2_description"
+tools="$pkg/docs/integrated_trial_29"
+python3 "$tools/run_vehicle_trim_fixture.py" \
+  --package "$pkg" --output-dir "$PWD/physical_y005_run01" \
+  --ros-domain-id 183 --partition physical_y005_run01 \
+  --revision "$(git rev-parse --short HEAD)" \
+  --target-world-xyz 1.54 0.05 -1.15 --camera-tilt 0.147 \
+  --grasp-correction-gain 0.75 --jaw-open-angle 0.42
+```
+
+查看输出目录中的 `analysis.json`。其中 `integrated_pass` 汇总车辆往返、作业期间保持、视觉锁定和释放验收。释放验收读取独立真值、夹爪双侧接触、Gazebo 附着事件和最终规划场景。每轮使用相同的控制参数，分别保存成功与失败记录。将各轮目录一起传给 `summarize_integrated_batch.py` 可比较不同目标坐标，脚本会按任务和复位代码哈希、参数及启动配置分组。
+
+- [第 28 轮通过记录](src/bluerov2/bluerov2_description/docs/integrated_trial_28/README.md) 的目标横坐标为 y = 0.05 m，释放后 2 秒的误差为 2.76 mm。
+- [第 29 轮复位中断记录](src/bluerov2/bluerov2_description/docs/integrated_trial_29/README.md) 的目标横坐标为 y = 0.10 m。它在初始场景读取时中断。后续版本为该读取加入了有限重试。
 
 ## 仓库说明
 
