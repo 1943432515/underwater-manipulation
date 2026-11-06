@@ -1,0 +1,24 @@
+{
+  "samples": 845,
+  "discarded": 0,
+  "unprocessed_at_stop": 0,
+  "mean_error_m": 0.0010436839667674488,
+  "median_error_m": 0.0009220511541595044,
+  "max_error_m": 0.0035720408780531834,
+  "first_capture_sim_ns": 47200000000,
+  "last_capture_sim_ns": 131600000000,
+  "by_phase": {
+    "approach_started": {
+      "samples": 625,
+      "median_error_m": 0.0009072059152165417,
+      "max_error_m": 0.0035720408780531834,
+      "within_3mm": 622
+    },
+    "visual_lock_acquired": {
+      "samples": 220,
+      "median_error_m": 0.0010017340890173924,
+      "max_error_m": 0.0025476202915715807,
+      "within_3mm": 220
+    }
+  }
+}

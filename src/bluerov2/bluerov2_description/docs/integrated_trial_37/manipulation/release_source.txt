@@ -1,0 +1,1 @@
+{"source_time_samples": 51, "release_start_sim_ns": 146753000000, "release_ack_sim_ns": 146818000000}
