@@ -8,7 +8,7 @@ import time
 import rclpy
 import tf2_geometry_msgs  # noqa: F401; registers PoseStamped transforms
 from geometry_msgs.msg import Pose, PoseStamped
-from moveit_msgs.action import MoveGroup
+from moveit_msgs.action import ExecuteTrajectory, MoveGroup
 from moveit_msgs.msg import (
     AllowedCollisionEntry,
     AttachedCollisionObject,
@@ -197,6 +197,7 @@ class AutonomousPickPlace(Node):
             String, "/bluerov2/grasp_command", 10
         )
         self.move_group = ActionClient(self, MoveGroup, "/move_action")
+        self.execute_trajectory = ActionClient(self, ExecuteTrajectory, "/execute_trajectory")
         self.ik_client = self.create_client(GetPositionIK, "/compute_ik")
         self.scene_client = self.create_client(GetPlanningScene, "/get_planning_scene")
         self.apply_scene_client = self.create_client(ApplyPlanningScene, "/apply_planning_scene")
@@ -455,12 +456,16 @@ class AutonomousPickPlace(Node):
         self.visual_lock_confirmed_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
         self.get_logger().info(f"Stationary target confirmed at pregrasp: visual difference={innovation:.4f} m")
 
-    def locked_target_in_frame(self, frame):
+    def visual_lock_remaining_seconds(self):
         if self.visual_lock is None or self.visual_lock_confirmed_ns is None:
             raise RuntimeError("No pregrasp visual lock")
         age = self.get_clock().now().nanoseconds - self.visual_lock_confirmed_ns
         if not 0 <= age <= self.visual_lock_max_age * 1e9:
             raise RuntimeError("Pregrasp visual lock exceeded its prediction horizon")
+        return self.visual_lock_max_age - age / 1e9
+
+    def locked_target_in_frame(self, frame):
+        self.visual_lock_remaining_seconds()
         # This is an explicitly stationary world-target prediction, not a fresh
         # observation. Exact target bilateral contacts still authorize carrying.
         prediction = copy.deepcopy(self.visual_lock)
@@ -970,6 +975,49 @@ class AutonomousPickPlace(Node):
         constraint.weight = 1.0
         request.path_constraints.joint_constraints.append(constraint)
 
+    def run_motion_action(self, client, request, label):
+        physical = self.transport_mode == "physical_contact"
+        if physical:
+            self.require_physical_contact()
+        handle = self.spin_future(client.send_goal_async(request), 20.0, f"{label} goal response")
+        if handle is None or not handle.accepted:
+            raise RuntimeError(f"Action rejected {label}")
+        self.active_motion_handle = handle
+        try:
+            if physical:
+                if self.contact_fault:
+                    handle.cancel_goal_async()
+                self.require_physical_contact()
+            result = handle.get_result_async()
+            rclpy.spin_until_future_complete(self, result, timeout_sec=self.action_timeout)
+            if not result.done():
+                cancel = handle.cancel_goal_async()
+                rclpy.spin_until_future_complete(self, cancel, timeout_sec=10.0)
+                raise TimeoutError(f"Timed out waiting for {label}; cancellation was requested")
+            if physical:
+                self.require_physical_contact()
+            return result.result().result
+        finally:
+            self.active_motion_handle = None
+
+    def approach_plan_fits(self, trajectory, label):
+        points = trajectory.joint_trajectory.points
+        if not points:
+            raise RuntimeError(f"No joint trajectory points for {label}")
+        duration = points[-1].time_from_start
+        seconds = duration.sec + duration.nanosec / 1e9
+        if seconds <= 0.0:
+            raise RuntimeError(f"Invalid trajectory duration for {label}: {seconds:.3f}s")
+        remaining = self.visual_lock_remaining_seconds()
+        # Leave time for dispatch and post-motion alignment, including corrective moves.
+        reserve = 5.0 if label == "grasp" else 1.0
+        fits = seconds + reserve <= remaining
+        self.get_logger().info(
+            f"Approach time budget for {label}: plan={seconds:.3f}s, "
+            f"remaining={remaining:.3f}s, reserve={reserve:.3f}s, fits={fits}"
+        )
+        return fits
+
     def move_to(self, label, link_name, position, orientation=None, point_offset=None):
         if point_offset is not None and orientation is not None:
             raise ValueError("Offset point goals currently require position-only planning")
@@ -1055,7 +1103,12 @@ class AutonomousPickPlace(Node):
             request.request.goal_constraints = [
                 self.make_constraints(link_name, position, point_offset=point_offset)
             ]
-        request.planning_options.plan_only = False
+        bounded_approach = self.transport_mode == "physical_contact" and (
+            label == "grasp" or label.startswith("grasp_alignment_")
+        )
+        if bounded_approach and not self.execute_trajectory.wait_for_server(timeout_sec=8.0):
+            raise RuntimeError("MoveIt trajectory execution server is unavailable")
+        request.planning_options.plan_only = bounded_approach
         request.planning_options.replan = False
         request.planning_options.look_around = False
         self.get_logger().info(
@@ -1069,34 +1122,21 @@ class AutonomousPickPlace(Node):
                 request.request.start_state.joint_state = copy.deepcopy(
                     self.latest_joint_state
                 )
-            if self.transport_mode == "physical_contact":
-                self.require_physical_contact()
-            handle = self.spin_future(
-                self.move_group.send_goal_async(request), 20.0,
-                f"{label} goal response (attempt {attempt})"
-            )
-            if handle is None or not handle.accepted:
-                raise RuntimeError(f"MoveGroup rejected {label} attempt {attempt}")
-            self.active_motion_handle = handle
-            if self.transport_mode == "physical_contact":
-                if self.contact_fault:
-                    handle.cancel_goal_async()
-                self.require_physical_contact()
-            result_future = handle.get_result_async()
-            rclpy.spin_until_future_complete(
-                self, result_future, timeout_sec=self.action_timeout
-            )
-            self.active_motion_handle = None
-            if self.transport_mode == "physical_contact":
-                self.require_physical_contact()
-            if not result_future.done():
-                cancel_future = handle.cancel_goal_async()
-                rclpy.spin_until_future_complete(self, cancel_future, timeout_sec=10.0)
-                raise TimeoutError(
-                    f"Timed out waiting for {label}; cancellation was requested"
-                )
-            result = result_future.result().result
+            if bounded_approach:
+                self.visual_lock_remaining_seconds()
+            result = self.run_motion_action(self.move_group, request, f"{label} attempt {attempt}")
             if result.error_code.val == 1:
+                if bounded_approach:
+                    trajectory = result.planned_trajectory
+                    if not self.approach_plan_fits(trajectory, label):
+                        if attempt == total_attempts:
+                            raise RuntimeError(f"No {label} trajectory fits the remaining visual lock time")
+                        self.get_logger().warning(f"Discarding overlong {label} plan {attempt}/{total_attempts}")
+                        continue
+                    execution = ExecuteTrajectory.Goal(trajectory=trajectory)
+                    reply = self.run_motion_action(self.execute_trajectory, execution, f"{label} execution")
+                    if reply.error_code.val != 1:
+                        raise RuntimeError(f"{label} execution failed with MoveIt error code {reply.error_code.val}")
                 break
             # PLANNING_FAILED=-1 and INVALID_MOTION_PLAN=-2 do not execute a path.
             if result.error_code.val not in (-1, -2) or attempt == total_attempts:

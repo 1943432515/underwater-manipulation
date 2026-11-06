@@ -22,6 +22,7 @@ assert locked.header.frame_id=='world' and locked.header.stamp.nanosec==100_000_
 assert all(v.args[0].header.stamp.sec==20 and v.args[0].header.stamp.nanosec==100_000_000 for v in node.tf_buffer.transform.call_args_list)
 assert all(v.kwargs['timeout'].nanoseconds==0 for v in node.tf_buffer.transform.call_args_list)
 node.visual_lock=locked;node.visual_lock_max_age=45.
+node.visual_lock_remaining_seconds = lambda: m.AutonomousPickPlace.visual_lock_remaining_seconds(node)
 node.visual_lock_confirmed_ns=20_100_000_000
 node.tf_buffer.transform.side_effect=None;node.tf_buffer.transform.return_value=world
 m.AutonomousPickPlace.locked_target_in_frame(node,'base')
@@ -58,3 +59,21 @@ try:m.AutonomousPickPlace.confirm_stationary_visual_lock(node,initial,observatio
 except RuntimeError:pass
 else:raise AssertionError('Shifted target accepted as stationary')
 print('PASS: pregrasp confirmation preserves clear initial geometry and rejects large target displacement')
+
+from moveit_msgs.msg import RobotTrajectory
+from trajectory_msgs.msg import JointTrajectoryPoint
+
+budget_node = NS(visual_lock_remaining_seconds=lambda: 44., get_logger=lambda: Mock())
+trajectory = RobotTrajectory()
+point = JointTrajectoryPoint()
+trajectory.joint_trajectory.points = [point]
+point.time_from_start.sec = 48
+assert not m.AutonomousPickPlace.approach_plan_fits(budget_node, trajectory, 'grasp')
+point.time_from_start.sec = 18
+assert m.AutonomousPickPlace.approach_plan_fits(budget_node, trajectory, 'grasp')
+budget_node.visual_lock_remaining_seconds = lambda: 2.
+point.time_from_start.sec = 1
+assert m.AutonomousPickPlace.approach_plan_fits(budget_node, trajectory, 'grasp_alignment_1')
+point.time_from_start.nanosec = 1
+assert not m.AutonomousPickPlace.approach_plan_fits(budget_node, trajectory, 'grasp_alignment_1')
+print('PASS: overlong approach is rejected and corrective motion uses current lock budget')
