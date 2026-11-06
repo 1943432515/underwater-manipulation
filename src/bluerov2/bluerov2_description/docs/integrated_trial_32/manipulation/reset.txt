@@ -1,0 +1,1 @@
+RESET_OK arm=[0,3,-1.57,.01] target_world=[1.54, 0.05, -1.15] respawned and verified with fresh truth and vision

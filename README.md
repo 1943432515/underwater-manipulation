@@ -57,7 +57,7 @@ cd ~/underwater_ws
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 pkg="$PWD/src/bluerov2/bluerov2_description"
-tools="$pkg/docs/integrated_trial_29"
+tools="$pkg/docs/integrated_trial_32"
 python3 "$tools/run_vehicle_trim_fixture.py" \
   --package "$pkg" --output-dir "$PWD/physical_y005_run01" \
   --ros-domain-id 183 --partition physical_y005_run01 \
@@ -65,6 +65,8 @@ python3 "$tools/run_vehicle_trim_fixture.py" \
   --target-world-xyz 1.54 0.05 -1.15 --camera-tilt 0.147 \
   --grasp-correction-gain 0.75 --jaw-open-angle 0.42
 ```
+
+复现相机噪声条件时，在相同目标和参数下额外加入 `--camera-noise-stddev 0.03`。用该试验目录中的图像和 `measure_camera_background_noise.py` 可比较接近前保留的原始画面。
 
 查看输出目录中的 `analysis.json`。其中 `integrated_pass` 汇总车辆往返、作业期间保持、视觉锁定和释放验收。释放验收读取独立真值、夹爪双侧接触、Gazebo 附着事件和最终规划场景。每轮使用相同的控制参数，分别保存成功与失败记录。将各轮目录一起传给 `summarize_integrated_batch.py` 可比较不同目标坐标，脚本会按任务和复位代码哈希、参数及启动配置分组。
 
