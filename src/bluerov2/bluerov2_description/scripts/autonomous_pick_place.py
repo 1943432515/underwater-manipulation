@@ -497,17 +497,31 @@ class AutonomousPickPlace(Node):
         prediction.header.stamp = rclpy.time.Time().to_msg()
         return self.tf_buffer.transform(prediction, frame, timeout=Duration(seconds=0.0))
 
-    def update_locked_scene_target(self):
+    def update_scene_target(self, detection):
+        point = detection.pose.position
+        if detection.header.frame_id != "world" or not all(math.isfinite(v) for v in (point.x, point.y, point.z)):
+            raise RuntimeError("Invalid world-frame visual target for planning scene")
         scene = PlanningScene(is_diff=True)
         obj = CollisionObject(id=self.target_id, operation=CollisionObject.ADD)
-        obj.header = self.visual_lock.header
+        obj.header = detection.header
         obj.primitives = [SolidPrimitive(type=SolidPrimitive.SPHERE, dimensions=[0.015])]
-        obj.primitive_poses = [self.visual_lock.pose]
+        obj.primitive_poses = [detection.pose]
         scene.world.collision_objects = [obj]
         response = self.spin_future(self.apply_scene_client.call_async(ApplyPlanningScene.Request(scene=scene)),
-                                    10., "locked visual target scene")
+                                    10., "visual target scene")
         if response is None or not response.success:
-            raise RuntimeError("Locked visual target scene update rejected")
+            raise RuntimeError("Visual target scene update rejected")
+
+    def prepare_physical_approach_scene(self, detection):
+        # The perception bridge may still be applying its first detection.
+        # Claim ownership and seed the same target used by the mission before moving.
+        self.handoff_payload_scene(True)
+        if not self.detection_is_fresh(detection):
+            detection = self.capture_world_detection()
+        self.update_scene_target(detection)
+        self.configure_approach_collisions(False)
+        self.get_logger().info("Initialized physical approach scene from current camera observation")
+        return detection
 
     def predict_locked_alignment(self):
         self.require_physical_contact()
@@ -1228,12 +1242,14 @@ class AutonomousPickPlace(Node):
             for entry in scene.robot_state.attached_collision_objects
         ):
             raise RuntimeError("Target is already attached; release/reset before a new run")
-        if not any(obj.id == self.target_id for obj in scene.world.collision_objects):
-            raise RuntimeError("Target is absent from MoveIt world collision objects")
-
-        target = self.get_target_in_planning_frame()
         if self.transport_mode == "physical_contact":
-            initial_visual_world = self.capture_world_detection()
+            initial_visual_world = self.prepare_physical_approach_scene(self.capture_world_detection())
+            target = self.tf_buffer.transform(initial_visual_world, self.planning_frame,
+                                              timeout=Duration(seconds=0.0)).pose.position
+        else:
+            if not any(obj.id == self.target_id for obj in scene.world.collision_objects):
+                raise RuntimeError("Target is absent from MoveIt world collision objects")
+            target = self.get_target_in_planning_frame()
         q = self.grasp_orientation
         if any(abs(a-b) > 1e-9 for a,b in zip(self.grasp_offset, self.modeled_grasp_offset)):
             raise RuntimeError("grasp_offset must match the modeled grasp_center link")
@@ -1249,11 +1265,6 @@ class AutonomousPickPlace(Node):
             f"({target.x:.3f}, {target.y:.3f}, {target.z:.3f})"
         )
 
-        if self.transport_mode == "physical_contact":
-            # Freeze perception before tightening the ACM so it cannot restore
-            # the old, permissive gripper-target collision entries mid-motion.
-            self.handoff_payload_scene(True)
-            self.configure_approach_collisions(False)
         self.set_jaw_angle(self.jaw_open_angle)
         self.wait_for_gripper(self.jaw_open_angle)
         if self.transport_mode == "physical_contact":
@@ -1268,7 +1279,7 @@ class AutonomousPickPlace(Node):
             finished_ns = self.get_clock().now().nanoseconds
             observation = self.capture_world_detection(after_ns=finished_ns)
             self.confirm_stationary_visual_lock(initial_visual_world, observation)
-            self.update_locked_scene_target()
+            self.update_scene_target(self.visual_lock)
             locked = self.locked_target_in_frame(self.planning_frame).pose.position
             grasp_position = [locked.x, locked.y, locked.z]
             self.phase("visual_lock_acquired")

@@ -42,3 +42,16 @@ msg.header.stamp.sec=1;n.approach_guard_active=False
 m.AutonomousPickPlace.on_target_contacts(n,msg)
 n.fail_physical_contact.assert_not_called()
 print('PASS: strict approach ACM preserves unrelated entries; payload permissions restored; malformed ACM and large physical chase rejected; fresh approach contact cancels')
+
+from unittest.mock import call
+
+calls = Mock()
+original = object()
+fresh = object()
+node = NS(handoff_payload_scene=calls.claim, detection_is_fresh=Mock(return_value=False),
+          capture_world_detection=Mock(return_value=fresh), update_scene_target=calls.update,
+          configure_approach_collisions=calls.collision_permissions, get_logger=lambda: Mock())
+assert m.AutonomousPickPlace.prepare_physical_approach_scene(node, original) is fresh
+assert calls.mock_calls == [call.claim(True), call.update(fresh), call.collision_permissions(False)]
+node.capture_world_detection.assert_called_once_with()
+print('PASS: physical approach initializes an owned scene from fresh camera data before enabling movement')
