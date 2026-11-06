@@ -59,7 +59,7 @@ cd ~/underwater_ws
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 pkg="$PWD/src/bluerov2/bluerov2_description"
-tools="$pkg/docs/integrated_trial_34"
+tools="$pkg/docs/integrated_trial_36"
 python3 "$tools/run_vehicle_trim_fixture.py" \
   --package "$pkg" --output-dir "$PWD/physical_y005_run01" \
   --ros-domain-id 183 --partition physical_y005_run01 \

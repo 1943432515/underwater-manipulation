@@ -1,0 +1,59 @@
+{
+  "integrated_pass": false,
+  "transit_pass": true,
+  "worksite_hold_pass": true,
+  "camera_and_lock_observed": false,
+  "release_accuracy_pass": true,
+  "manipulation_status": "workflow_completed",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "hold": {
+    "samples": 1012,
+    "coverage_ok": true,
+    "max_position_error_m": 0.00042515276883787605,
+    "max_attitude_error_deg": 2.2621136367615926,
+    "max_sample_gap_sim_s": 0.11,
+    "observed_phases": [
+      "approach_started",
+      "closing",
+      "payload_scene_added",
+      "released",
+      "startup_or_transit",
+      "visual_lock_acquired"
+    ],
+    "phase_source": "vehicle phase subscription"
+  },
+  "release": {
+    "workflow_status": "workflow_completed",
+    "tolerance_m": 0.006,
+    "transport_bilateral_samples": 13934,
+    "gazebo_attached_events_observed": 0,
+    "release_accuracy_pass": true,
+    "scene_ok": true,
+    "coverage_ok": true,
+    "samples": 650,
+    "max_sample_gap_s": 0.09779492500001652,
+    "error_at_two_seconds_m": 0.0005761833249489193,
+    "two_second_bracket_s": [
+      1.9996837839998989,
+      2.001878347999991
+    ],
+    "first_sample": [
+      0.0018339499997637176,
+      0.00032177840056631877
+    ],
+    "last_sample": [
+      1.9996837839998989,
+      0.0005761440977887867
+    ],
+    "max_error_m": 0.0005761833249489193
+  },
+  "camera": {
+    "by_phase": {},
+    "summary_source": "partial raw camera trace after observer interruption"
+  },
+  "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+}
