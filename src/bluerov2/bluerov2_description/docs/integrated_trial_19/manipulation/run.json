@@ -1,0 +1,26 @@
+{
+  "revision": "71e8b15",
+  "target_world_xyz": [
+    1.54,
+    0.1,
+    -1.15
+  ],
+  "parameters": {
+    "transport_mode": "physical_contact",
+    "ik_wrist_roll_seed": 0.0,
+    "pregrasp_distance": 0.13,
+    "physical_pregrasp_lateral_offset": -0.06,
+    "physical_release_ramp_seconds": 0.0,
+    "position_tolerance": 0.003,
+    "grasp_alignment_tolerance": "0.003"
+  },
+  "status": "failed",
+  "phase": "mission",
+  "ros_domain_id": "172",
+  "gz_partition": "physical_trim_trial19",
+  "mission_script_sha256": "5dd8f33d2afc92a8a199147e9988497dee45bed93a51973d4e7e7e8ef8bde090",
+  "reset_exit_code": 0,
+  "mission_exit_code": 1,
+  "mission_wall_s": 300.68294355199987,
+  "failure": "Physical mission failed; current robot state retained"
+}

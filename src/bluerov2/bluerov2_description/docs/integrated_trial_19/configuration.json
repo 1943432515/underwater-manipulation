@@ -1,0 +1,67 @@
+{
+  "commands": {
+    "world": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "world_launch.py",
+      "gui:=false",
+      "spawn_test_target:=true",
+      "hull_cog_x:=-0.0135",
+      "use_vision_target:=true",
+      "vision_projection_model:=sphere_conic"
+    ],
+    "moveit": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "moveit_planning_launch.py"
+    ],
+    "pose_hold": [
+      "ros2",
+      "run",
+      "bluerov2_description",
+      "pose_hold_publisher.py",
+      "--ros-args",
+      "-r",
+      "__ns:=/bluerov2",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    "pid": [
+      "ros2",
+      "run",
+      "auv_control",
+      "cascaded_pid",
+      "--ros-args",
+      "-r",
+      "__ns:=/bluerov2",
+      "--params-file",
+      "/home/qx012/underwater_ws/install/bluerov2_control/share/bluerov2_control/config/cascaded_pid.yaml",
+      "-p",
+      "use_hydro:=false"
+    ],
+    "contacts": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "contact_diagnostics.launch.py"
+    ],
+    "truth": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "perception_truth_bridge.launch.py"
+    ]
+  },
+  "ros_domain_id": "172",
+  "gazebo_partition": "physical_trim_trial19",
+  "revision": "71e8b15",
+  "target_world_xyz": [
+    1.54,
+    0.1,
+    -1.15
+  ],
+  "camera_tilt_rad": 0.147,
+  "manipulation_dir": "manipulation"
+}
