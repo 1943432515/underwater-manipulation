@@ -1,0 +1,2 @@
+[INFO] [1793966077.281579137] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[ERROR] [1793966077.286685159] [autonomous_pick_place]: Pick-and-place mission stopped: Target is absent from MoveIt world collision objects
