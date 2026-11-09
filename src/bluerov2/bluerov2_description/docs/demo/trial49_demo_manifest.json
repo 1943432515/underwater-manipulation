@@ -1,0 +1,18 @@
+{
+  "trial": 49,
+  "source_git_revision": "23fbe3879b283f4037c11979f700132153c06a85",
+  "integrated_pass": true,
+  "source_raw_records_zip_sha256": "e70ca89cc48ffff43fca3e0b00da37f1a059e6f223bdc4c052a7a953f5e4611a",
+  "source_analysis_sha256": "a4e659ea373d3e008affa15f672ba2c831dcc9af5f5c148038b11067d5556e10",
+  "renderer_sha256": "5dadb2830944d2a49fcfc3731c5e239ce76130a7a92bb8ad058f5b20f5dda67e",
+  "video_sha256": "912755c3e758b5e1eaff5ef87871270ee1cdc781062f9023c7478ec92b11baef",
+  "video_bytes": 974545,
+  "video_frames_verified": 580,
+  "frame_rate_fps": 20,
+  "duration_s": 29.0,
+  "frame_size_px": [
+    768,
+    620
+  ],
+  "scope": "Time-lapse of same-run vehicle telemetry and retained on-board Gazebo camera; phase labels from recorded event receipt times."
+}

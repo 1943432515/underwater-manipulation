@@ -1,4 +1,4 @@
-"""Render trial 28 transit telemetry and retained camera frames."""
+"""Render recorded transit telemetry and retained camera frames."""
 import argparse
 from bisect import bisect_right
 import json
@@ -13,6 +13,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--trial', type=Path, default=base / 'integrated_trial28',
                     help='Trial directory with raw_records.zip already extracted')
 parser.add_argument('--output', type=Path, default=base / 'trial28_full_cycle_demo.webm')
+parser.add_argument('--title', default='BlueROV2 + Reach Alpha 5 | Trial 28')
 args = parser.parse_args()
 trial = args.trial
 approach = trial / 'manipulation/approach'
@@ -72,7 +73,7 @@ def plot_point(row, key):
 def transit_frame(index):
     leg, row = transit_rows[index]
     frame = np.full((height, width, 3), (32, 29, 25), dtype=np.uint8)
-    label(frame, 'BlueROV2 + Reach Alpha 5 | Trial 28', 24, 31, .77)
+    label(frame, args.title, 24, 31, .77)
     label(frame, 'Recorded Gazebo vehicle telemetry | time-lapse', 24, 56, .55)
     label(frame, 'Vehicle position in world X (m)', plot_left, 116, .63)
     cv2.rectangle(frame, (plot_left, plot_top), (plot_right, plot_bottom), (99, 94, 86), 1)
@@ -112,7 +113,7 @@ try:
                                    cv2.BORDER_CONSTANT, value=(32, 29, 25))
         phase_index = bisect_right(phase_times, row['received_wall_unix_s']) - 1
         phase = 'Ready' if phase_index < 0 else phase_labels[phases[phase_index]['value']]
-        label(frame, 'BlueROV2 + Reach Alpha 5 | Trial 28', 24, 31, .77)
+        label(frame, args.title, 24, 31, .77)
         label(frame, 'Recorded Gazebo camera | time-lapse', 24, 56, .55)
         label(frame, phase, 24, 548, .77, (185, 238, 169))
         label(frame, f"Simulation time {row['source_stamp_ns'] / 1e9:6.2f} s  |  Frame {frame_number}/{len(frames)}",

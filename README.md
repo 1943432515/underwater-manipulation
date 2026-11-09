@@ -49,7 +49,7 @@
 
 ## 物理接触抓取与端到端评估
 
-[端到端演示视频](src/bluerov2/bluerov2_description/docs/demo/README.md)展示车辆往返遥测及同轮相机画面。
+[第 49 轮新模型端到端演示视频](src/bluerov2/bluerov2_description/docs/demo/README.md)展示车辆往返遥测及同轮机载相机画面。
 
 [物理取放评估报告](src/bluerov2/bluerov2_description/docs/physical_evaluation_report.md)汇总试验方法、通过轮次、失败阶段及精度指标。
 
