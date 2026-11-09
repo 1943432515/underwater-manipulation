@@ -25,16 +25,19 @@ def audit(path):
                      'execute_trajectory_request', 'execute_trajectory_result'):
         if not counts[required]:
             raise RuntimeError(f'Missing trajectory evidence event: {required}')
+    paired = {}
     for request_event, result_event in (
         ('move_group_request', 'move_group_result'),
         ('execute_trajectory_request', 'execute_trajectory_result'),
     ):
-        requests = Counter((row['label'], row['attempt']) for row in rows
-                           if row['event'] == request_event)
-        results = Counter((row['label'], row['attempt']) for row in rows
-                          if row['event'] == result_event)
-        if requests != results:
+        requests = [row for row in rows if row['event'] == request_event]
+        results = [row for row in rows if row['event'] == result_event]
+        if len(requests) != len(results) or any(
+            (request['label'], request['attempt']) != (result['label'], result['attempt'])
+            for request, result in zip(requests, results)
+        ):
             raise RuntimeError(f'Unpaired motion records: {request_event} / {result_event}')
+        paired[request_event] = list(zip(requests, results))
     if not any(row['label'].startswith('place') for row in motion_plans):
         raise RuntimeError('No successful placement plan with trajectory points')
     successful_executions = [row for row in rows
@@ -42,14 +45,15 @@ def audit(path):
                              and row['result']['error_code']['val'] == 1]
     if not any(row['label'] == 'grasp' for row in successful_executions):
         raise RuntimeError('No successful grasp trajectory execution')
-    place_requests = [row for row in rows if row['event'] == 'move_group_request'
-                      and row['label'].startswith('place')]
-    if not place_requests:
-        raise RuntimeError('No placement planning request in trajectory evidence')
+    moving_placements = [(request, result) for request, result
+                         in paired['move_group_request']
+                         if result['label'].startswith('place')
+                         and result['result']['error_code']['val'] == 1
+                         and result['result']['planned_trajectory']['joint_trajectory']['points']]
     if not any(any(item['object']['id'] == 'carry_sphere_test'
-                   for item in row['scene']['robot_state']['attached_collision_objects'])
-               for row in place_requests):
-        raise RuntimeError('No attached target in placement planning scene evidence')
+                   for item in request['scene']['robot_state']['attached_collision_objects'])
+               for request, _ in moving_placements):
+        raise RuntimeError('No attached target in a successful moving placement plan')
     return {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
             'records': len(rows), 'event_counts': dict(counts),
             'labels': labels, 'successful_plans': len(successful_plans),
