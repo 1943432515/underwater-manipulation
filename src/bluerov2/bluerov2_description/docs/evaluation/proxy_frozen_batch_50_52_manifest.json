@@ -1,0 +1,52 @@
+{
+  "created_wall_unix_s": 1794246368.7516367,
+  "repo_head": "3db10a3192fd9f3d988c05b70d637aecf4cfff4d",
+  "condition": {
+    "target_world_xyz_m": [
+      1.54,
+      0.05,
+      -1.15
+    ],
+    "camera_tilt_rad": 0.147,
+    "camera_noise_stddev": 0.0,
+    "water_current_world_mps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "grasp_correction_gain": 0.75,
+    "jaw_open_angle_rad": 0.42
+  },
+  "planned_runs": [
+    {
+      "trial": 50,
+      "ros_domain_id": 205,
+      "gazebo_partition": "physical_proxy_trial50",
+      "output_dir": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_repeat_50"
+    },
+    {
+      "trial": 51,
+      "ros_domain_id": 206,
+      "gazebo_partition": "physical_proxy_trial51",
+      "output_dir": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_repeat_51"
+    },
+    {
+      "trial": 52,
+      "ros_domain_id": 207,
+      "gazebo_partition": "physical_proxy_trial52",
+      "output_dir": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_repeat_52"
+    }
+  ],
+  "source_file_sha256": {
+    "src/bluerov2/bluerov2_description/docs/trajectory_recording/run_integrated_with_trajectory_evidence.py": "03de713564f36724b943efc0997c081fe32169f84095e22f40574cd91dabd841",
+    "src/bluerov2/bluerov2_description/docs/trajectory_recording/run_physical_with_trajectory_evidence.py": "b2af7c0b03f680e449ea95abfac4a149e191b2374c712c9581c862d3bd364686",
+    "src/bluerov2/bluerov2_description/scripts/autonomous_pick_place.py": "1cc561efeca64da1e745b11754a026bd99f2932bb586a94a64e584bb67fa7d1b",
+    "src/bluerov2/bluerov2_description/scripts/reset_pick_place_trial.py": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+    "src/bluerov2/bluerov2_description/launch/world_launch.py": "619122778032f2c47db56b7d603c21cadd290b2a50963c5004e2f86416b0b333",
+    "src/bluerov2/bluerov2_description/launch/moveit_planning_launch.py": "c557391635d3c9a4b85623cf47ae96fe34788b598cfcdf16fdcdeb7fd6ee871d",
+    "src/bluerov2/bluerov2_description/urdf/bluerov2.xacro": "c2336f5f673a82e82ad0ba69d1a26ed4e9cd43c95206c18791444767d17d2e83",
+    "src/bluerov2/bluerov2_description/urdf/alpha5_controllers.yaml": "d74eb893bf2f5da5779268d4ec0d6929dafead01312740aef5a7dc623e77f8e9",
+    "src/reach_ros2/reach_description/description/alpha_5/standard_jaws/alpha_5.config.xacro": "691a1b2c8649c18d0268f064f3795773944490f5d941da7323056d1384375d79"
+  },
+  "note": "Predeclared before runs 50-52. No source, model, control, or launcher edits between runs."
+}
