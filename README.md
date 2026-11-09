@@ -13,11 +13,14 @@
 
     source /opt/ros/jazzy/setup.bash
     cd ~/underwater_ws
-    rosdep install --from-paths src --ignore-src -r -y --rosdistro jazzy
-    colcon build --symlink-install
+    mapfile -t sim_packages < <(colcon list --base-paths src --packages-up-to bluerov2_description --paths-only)
+    rosdep install --from-paths "${sim_packages[@]}" --ignore-src -r -y --rosdistro jazzy
+    colcon build --symlink-install --packages-up-to bluerov2_description
     source install/setup.bash
 
-如果只想重新编译 BlueROV2 描述包：
+上面的命令在 Bash 中执行，按包清单安装仿真依赖。需要独立使用 Reach 实机或 IP 相机时，再按对应包的说明安装依赖。
+
+修改 BlueROV2 描述包后可重新执行：
 
     colcon build --symlink-install --packages-up-to bluerov2_description
     source install/setup.bash
