@@ -19,3 +19,24 @@ python3 src/bluerov2/bluerov2_description/docs/trajectory_recording/run_physical
 ```
 
 示例须从仓库根目录执行，输出目录不能预先存在。下一轮还需要保存仿真启动参数和当前 Xacro、MoveIt 配置哈希，并用新模型完成完整取放验收。
+
+
+## 一键完整试验入口
+
+`run_integrated_with_trajectory_evidence.py` 从第 45 轮集成运行器派生，保留其世界启动、往返航行、定点保持、相机倾角、物理任务与综合验收流程；只将物理任务入口换成上面的完整轨迹记录包装器。第 45 轮归档文件保持不变。运行器启动 Gazebo 前核对 Git 与 ROS 模型来源，退出时关闭它启动的进程。`--revision` 须为完整的 40 位提交号，输出目录须不存在。
+
+以后允许重新启动仿真时，从当前仓库根目录运行：
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/bluerov2-clean.lBrvppQj/install/setup.bash
+pkg="$PWD/src/bluerov2/bluerov2_description"
+python3 "$pkg/docs/trajectory_recording/run_integrated_with_trajectory_evidence.py" \
+  --package "$pkg" --output-dir "$PWD/physical_proxy_run01" \
+  --ros-domain-id 203 --partition physical_proxy_run01 \
+  --revision "$(git rev-parse HEAD)" \
+  --target-world-xyz 1.54 0.05 -1.15 --camera-tilt 0.147 \
+  --grasp-correction-gain 0.75 --jaw-open-angle 0.42
+```
+
+运行后同时检查根目录 `analysis.json` 的 `integrated_pass`、`manipulation/run.json` 的状态，以及 `manipulation/motion_evidence_manifest.json` 的轨迹审计结果。新模型目前尚无这轮运行数据；上述命令只是待运行入口。
