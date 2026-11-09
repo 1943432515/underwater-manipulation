@@ -91,7 +91,7 @@ python3 "$tools/run_vehicle_trim_fixture.py" \
 
 ## 当前验证状态
 
-冻结的原碰撞模型在第 46–48 轮同条件试验中完成 3/3 次物理接触取放。新加入的 MoveIt 外置部件碰撞代理已在[第 49 轮](src/bluerov2/bluerov2_description/docs/integrated_trial_49/README.md)完成一次固定条件的 Gazebo 端到端物理取放验收。该轮保存了完整规划场景与轨迹；独立 MoveIt 回放检查了 998 个轨迹点和 992 个关节中点，均有效。新模型另在预先冻结的[第 50–52 轮同条件批次](src/bluerov2/bluerov2_description/docs/evaluation/proxy_frozen_batch_50_52_README.md)完成 3/3 次独立重启验收；其他目标位置、噪声和水流条件尚需单独验证。[完整轨迹记录入口](src/bluerov2/bluerov2_description/docs/trajectory_recording/README.md)可用于后续试验。
+冻结的原碰撞模型在第 46–48 轮同条件试验中完成 3/3 次物理接触取放。新加入的 MoveIt 外置部件碰撞代理已在[第 49 轮](src/bluerov2/bluerov2_description/docs/integrated_trial_49/README.md)完成一次固定条件的 Gazebo 端到端物理取放验收。该轮保存了完整规划场景与轨迹；独立 MoveIt 回放检查了 998 个轨迹点和 992 个关节中点，均有效。新模型另在预先冻结的[第 50–52 轮同条件批次](src/bluerov2/bluerov2_description/docs/evaluation/proxy_frozen_batch_50_52_README.md)完成 3/3 次独立重启验收；另外三个预声明的[单因素变化试验](src/bluerov2/bluerov2_description/docs/evaluation/proxy_variations_53_55_README.md)分别改变目标横向位置、相机噪声和横向水流，各完成一次整体验收；每个变化条件仍只有一次试验。[完整轨迹记录入口](src/bluerov2/bluerov2_description/docs/trajectory_recording/README.md)可用于后续试验。
 
 已从固定初始状态连续完成一轮视觉抓取、搬运和释放。详见 `src/bluerov2/bluerov2_description/docs/full_cycle_validation.md`，包括独立真值误差及验证范围。该结果尚不代表多轮成功率。
 

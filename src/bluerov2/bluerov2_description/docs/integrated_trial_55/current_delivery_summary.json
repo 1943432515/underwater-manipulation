@@ -1,0 +1,13 @@
+{
+  "requested_world_mps": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "connectivity_log_rows": 618,
+  "min_ros_subscribers": 1,
+  "max_sample_gap_wall_s": 0.5109093189239502,
+  "last_sample_age_wall_s": 0.1567363739013672,
+  "publisher_alive_at_mission_end": true,
+  "current_delivery_ok": true
+}

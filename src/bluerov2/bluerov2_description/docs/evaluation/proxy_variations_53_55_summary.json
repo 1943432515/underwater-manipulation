@@ -1,0 +1,138 @@
+{
+  "plan_sha256": "bdf26e14a9e11704373368d976ded14fccdf3c3416cf03934152953001d9f8c2",
+  "repo_head": "e9d8ea5d6f2f1041be80f6b57108a1e5e1a854ad",
+  "same_effective_model_as_baseline": true,
+  "planned_conditions": 3,
+  "completed_conditions": 3,
+  "integrated_passes": 3,
+  "camera_noise_image_check": {
+    "runs": [
+      {
+        "run": "integrated_proxy_repeat_50",
+        "configured_noise_stddev_normalized": 0.0,
+        "sampled_frames": 20,
+        "median_patch_spatial_stddev_bgr_8bit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "run": "integrated_proxy_variation_54",
+        "configured_noise_stddev_normalized": 0.12,
+        "sampled_frames": 20,
+        "median_patch_spatial_stddev_bgr_8bit": [
+          4.694971447351808,
+          4.694971447351808,
+          4.694971447351808
+        ]
+      }
+    ],
+    "note": "Top-center flat background patch in the first 20 retained pre-approach images. Spatial variation is a check on image perturbation, not a calibration of the shader."
+  },
+  "interpretation": "One observed trial per changed factor; comparisons are descriptive and do not estimate condition-specific success probability or isolate effects of stochastic planning.",
+  "runs": [
+    {
+      "trial": 53,
+      "changed_factor": "target_world_xyz",
+      "condition": {
+        "target_world_xyz": [
+          1.54,
+          0.1,
+          -1.15
+        ],
+        "camera_tilt_rad": 0.147,
+        "camera_noise_stddev": 0.0,
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42
+      },
+      "integrated_pass": true,
+      "release_two_second_error_mm": 0.6251575866724205,
+      "release_window_max_error_mm": 0.7664730390146907,
+      "camera_median_error_mm": 0.8059516426369083,
+      "camera_max_error_mm": 2.8441323729474757,
+      "max_worksite_position_error_mm": 0.1866458747358618,
+      "mission_wall_s": 241.9857857699999,
+      "bilateral_contact_samples": 11448,
+      "gazebo_fixed_attachment_events": 0,
+      "move_group_attempts": 5,
+      "successful_plans": 5,
+      "failed_plan_attempts": [],
+      "current_delivery_ok": null,
+      "archived_files": 497
+    },
+    {
+      "trial": 54,
+      "changed_factor": "camera_noise_stddev",
+      "condition": {
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "camera_tilt_rad": 0.147,
+        "camera_noise_stddev": 0.12,
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42
+      },
+      "integrated_pass": true,
+      "release_two_second_error_mm": 3.0500435632050396,
+      "release_window_max_error_mm": 3.0500435632050396,
+      "camera_median_error_mm": 0.9600783676731728,
+      "camera_max_error_mm": 2.826080984599937,
+      "max_worksite_position_error_mm": 0.49219178914953987,
+      "mission_wall_s": 238.97780667899997,
+      "bilateral_contact_samples": 15551,
+      "gazebo_fixed_attachment_events": 0,
+      "move_group_attempts": 6,
+      "successful_plans": 6,
+      "failed_plan_attempts": [],
+      "current_delivery_ok": null,
+      "archived_files": 480
+    },
+    {
+      "trial": 55,
+      "changed_factor": "water_current_world_mps",
+      "condition": {
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "camera_tilt_rad": 0.147,
+        "camera_noise_stddev": 0.0,
+        "water_current_world_mps": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42
+      },
+      "integrated_pass": true,
+      "release_two_second_error_mm": 1.4852372852741935,
+      "release_window_max_error_mm": 1.4852372852741935,
+      "camera_median_error_mm": 0.9636809005952353,
+      "camera_max_error_mm": 2.5493187391954666,
+      "max_worksite_position_error_mm": 8.631199238989792,
+      "mission_wall_s": 233.2152360730006,
+      "bilateral_contact_samples": 15535,
+      "gazebo_fixed_attachment_events": 0,
+      "move_group_attempts": 6,
+      "successful_plans": 6,
+      "failed_plan_attempts": [],
+      "current_delivery_ok": true,
+      "archived_files": 473
+    }
+  ]
+}

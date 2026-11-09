@@ -1,0 +1,49 @@
+{
+  "evaluation_exit_code": 0,
+  "trajectory_record_path": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_variation_55/manipulation/motion_trajectories.jsonl",
+  "runner_sha256": "821bc5ba7f05670973babbcbe0986c3c7b85a0c6880e749734ed65c38fc3451a",
+  "provenance": {
+    "git_revision": "e9d8ea5d6f2f1041be80f6b57108a1e5e1a854ad",
+    "clean_tracked_worktree": true,
+    "package_prefixes": {
+      "bluerov2_description": "/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_description",
+      "reach_description": "/home/qx012/bluerov2-clean.lBrvppQj/install/reach_description"
+    },
+    "source_file_sha256": {
+      "bluerov2_description/launch/world_launch.py": "619122778032f2c47db56b7d603c21cadd290b2a50963c5004e2f86416b0b333",
+      "bluerov2_description/launch/moveit_planning_launch.py": "c557391635d3c9a4b85623cf47ae96fe34788b598cfcdf16fdcdeb7fd6ee871d",
+      "bluerov2_description/urdf/bluerov2.xacro": "c2336f5f673a82e82ad0ba69d1a26ed4e9cd43c95206c18791444767d17d2e83",
+      "bluerov2_description/urdf/alpha5_controllers.yaml": "d74eb893bf2f5da5779268d4ec0d6929dafead01312740aef5a7dc623e77f8e9",
+      "bluerov2_description/config/moveit/bluerov2.srdf": "a7b3f46957b90b4934d9d31cf9e59e9d95cda7b416d93f69e653dbb5aebf3f67",
+      "bluerov2_description/config/moveit/kinematics.yaml": "173264511f4c5bebfc823a7c2918d6eb32eb8983255f99799241739928d3b2b9",
+      "bluerov2_description/config/moveit/joint_limits.yaml": "bc346b16acbaaa30e9f2344edb0a8ebbb0186d9081c902daa4ce8a9ee587b302",
+      "bluerov2_description/config/moveit/moveit_controllers.yaml": "e20bdb3a681805face78206ffc77cea040af4c4c930cce433e8f8f737b578e17",
+      "reach_description/description/alpha_5/standard_jaws/alpha_5.config.xacro": "691a1b2c8649c18d0268f064f3795773944490f5d941da7323056d1384375d79",
+      "reach_description/description/alpha_5/urdf.xacro": "374875a3ca98614ee76997e6fd55f14da18179cb4065dafb88e885e1a3911ca7",
+      "reach_description/description/alpha_5/gz.xacro": "c348640efb1c071778b9cd969b46799c86024a802e59a9f20c96fdf6df74160c"
+    }
+  },
+  "trajectory_evidence": {
+    "sha256": "4433c004cc297ee389285658f333e44df7c13fe732f0d3cdf2ff06ba507f67bc",
+    "records": 18,
+    "event_counts": {
+      "move_group_request": 6,
+      "move_group_result": 6,
+      "execute_trajectory_request": 3,
+      "execute_trajectory_result": 3
+    },
+    "labels": [
+      "grasp",
+      "grasp_alignment_1",
+      "grasp_alignment_2",
+      "place",
+      "place_contact_correction",
+      "pregrasp"
+    ],
+    "successful_plans": 6,
+    "motion_plans": 6,
+    "zero_motion_plans": 0,
+    "successful_executions": 3,
+    "attached_placement_scene_recorded": true
+  }
+}

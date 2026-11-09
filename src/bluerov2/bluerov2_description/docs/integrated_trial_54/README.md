@@ -1,0 +1,5 @@
+# Integrated trial 54: controlled variation
+
+Only Gazebo camera noise changed to configured normalized standard deviation 0.12. This is one run in the predeclared [one-factor comparison](../evaluation/proxy_variations_53_55_README.md), using the same effective BlueROV2 and Reach model hashes as the fixed-condition baseline. The integrated physical pick-and-place verdict was **pass**. Its measured values are in `analysis.json`, `manipulation/release_accuracy.json` and the comparison summary. One run does not establish a condition-specific success rate.
+
+`manipulation/motion_trajectories.jsonl` preserves the full MoveIt requests, scenes, planned trajectories and execution results. `manipulation/motion_evidence_manifest.json` records effective package and model hashes plus the paired-event audit. `raw_records_part_01.zip` through `raw_records_part_05.zip` together contain every original output file; `hashes.json` records every source file SHA-256, each part SHA-256 and its member count. The noisy PNG frames made a single archive exceed GitHub's 100 MB file limit, so this run is partitioned without dropping frames.
