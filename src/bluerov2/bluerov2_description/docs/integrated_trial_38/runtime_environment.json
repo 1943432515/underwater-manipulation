@@ -1,0 +1,16 @@
+{
+  "package_prefixes": {
+    "bluerov2_description": "/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_description",
+    "bluerov2_control": "/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_control",
+    "auv_control": "/home/qx012/bluerov2-clean.lBrvppQj/install/auv_control",
+    "reach_description": "/home/qx012/bluerov2-clean.lBrvppQj/install/reach_description",
+    "localization_msgs_tools": "/home/qx012/bluerov2-clean.lBrvppQj/install/localization_msgs_tools",
+    "thruster_manager": "/home/qx012/bluerov2-clean.lBrvppQj/install/thruster_manager"
+  },
+  "environment": {
+    "AMENT_PREFIX_PATH": "/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_description:/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_control:/home/qx012/bluerov2-clean.lBrvppQj/install/auv_control:/home/qx012/bluerov2-clean.lBrvppQj/install/thruster_manager:/home/qx012/bluerov2-clean.lBrvppQj/install/reach_description:/home/qx012/bluerov2-clean.lBrvppQj/install/localization_msgs_tools:/opt/ros/jazzy",
+    "COLCON_PREFIX_PATH": "/home/qx012/bluerov2-clean.lBrvppQj/install",
+    "CMAKE_PREFIX_PATH": "/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_description:/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_control:/home/qx012/bluerov2-clean.lBrvppQj/install/auv_control:/home/qx012/bluerov2-clean.lBrvppQj/install/thruster_manager:/home/qx012/bluerov2-clean.lBrvppQj/install/reach_description:/home/qx012/bluerov2-clean.lBrvppQj/install/localization_msgs_tools:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor",
+    "PYTHONPATH": "/home/qx012/bluerov2-clean.lBrvppQj/install/auv_control/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages"
+  }
+}
