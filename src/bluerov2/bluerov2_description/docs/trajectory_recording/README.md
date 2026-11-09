@@ -2,7 +2,7 @@
 
 取放节点新增 ROS 参数 `trajectory_record_path`，默认为空，不改变已有任务动作。启用时，节点在每个 MoveIt 规划动作前把完整动作请求及当时的规划场景写入 JSONL；动作返回后写入完整结果，包括规划轨迹、可用的执行轨迹和起始附着物体状态。限时抓取接近使用独立的 `ExecuteTrajectory`，它的请求与结果另行记录。每条事件单独写入并关闭文件，失败尝试也保留已发出的请求。指定路径若已存在，任务启动即报错，避免混入另一轮数据。
 
-`run_physical_with_trajectory_evidence.py` 包装现有的第 46 轮物理评估运行器，自动把记录路径设为新输出目录里的 `motion_trajectories.jsonl`。运行器结束后，包装器核对请求和结果成对、存在非空成功轨迹、放置规划场景包含附着目标球，并写出 `motion_evidence_manifest.json`（含记录文件 SHA-256 和事件计数）。原有运行器仍负责相机、接触、真值与释放验收。包装器复用它的流程，**不会使新模型与第 46 轮属于同一冻结版本**；新一轮必须记录当前 Git 版本及运行参数。
+`run_physical_with_trajectory_evidence.py` 包装现有的第 46 轮物理评估运行器，自动把记录路径设为新输出目录里的 `motion_trajectories.jsonl`。运行器结束后，包装器核对请求和结果成对、至少有一条非空的放置轨迹、抓取轨迹执行成功、放置规划场景包含附着目标球；成功但无轨迹点的零位移规划会单独计数，并写出 `motion_evidence_manifest.json`（含记录文件 SHA-256 和事件计数）。原有运行器仍负责相机、接触、真值与释放验收。包装器复用它的流程，**不会使新模型与第 46 轮属于同一冻结版本**；新一轮必须记录当前 Git 版本及运行参数。
 
 Gazebo 当前保持关闭，因此尚未运行新的端到端试验。已完成的无仿真检查：`test_trajectory_recording.py` 在真实 ROS 消息对象上验证请求、场景和轨迹能够写成 JSONL；`test_motion_evidence_audit.py` 验证包装器会拒绝缺失附着物体证据的记录；独立 MoveIt 场景完整消息的 JSON 序列化结果见 `scene_serialization_probe.json`。这些检查不能代替运行时日志或执行轨迹验证。
 

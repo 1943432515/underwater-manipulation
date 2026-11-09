@@ -16,10 +16,11 @@ def audit(path):
                         and row['result']['error_code']['val'] == 1]
     if not successful_plans:
         raise RuntimeError('No successful MoveGroup result in trajectory evidence')
-    for row in successful_plans:
-        points = row['result']['planned_trajectory']['joint_trajectory']['points']
-        if not points:
-            raise RuntimeError(f'Successful plan has no trajectory points: {row["label"]}')
+    motion_plans = [row for row in successful_plans
+                    if row['result']['planned_trajectory']['joint_trajectory']['points']]
+    zero_motion_plans = len(successful_plans) - len(motion_plans)
+    if not motion_plans:
+        raise RuntimeError('No successful MoveGroup result with trajectory points')
     for required in ('move_group_request', 'move_group_result',
                      'execute_trajectory_request', 'execute_trajectory_result'):
         if not counts[required]:
@@ -34,8 +35,13 @@ def audit(path):
                           if row['event'] == result_event)
         if requests != results:
             raise RuntimeError(f'Unpaired motion records: {request_event} / {result_event}')
-    if not any(row['label'].startswith('place') for row in successful_plans):
-        raise RuntimeError('No successful placement plan in trajectory evidence')
+    if not any(row['label'].startswith('place') for row in motion_plans):
+        raise RuntimeError('No successful placement plan with trajectory points')
+    successful_executions = [row for row in rows
+                             if row['event'] == 'execute_trajectory_result'
+                             and row['result']['error_code']['val'] == 1]
+    if not any(row['label'] == 'grasp' for row in successful_executions):
+        raise RuntimeError('No successful grasp trajectory execution')
     place_requests = [row for row in rows if row['event'] == 'move_group_request'
                       and row['label'].startswith('place')]
     if not place_requests:
@@ -47,6 +53,8 @@ def audit(path):
     return {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
             'records': len(rows), 'event_counts': dict(counts),
             'labels': labels, 'successful_plans': len(successful_plans),
+            'motion_plans': len(motion_plans), 'zero_motion_plans': zero_motion_plans,
+            'successful_executions': len(successful_executions),
             'attached_placement_scene_recorded': True}
 
 
