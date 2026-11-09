@@ -1,0 +1,4 @@
+Publishers [Address, Message Type]:
+  tcp://172.18.118.160:42959, gz.msgs.Vector3d
+Subscribers [Address, Message Type]:
+  tcp://172.18.118.160:41185, gz.msgs.Vector3d

@@ -62,7 +62,7 @@ cd ~/underwater_ws
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 pkg="$PWD/src/bluerov2/bluerov2_description"
-tools="$pkg/docs/integrated_trial_44"
+tools="$pkg/docs/integrated_trial_45"
 python3 "$tools/run_vehicle_trim_fixture.py" \
   --package "$pkg" --output-dir "$PWD/physical_y005_run01" \
   --ros-domain-id 183 --partition physical_y005_run01 \
@@ -70,6 +70,8 @@ python3 "$tools/run_vehicle_trim_fixture.py" \
   --target-world-xyz 1.54 0.05 -1.15 --camera-tilt 0.147 \
   --grasp-correction-gain 0.75 --jaw-open-angle 0.42
 ```
+
+复现横向水流条件时，在相同目标和参数下额外加入 `--water-current-xyz 0 0.1 0`。运行器保存 ROS 桥接连通性与水流交付摘要，评估器在有水流配置时要求该摘要通过。
 
 复现相机噪声条件时，在相同目标和参数下额外加入 `--camera-noise-stddev 0.03`。用该试验目录中的图像和 `measure_camera_background_noise.py` 可比较接近前保留的原始画面。
 
