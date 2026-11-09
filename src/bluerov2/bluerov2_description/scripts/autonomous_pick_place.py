@@ -28,7 +28,7 @@ from rclpy.parameter import Parameter
 from rclpy.parameter_client import AsyncParameterClient
 from contact_confirmation import BilateralContactConfirmation
 from ros_gz_interfaces.msg import Contacts
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import JointState
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import String
@@ -180,7 +180,9 @@ class AutonomousPickPlace(Node):
         self.scene_owner_state = None
         self.owner_command_pub = self.create_publisher(String, "/bluerov2/scene_object_command", 10)
         self.create_subscription(String, "/bluerov2/scene_object_state", self.on_scene_owner_state, 10)
-        self.phase_pub = self.create_publisher(String, "/bluerov2/manipulation_phase", 10)
+        self.phase_pub = self.create_publisher(
+            String, "/bluerov2/manipulation_phase",
+            QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.create_timer(0.05, self.check_physical_contact)
         self.contact_confirmation = BilateralContactConfirmation(
             self.target_id,
