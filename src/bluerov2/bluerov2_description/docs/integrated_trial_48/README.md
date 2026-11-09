@@ -1,0 +1,7 @@
+# Integrated trial 48: frozen baseline repeat 3/3
+
+This is the third independent restart in the predeclared three-run frozen batch. It used the same archived trial 45 runner and observers, clean ROS 2 install, target world `(1.54, 0.05, -1.15)` m, zero camera noise and current, camera tilt 0.147 rad, jaw opening 0.42 rad and grasp correction gain 0.75. Only ROS domain, Gazebo partition and output directory changed. The pre-run and post-run checks matched the batch's frozen Git revision, fixture and key runtime model/script hashes. The GUI remained closed.
+
+Both transit legs, worksite hold, pregrasp, visual lock, physical bilateral contact transport, final scene and release gates passed. Maximum worksite position error was 0.516 mm. Camera target error was 0.999 mm median and 2.844 mm maximum. The task recorded 15,011 bilateral transport stamps and no fixed Gazebo attachment events. Release error at two wall seconds was 2.674 mm, and the maximum within that window was 2.787 mm, below the 6 mm limit; the raw sample gap was at most 108.792 ms. The task ran for 324.96 wall seconds. The integrated verdict was pass.
+
+`analysis.json`, `configuration.json`, `frozen_batch_manifest.json`, the postrun hash check, raw contact/camera records, service logs and `hashes.json` retain the evidence. This result belongs to the batch summary covering trials 46–48. Three passes in three fixed-condition runs are descriptive and do not establish a broad success probability.
