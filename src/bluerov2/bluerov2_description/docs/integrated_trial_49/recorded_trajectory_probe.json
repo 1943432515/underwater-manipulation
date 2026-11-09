@@ -1,0 +1,76 @@
+{
+  "scope": "trial 49 saved successful planned joint waypoints and adjacent joint-space midpoints, with each recorded full planning scene in standalone MoveIt; not a continuous-path or Gazebo contact proof",
+  "source": "/home/qx012/underwater_ws_gitlab_snapshot/src/bluerov2/bluerov2_description/docs/integrated_trial_49/manipulation/motion_trajectories.jsonl",
+  "successful_plans": 6,
+  "waypoint_queries": 998,
+  "midpoint_queries": 992,
+  "invalid_queries": 0,
+  "plans": [
+    {
+      "label": "pregrasp",
+      "attempt": 1,
+      "scene_world_objects": [
+        "carry_sphere_test"
+      ],
+      "scene_attached_objects": [],
+      "waypoints": 623,
+      "joint_midpoints": 622,
+      "invalid": []
+    },
+    {
+      "label": "grasp",
+      "attempt": 2,
+      "scene_world_objects": [
+        "carry_sphere_test"
+      ],
+      "scene_attached_objects": [],
+      "waypoints": 194,
+      "joint_midpoints": 193,
+      "invalid": []
+    },
+    {
+      "label": "grasp_alignment_1",
+      "attempt": 1,
+      "scene_world_objects": [
+        "carry_sphere_test"
+      ],
+      "scene_attached_objects": [],
+      "waypoints": 19,
+      "joint_midpoints": 18,
+      "invalid": []
+    },
+    {
+      "label": "grasp_alignment_2",
+      "attempt": 1,
+      "scene_world_objects": [
+        "carry_sphere_test"
+      ],
+      "scene_attached_objects": [],
+      "waypoints": 12,
+      "joint_midpoints": 11,
+      "invalid": []
+    },
+    {
+      "label": "place",
+      "attempt": 1,
+      "scene_world_objects": [],
+      "scene_attached_objects": [
+        "carry_sphere_test"
+      ],
+      "waypoints": 138,
+      "joint_midpoints": 137,
+      "invalid": []
+    },
+    {
+      "label": "place_contact_correction",
+      "attempt": 1,
+      "scene_world_objects": [],
+      "scene_attached_objects": [
+        "carry_sphere_test"
+      ],
+      "waypoints": 12,
+      "joint_midpoints": 11,
+      "invalid": []
+    }
+  ]
+}
