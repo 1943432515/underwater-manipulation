@@ -23,12 +23,16 @@
         </geometry>
       </visual>
       
-<!--        <collision>
-            <origin rpy="0 ${PI/2} 0"/>
-        <geometry>            
-            <cylinder length="${prop_l}" radius="${prop_r}"/>
-        </geometry>
-      </collision>-->
+      <xacro:if value="$(arg planning_collision_proxies)">
+        <!-- Rotationally symmetric about the propeller's X axis. The 40 mm by
+             45 mm proxy encloses both measured propeller meshes with margin. -->
+        <collision>
+          <origin xyz="0.003 0 0" rpy="0 ${pi/2} 0"/>
+          <geometry>
+            <cylinder length="0.04" radius="0.045"/>
+          </geometry>
+        </collision>
+      </xacro:if>
 
      <inertial>
      <!-- thruster axis is X -->

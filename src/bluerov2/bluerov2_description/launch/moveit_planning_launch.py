@@ -8,7 +8,8 @@ def generate_launch_description():
         MoveItConfigsBuilder("bluerov2", package_name="bluerov2_description")
         .robot_description(
             file_path="urdf/bluerov2.xacro",
-            mappings={"namespace": "bluerov2", "simulation": "true", "use_sim": "true"},
+            mappings={"namespace": "bluerov2", "simulation": "true", "use_sim": "true",
+                      "planning_collision_proxies": "true"},
         )
         .robot_description_semantic(file_path="config/moveit/bluerov2.srdf")
         .robot_description_kinematics(file_path="config/moveit/kinematics.yaml")

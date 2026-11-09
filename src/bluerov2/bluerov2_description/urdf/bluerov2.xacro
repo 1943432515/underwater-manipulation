@@ -15,6 +15,8 @@
   <xacro:arg name="density" default="1000"/>
   <xacro:arg name="hull_cog_x" default="0.0"/>
   <xacro:arg name="camera_noise_stddev" default="0.0"/>
+  <!-- Extra collision geometry for MoveIt only; Gazebo retains its original physics model. -->
+  <xacro:arg name="planning_collision_proxies" default="false"/>
   <xacro:property name="camera_noise_stddev" value="$(arg camera_noise_stddev)"/>
   
   <xacro:property name="ns" value="$(arg namespace)"/>

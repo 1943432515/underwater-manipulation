@@ -1,0 +1,122 @@
+[
+  {
+    "file": "bluerov2_propcw.dae",
+    "vertices": 4435,
+    "declared_meter_per_unit": 0.04499998,
+    "raw_min": [
+      -0.03562659,
+      -0.0179975,
+      -0.02512532
+    ],
+    "raw_max": [
+      0.03607946,
+      0.0120185,
+      0.03810048
+    ],
+    "raw_span": [
+      0.07170605,
+      0.030016,
+      0.0632258
+    ],
+    "visual_scene_matrices": 1,
+    "xacro_scale": 1.0,
+    "effective_min_m": [
+      -0.012018375347756724,
+      -0.03562621795536625,
+      -0.025125057580102785
+    ],
+    "effective_max_m": [
+      0.017997312900431606,
+      0.03607908287105678,
+      0.03810008206182267
+    ],
+    "effective_span_m": [
+      0.03001568824818833,
+      0.07170530082642304,
+      0.06322513964192546
+    ],
+    "max_radial_yz_m": 0.038100569966747114,
+    "max_radial_xy_m": 0.036723581860292565,
+    "warning": "Assumes COLLADA unit, one visual-scene matrix and Xacro mesh scale; verify renderer agreement before physical claims"
+  },
+  {
+    "file": "bluerov2_propccw.dae",
+    "vertices": 4777,
+    "declared_meter_per_unit": 0.04499998,
+    "raw_min": [
+      -0.03218173,
+      -0.01802515,
+      -0.0303837
+    ],
+    "raw_max": [
+      0.03780919,
+      0.0119909,
+      0.03806793
+    ],
+    "raw_span": [
+      0.06999092,
+      0.030016050000000002,
+      0.06845163
+    ],
+    "visual_scene_matrices": 1,
+    "xacro_scale": 1.0,
+    "effective_min_m": [
+      -0.01199077500903777,
+      -0.032181394177810185,
+      -0.030383382659268373
+    ],
+    "effective_max_m": [
+      0.018024962611640216,
+      0.03780879505073438,
+      0.03806753240178919
+    ],
+    "effective_span_m": [
+      0.030015737620677985,
+      0.06999018922854457,
+      0.06845091506105756
+    ],
+    "max_radial_yz_m": 0.03810798440548188,
+    "max_radial_xy_m": 0.037828562871664854,
+    "warning": "Assumes COLLADA unit, one visual-scene matrix and Xacro mesh scale; verify renderer agreement before physical claims"
+  },
+  {
+    "file": "ping360_sonar.dae",
+    "vertices": 17908,
+    "declared_meter_per_unit": 1,
+    "raw_min": [
+      -3.84975,
+      -3.85011,
+      -4.1501
+    ],
+    "raw_max": [
+      3.84975,
+      3.85011,
+      4.1501
+    ],
+    "raw_span": [
+      7.6995,
+      7.70022,
+      8.3002
+    ],
+    "visual_scene_matrices": 0,
+    "xacro_scale": 0.01,
+    "effective_min_m": [
+      -0.0384975,
+      -0.0385011,
+      -0.041501
+    ],
+    "effective_max_m": [
+      0.0384975,
+      0.0385011,
+      0.041501
+    ],
+    "effective_span_m": [
+      0.076995,
+      0.0770022,
+      0.083002
+    ],
+    "max_radial_yz_m": 0.05203795718674976,
+    "max_radial_xy_m": 0.03851622048400518,
+    "warning": "Assumes COLLADA unit, one visual-scene matrix and Xacro mesh scale; verify renderer agreement before physical claims"
+  }
+]

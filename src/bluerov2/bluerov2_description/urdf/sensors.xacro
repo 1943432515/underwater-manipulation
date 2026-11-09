@@ -155,6 +155,15 @@
       </geometry>
 
     </visual>
+    <xacro:if value="$(arg planning_collision_proxies)">
+      <!-- Mesh is 77 mm across and 83 mm tall after its 0.01 scale. -->
+      <collision>
+        <origin xyz="0 0 -0.022" rpy="0 0 0"/>
+        <geometry>
+          <cylinder length="0.09" radius="0.04"/>
+        </geometry>
+      </collision>
+    </xacro:if>
 </link>
 
 <joint name="sonar" type="fixed">

@@ -1,0 +1,24 @@
+# MoveIt 专用外置部件碰撞代理
+
+`bluerov2.xacro` 的 `planning_collision_proxies` 默认为 `false`。Gazebo 和机器人状态发布器仍使用原来的几何；`moveit_planning_launch.py` 单独设为 `true`，为六个推进器和 Ping360 声呐增加七个碰撞圆柱。夹爪推杆仍是 1 mm 的透明占位链接，不把它解释为实体推杆。此改动仅影响 MoveIt 的规划模型；未来若要模拟外置部件的物理接触，须另行设计 Gazebo 碰撞模型。
+
+## 尺寸依据
+
+`measure_collada_bounds.py` 读取项目的 Collada 网格顶点，考虑文件声明的单位、视觉场景变换矩阵和 Xacro 网格缩放，输出 `collada_effective_bounds.json`。两种推进器网格的 X 范围约为 −12 至 +18 mm，绕 X 轴的最大半径约为 38.1 mm。规划圆柱中心 X = 3 mm、长 40 mm、半径 45 mm，覆盖所测网格并留出余量。声呐缩放后横向宽约 77 mm、高约 83 mm；圆柱半径 40 mm、高 90 mm，沿用其视觉原点 Z = −22 mm。这些尺寸只是在上述导入变换假设下的几何代理，不能代替渲染器中的实测碰撞距离。
+
+## 已完成的离线检查
+
+- `verify_planning_proxies.sh` 分别渲染默认和规划模式 URDF，`check_urdf` 均通过；除七个新增碰撞元素外，机器人模型其余 XML 元素一致。
+- 独立 ROS 域里临时启动 MoveIt，不启动 Gazebo。`run_planning_proxy_probe.sh` 从归档试验 46–48 的原始 ZIP 读取关节反馈，按每 50 条一条及各阶段首条抽样，以 `/check_state_validity` 查询机械臂规划组。317 个查询均有效：第 46、47、48 轮分别为 93、99、125 个。服务结束后已退出。
+- MoveIt 启动日志不再报告声呐和推进器缺少碰撞几何；仍报告透明占位推杆。此时没有仿真世界物体或已附着的目标球。因此 317 个结果只检查离散关节状态中的机械臂与新增部件代理，不能证明完整路径、目标球搬运或 Gazebo 物理接触安全。
+
+## 复现
+
+先在 WSL 中 `source /opt/ros/jazzy/setup.bash` 和项目的 `install/setup.bash`，进入本目录：
+
+```bash
+bash verify_planning_proxies.sh
+ROS_DOMAIN_ID=86 bash run_planning_proxy_probe.sh
+```
+
+第二条命令会短暂启动 MoveIt，自动退出，不启动 Gazebo。若 ROS 域 86 已被其他程序使用，设置另一个空闲的 `ROS_DOMAIN_ID`。`planning_proxy_state_probe.json` 保留每个抽样点的查询结果。下一阶段需要在新规划模型下重新运行完整轨迹及端到端任务，记录包含目标球附着的规划场景和路径有效性。
