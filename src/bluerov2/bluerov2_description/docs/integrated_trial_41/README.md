@@ -1,0 +1,9 @@
+# Integrated trial 41
+
+Trial 41 ran headlessly with the clean, independently built ROS 2 install. It used the baseline target at world `(1.54, 0.05, -1.15)` m, camera tilt 0.147 rad, jaw opening 0.42 rad, and grasp correction gain 0.75. Both transit legs completed the required continuous two simulated seconds of valid hold.
+
+This trial tested the retained manipulation-phase notification after trial 40 lost its initial phase in several independent observers. The camera, contact and vehicle observers all recorded `approach_started`. The camera observer paired 625 samples before visual lock and 217 after lock; its median position error was 1.012 mm and maximum was 2.684 mm. The vehicle observer covered the required phases, with maximum worksite position error 0.464 mm, maximum attitude error 2.264 degrees, and maximum simulated-time sample gap 172 ms.
+
+The task completed pregrasp, visual lock, grasp, bilateral contact transport and release. The independent contact observer counted 14,511 bilateral transport stamps and no Gazebo fixed-attachment events. The final planning scene passed the world-target and no-attached-payload check. The release observer measured 2.235 mm error at two wall seconds and 2.714 mm maximum error in the two-second window, below the 6 mm threshold. Its 759 samples had at most 83.642 ms between samples, below the 150 ms coverage limit. All integrated gates passed.
+
+`analysis.json` contains the integrated verdict. `configuration.json`, `transit.json`, `vehicle_hold_trace.jsonl`, `manipulation/`, `raw_records*.zip`, `service_logs.zip` and `hashes.json` retain the commands, raw evidence and integrity checks. The runner and observer scripts in this directory reproduce the fixed phase protocol; use an unused ROS domain and Gazebo partition for a new run. The GUI remained closed throughout this headless test.
