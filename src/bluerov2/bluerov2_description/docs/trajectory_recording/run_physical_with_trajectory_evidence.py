@@ -58,6 +58,46 @@ def audit(path):
             'attached_placement_scene_recorded': True}
 
 
+def capture_provenance(package, revision):
+    """Reject a stale ROS overlay and record the model files used by this run."""
+    def command(*parts):
+        return subprocess.check_output(parts, text=True).strip()
+
+    actual_revision = command('git', '-C', str(package), 'rev-parse', 'HEAD')
+    if actual_revision != revision:
+        raise RuntimeError(f'Requested revision {revision} differs from checkout {actual_revision}')
+    dirty = command('git', '-C', str(package), 'status', '--porcelain', '--untracked-files=no')
+    if dirty:
+        raise RuntimeError('Tracked Git files have uncommitted changes; commit before formal evaluation')
+    files = {
+        'bluerov2_description': (
+            'launch/world_launch.py', 'launch/moveit_planning_launch.py',
+            'urdf/bluerov2.xacro', 'urdf/alpha5_controllers.yaml',
+            'config/moveit/bluerov2.srdf', 'config/moveit/kinematics.yaml',
+            'config/moveit/joint_limits.yaml', 'config/moveit/moveit_controllers.yaml'),
+        'reach_description': (
+            'description/alpha_5/standard_jaws/alpha_5.config.xacro',
+            'description/alpha_5/urdf.xacro',
+            'description/alpha_5/gz.xacro'),
+    }
+    sources = {'bluerov2_description': package,
+               'reach_description': package.parents[1] / 'reach_ros2/reach_description'}
+    evidence = {}
+    for name, relative_paths in files.items():
+        prefix = Path(command('ros2', 'pkg', 'prefix', name))
+        share = prefix / 'share' / name
+        source_root = sources[name]
+        for relative in relative_paths:
+            expected = (source_root / relative).resolve(strict=True)
+            effective = (share / relative).resolve(strict=True)
+            if expected != effective:
+                raise RuntimeError(f'ROS overlay mismatch for {name}/{relative}: {effective}')
+            evidence[f'{name}/{relative}'] = hashlib.sha256(expected.read_bytes()).hexdigest()
+    return {'git_revision': actual_revision, 'clean_tracked_worktree': True,
+            'package_prefixes': {name: command('ros2', 'pkg', 'prefix', name)
+                                 for name in files}, 'source_file_sha256': evidence}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package', type=Path, required=True)
@@ -68,6 +108,10 @@ def main():
     args = parser.parse_args()
     if any(item.split(':=', 1)[0] == 'trajectory_record_path' for item in args.parameter):
         parser.error('trajectory_record_path is controlled by this wrapper')
+    try:
+        provenance = capture_provenance(args.package.resolve(), args.revision)
+    except (OSError, subprocess.CalledProcessError, RuntimeError) as error:
+        parser.error(f'Physical evaluation preflight failed: {error}')
     out = args.output_dir.resolve()
     record = out / 'motion_trajectories.jsonl'
     runner = args.package / 'docs/integrated_trial_46/run_physical_evaluation.py'
@@ -79,7 +123,8 @@ def main():
         command.extend(['--parameter', value])
     code = subprocess.run(command).returncode
     manifest = {'evaluation_exit_code': code, 'trajectory_record_path': str(record),
-                'runner_sha256': hashlib.sha256(runner.read_bytes()).hexdigest()}
+                'runner_sha256': hashlib.sha256(runner.read_bytes()).hexdigest(),
+                'provenance': provenance}
     try:
         if not record.is_file():
             raise RuntimeError('Mission trajectory file was not created')
