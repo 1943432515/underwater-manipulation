@@ -1,0 +1,8 @@
+{"phase": "approach_started", "receipt_sim_ns": 46390000000, "wall_unix_s": 1794234613.999166}
+{"phase": "visual_lock_acquired", "receipt_sim_ns": 109050000000, "wall_unix_s": 1794234769.819544}
+{"phase": "closing", "receipt_sim_ns": 131206000000, "wall_unix_s": 1794234830.6515145}
+{"phase": "contacts_confirmed", "receipt_sim_ns": 131518000000, "wall_unix_s": 1794234831.472635}
+{"phase": "payload_scene_added", "receipt_sim_ns": 131571000000, "wall_unix_s": 1794234831.5911994}
+{"phase": "transport_complete", "receipt_sim_ns": 146867000000, "wall_unix_s": 1794234873.9639015}
+{"phase": "release_started", "receipt_sim_ns": 146869000000, "wall_unix_s": 1794234873.967829}
+{"phase": "released", "receipt_sim_ns": 146919000000, "wall_unix_s": 1794234874.0958824}

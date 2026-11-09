@@ -1,0 +1,9 @@
+# Integrated trial 44
+
+Trial 44 repeated the clean-install headless y = 0.05 m baseline with the same mission, reset, transit and camera settings as trial 41. The change was diagnostic: the vehicle observer now records every received manipulation-phase message in `vehicle_phase_events.jsonl` independently of its 100 ms pose sampling. The integrated acceptance thresholds and control commands were unchanged. The GUI remained closed.
+
+Both transit legs met the required continuous two simulated seconds of valid hold. The physical task completed visual pregrasp, alignment, sustained bilateral finger grasp, transport, place correction and release. The camera observer paired 627 samples before visual lock and 222 after, with 1.031 mm median and 2.516 mm maximum position error. The vehicle observer's maximum worksite position error was 0.454 mm and maximum attitude error was 2.268 degrees.
+
+The new phase event file contains all eight task stages from `approach_started` through `released`, including `transport_complete` and `release_started` separated by 2 ms of simulated time. `transport_complete` appears in the event file but has no pose sample tagged with it, directly demonstrating that a missing sample-stage label does not prove message loss. A separate ROS 2 test published two phase events 19 ms apart without any pose samples and verified both were retained.
+
+The independent contact observer counted 15,268 bilateral transport stamps and no Gazebo fixed-attachment event. The final scene check passed. Release error at two wall seconds was 1.579 mm, equal to the maximum error in the two-second release window and below the 6 mm threshold. The release observer retained 735 samples with a maximum gap of 99.140 ms, below the 150 ms coverage limit. All integrated gates passed. `analysis.json`, the phase event file, raw contact and camera traces, logs and `hashes.json` retain the evidence.
