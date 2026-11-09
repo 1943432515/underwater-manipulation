@@ -10,7 +10,8 @@
 
 - `verify_planning_proxies.sh` 分别渲染默认和规划模式 URDF，`check_urdf` 均通过；除七个新增碰撞元素外，机器人模型其余 XML 元素一致。
 - 独立 ROS 域里临时启动 MoveIt，不启动 Gazebo。`run_planning_proxy_probe.sh` 从归档试验 46–48 的原始 ZIP 读取关节反馈，按每 50 条一条及各阶段首条抽样，以 `/check_state_validity` 查询机械臂规划组。317 个查询均有效：第 46、47、48 轮分别为 93、99、125 个。服务结束后已退出。
-- MoveIt 启动日志不再报告声呐和推进器缺少碰撞几何；仍报告透明占位推杆。此时没有仿真世界物体或已附着的目标球。因此 317 个结果只检查离散关节状态中的机械臂与新增部件代理，不能证明完整路径、目标球搬运或 Gazebo 物理接触安全。
+- `probe_attached_payload.py` 从各轮任务日志提取实测球心在 `alpha5_m1_link` 中的偏移，用与任务相同的 15 mm 球体和触碰链接重放全部 2,204 个搬运反馈点，并检查 2,195 个相邻反馈点的关节空间中点。4,399 次查询均有效。半径 0.5 m 的附着球体正控被 MoveIt 判为碰撞，确认服务没有忽略附着体。细节见 `attached_payload_probe.json`。
+- MoveIt 启动日志不再报告声呐和推进器缺少碰撞几何；仍报告透明占位推杆。第一组 317 次查询未附着目标球，第二组 4,399 次查询附着了目标球，但都没有仿真世界物体，也不是实际保存的 MoveIt 规划轨迹。关节空间中点是合成状态，不能证明采样间隔中的真实路径或 Gazebo 物理接触安全。
 
 ## 复现
 
@@ -19,6 +20,7 @@
 ```bash
 bash verify_planning_proxies.sh
 ROS_DOMAIN_ID=86 bash run_planning_proxy_probe.sh
+ROS_DOMAIN_ID=86 MOVEIT_PROBE_SCRIPT=$PWD/probe_attached_payload.py MOVEIT_PROBE_OUTPUT=$PWD/attached_payload_probe.json bash run_planning_proxy_probe.sh
 ```
 
-第二条命令会短暂启动 MoveIt，自动退出，不启动 Gazebo。若 ROS 域 86 已被其他程序使用，设置另一个空闲的 `ROS_DOMAIN_ID`。`planning_proxy_state_probe.json` 保留每个抽样点的查询结果。下一阶段需要在新规划模型下重新运行完整轨迹及端到端任务，记录包含目标球附着的规划场景和路径有效性。
+后两条命令会短暂启动 MoveIt，自动退出，不启动 Gazebo。若 ROS 域 86 已被其他程序使用，设置另一个空闲的 `ROS_DOMAIN_ID`。两个 JSON 文件保留逐点查询结果。下一阶段需要在新规划模型下重新运行完整轨迹及端到端任务，记录运行时规划场景和路径有效性。
