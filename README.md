@@ -87,9 +87,11 @@ python3 "$tools/run_vehicle_trim_fixture.py" \
 - build/、install/、log/ 不纳入 Git；它们可以通过 rosdep 和 colcon 重新生成。
 - 各 ROS 包原有的许可证文件保留在对应目录中。
 
-本快照不包含 ROS 构建产物、仿真日志或运行时缓存。
+本快照不包含 ROS 构建产物或运行时缓存；筛选后的仿真日志和原始记录以评估归档形式保留在 `docs/` 中。
 
 ## 当前验证状态
+
+冻结的原碰撞模型在第 46–48 轮同条件试验中完成 3/3 次物理接触取放。新加入的 MoveIt 外置部件碰撞代理已完成离线状态与重规划检查，尚未在 Gazebo 完成端到端验收。下一轮的[完整轨迹记录入口](src/bluerov2/bluerov2_description/docs/trajectory_recording/README.md)已准备好，以便保存规划场景、请求、规划轨迹和执行结果。
 
 已从固定初始状态连续完成一轮视觉抓取、搬运和释放。详见 `src/bluerov2/bluerov2_description/docs/full_cycle_validation.md`，包括独立真值误差及验证范围。该结果尚不代表多轮成功率。
 

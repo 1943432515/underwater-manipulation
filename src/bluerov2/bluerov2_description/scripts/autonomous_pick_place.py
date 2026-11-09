@@ -2,7 +2,9 @@
 """Run one perception-guided Alpha 5 pick-and-place cycle in simulation."""
 
 import copy
+import json
 import math
+from pathlib import Path
 import time
 
 import rclpy
@@ -26,6 +28,7 @@ from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.parameter_client import AsyncParameterClient
+from rosidl_runtime_py.convert import message_to_ordereddict
 from contact_confirmation import BilateralContactConfirmation
 from ros_gz_interfaces.msg import Contacts
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
@@ -83,6 +86,7 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("action_timeout", 300.0)
         self.declare_parameter("velocity_scaling", 0.10)
         self.declare_parameter("acceleration_scaling", 0.10)
+        self.declare_parameter("trajectory_record_path", "")
 
         self.planning_frame = self.get_parameter("planning_frame").value
         self.target_id = self.get_parameter("target_id").value
@@ -119,6 +123,11 @@ class AutonomousPickPlace(Node):
         self.action_timeout = float(self.get_parameter("action_timeout").value)
         self.velocity_scaling = float(self.get_parameter("velocity_scaling").value)
         self.acceleration_scaling = float(self.get_parameter("acceleration_scaling").value)
+        record_location = str(self.get_parameter("trajectory_record_path").value).strip()
+        self.trajectory_record_path = Path(record_location).expanduser() if record_location else None
+        if self.trajectory_record_path is not None:
+            self.trajectory_record_path.parent.mkdir(parents=True, exist_ok=True)
+            self.trajectory_record_path.open("x").close()
         if len(self.grasp_offset) != 3 or len(self.grasp_orientation) != 4:
             raise ValueError("grasp_offset must have 3 values and grasp_orientation_xyzw 4")
         if len(self.place_position) != 3:
@@ -1035,6 +1044,19 @@ class AutonomousPickPlace(Node):
         constraint.weight = 1.0
         request.path_constraints.joint_constraints.append(constraint)
 
+    def record_motion_event(self, event, label, attempt, request=None, scene=None, result=None):
+        """Durably record the ROS messages used in one MoveIt motion attempt."""
+        if self.trajectory_record_path is None:
+            return
+        row = {"schema_version": 1, "event": event, "label": label,
+               "attempt": attempt, "wall_unix_s": time.time(),
+               "ros_stamp_ns": self.get_clock().now().nanoseconds}
+        for name, message in (("request", request), ("scene", scene), ("result", result)):
+            if message is not None:
+                row[name] = message_to_ordereddict(message)
+        with self.trajectory_record_path.open("a") as stream:
+            stream.write(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
+
     def run_motion_action(self, client, request, label):
         physical = self.transport_mode == "physical_contact"
         if physical:
@@ -1188,7 +1210,11 @@ class AutonomousPickPlace(Node):
                 )
             if bounded_approach:
                 self.visual_lock_remaining_seconds()
+            scene_before = self.planning_scene() if self.trajectory_record_path is not None else None
+            self.record_motion_event("move_group_request", label, attempt,
+                                     request=request, scene=scene_before)
             result = self.run_motion_action(self.move_group, request, f"{label} attempt {attempt}")
+            self.record_motion_event("move_group_result", label, attempt, result=result)
             if result.error_code.val == 1:
                 if bounded_approach:
                     trajectory = result.planned_trajectory
@@ -1198,7 +1224,11 @@ class AutonomousPickPlace(Node):
                         self.get_logger().warning(f"Discarding overlong {label} plan {attempt}/{total_attempts}")
                         continue
                     execution = ExecuteTrajectory.Goal(trajectory=trajectory)
+                    self.record_motion_event("execute_trajectory_request", label, attempt,
+                                             request=execution)
                     reply = self.run_motion_action(self.execute_trajectory, execution, f"{label} execution")
+                    self.record_motion_event("execute_trajectory_result", label, attempt,
+                                             result=reply)
                     if reply.error_code.val != 1:
                         raise RuntimeError(f"{label} execution failed with MoveIt error code {reply.error_code.val}")
                 break
