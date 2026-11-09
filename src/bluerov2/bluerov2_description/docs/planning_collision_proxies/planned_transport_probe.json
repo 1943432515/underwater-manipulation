@@ -1,0 +1,107 @@
+{
+  "scope": "new joint-space carrying plans between archived first/last feedback with measured initial attached sphere in standalone MoveIt scene; no Gazebo execution or world target",
+  "results": [
+    {
+      "trial": 46,
+      "error_code": 1,
+      "planning_time_s": 0.018268639,
+      "payload_offset_m": [
+        0.00025595075153295177,
+        -0.00017185785541440346,
+        0.18636320849812382
+      ],
+      "trajectory_start_attached_ids": [
+        "carry_sphere_test"
+      ],
+      "trajectory_points": 137,
+      "trajectory_joint_names": [
+        "bluerov2/alpha5_axis_e",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_b"
+      ],
+      "start_q": {
+        "bluerov2/alpha5_axis_e": 3.324161145937063,
+        "bluerov2/alpha5_axis_d": 0.1809161156622908,
+        "bluerov2/alpha5_axis_c": 1.1639795179169712,
+        "bluerov2/alpha5_axis_b": 0.002976737675373128
+      },
+      "goal_q": {
+        "bluerov2/alpha5_axis_e": 3.757543250889823,
+        "bluerov2/alpha5_axis_d": 0.7239736920872993,
+        "bluerov2/alpha5_axis_c": 1.7994403932259766,
+        "bluerov2/alpha5_axis_b": 0.0006824340289773878
+      },
+      "trajectory_duration_s": 13.588469577,
+      "invalid_waypoints": []
+    },
+    {
+      "trial": 47,
+      "error_code": 1,
+      "planning_time_s": 0.014169303000000001,
+      "payload_offset_m": [
+        -0.0001348269337537733,
+        -0.0001804691721560836,
+        0.18758821107864032
+      ],
+      "trajectory_start_attached_ids": [
+        "carry_sphere_test"
+      ],
+      "trajectory_points": 148,
+      "trajectory_joint_names": [
+        "bluerov2/alpha5_axis_e",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_b"
+      ],
+      "start_q": {
+        "bluerov2/alpha5_axis_e": 3.3258492395214914,
+        "bluerov2/alpha5_axis_d": 0.17368824684598674,
+        "bluerov2/alpha5_axis_c": 1.1613724258233218,
+        "bluerov2/alpha5_axis_b": 0.0023574776477434294
+      },
+      "goal_q": {
+        "bluerov2/alpha5_axis_e": 3.7605886813977056,
+        "bluerov2/alpha5_axis_d": 0.7608352012113535,
+        "bluerov2/alpha5_axis_c": 1.8445289051167555,
+        "bluerov2/alpha5_axis_b": 0.0008949125045635161
+      },
+      "trajectory_duration_s": 14.65423615,
+      "invalid_waypoints": []
+    },
+    {
+      "trial": 48,
+      "error_code": 1,
+      "planning_time_s": 0.00399344,
+      "payload_offset_m": [
+        -0.0010853387784564017,
+        -0.00017829777218536513,
+        0.18659715940024468
+      ],
+      "trajectory_start_attached_ids": [
+        "carry_sphere_test"
+      ],
+      "trajectory_points": 140,
+      "trajectory_joint_names": [
+        "bluerov2/alpha5_axis_e",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_b"
+      ],
+      "start_q": {
+        "bluerov2/alpha5_axis_e": 3.3260013268671007,
+        "bluerov2/alpha5_axis_d": 0.17964011510140038,
+        "bluerov2/alpha5_axis_c": 1.158005397792066,
+        "bluerov2/alpha5_axis_b": 0.001961779905420601
+      },
+      "goal_q": {
+        "bluerov2/alpha5_axis_e": 3.7581221357847,
+        "bluerov2/alpha5_axis_d": 0.7298939849622262,
+        "bluerov2/alpha5_axis_c": 1.8056863638577743,
+        "bluerov2/alpha5_axis_b": 0.0015593869214892992
+      },
+      "trajectory_duration_s": 13.871783805,
+      "invalid_waypoints": []
+    }
+  ]
+}
