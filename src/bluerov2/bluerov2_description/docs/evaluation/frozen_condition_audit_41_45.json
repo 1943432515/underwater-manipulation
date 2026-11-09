@@ -1,0 +1,330 @@
+{
+  "attempts": 5,
+  "passes": 5,
+  "exact_profile_groups": 5,
+  "repeated_exact_profiles": 0,
+  "profiles": [
+    {
+      "condition": {
+        "camera_noise_stddev": 0.0,
+        "camera_tilt_rad": 0.147,
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42,
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "executable": {
+        "assessor_archive_sha256": "8b076627ecdc5c4d24222b8d6c76a83641d8f1af8ed0c3537dac1cdcf8a45759",
+        "camera_observer_sha256": {
+          "record_camera_world_accuracy.py": "a6e1d408fbb50f77a1dcb88c03919437fbcc718a4167c94abac2e9689ac796d7",
+          "trial_manifest.py": "ffbbc5dfe0d5f92484cb046aaabb2f21f0699769ea4ed6a60505d4073a4d596e"
+        },
+        "current_publisher_sha256": null,
+        "mission_sha256": "a228b292ffa29e33949d2a9962a623884b4c22117ecd51bd53fc62970121bffe",
+        "reset_sha256": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+        "runner_archive_sha256": "093e70c41558da202bab2247afd3bc1e884fed72b7b3ae91b5a3f225044d9b1e",
+        "transit_verifier_sha256": "5d061d73f7d7c90f93394efce833c2c55c3b735c3ca163e9877e32ea251a8890",
+        "vehicle_observer_archive_sha256": "2e450891c27437cea7a079cf8d5ff196316e295829e4c14340d30be2c491b691"
+      },
+      "task_parameters": {
+        "grasp_alignment_tolerance": "0.003",
+        "grasp_correction_gain": "0.75",
+        "ik_wrist_roll_seed": 0.0,
+        "jaw_open_angle": "0.42",
+        "physical_pregrasp_lateral_offset": -0.06,
+        "physical_release_ramp_seconds": 0.0,
+        "position_tolerance": 0.003,
+        "pregrasp_distance": 0.13,
+        "transport_mode": "physical_contact"
+      },
+      "world_launch": [
+        "ros2",
+        "launch",
+        "bluerov2_description",
+        "world_launch.py",
+        "gui:=false",
+        "spawn_test_target:=true",
+        "hull_cog_x:=-0.0135",
+        "use_vision_target:=true",
+        "vision_projection_model:=sphere_conic"
+      ],
+      "trials": [
+        {
+          "trial": "integrated_trial_41",
+          "revision": "ea657a2",
+          "integrated_pass": true,
+          "release_two_seconds_error_m": 0.0022347986638197874,
+          "max_vehicle_position_error_m": 0.00046408235563237565
+        }
+      ],
+      "attempts": 1,
+      "passes": 1
+    },
+    {
+      "condition": {
+        "camera_noise_stddev": 0.0,
+        "camera_tilt_rad": 0.147,
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42,
+        "target_world_xyz": [
+          1.54,
+          0.1,
+          -1.15
+        ],
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "executable": {
+        "assessor_archive_sha256": "8b076627ecdc5c4d24222b8d6c76a83641d8f1af8ed0c3537dac1cdcf8a45759",
+        "camera_observer_sha256": {
+          "record_camera_world_accuracy.py": "a6e1d408fbb50f77a1dcb88c03919437fbcc718a4167c94abac2e9689ac796d7",
+          "trial_manifest.py": "ffbbc5dfe0d5f92484cb046aaabb2f21f0699769ea4ed6a60505d4073a4d596e"
+        },
+        "current_publisher_sha256": null,
+        "mission_sha256": "a228b292ffa29e33949d2a9962a623884b4c22117ecd51bd53fc62970121bffe",
+        "reset_sha256": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+        "runner_archive_sha256": "093e70c41558da202bab2247afd3bc1e884fed72b7b3ae91b5a3f225044d9b1e",
+        "transit_verifier_sha256": "5d061d73f7d7c90f93394efce833c2c55c3b735c3ca163e9877e32ea251a8890",
+        "vehicle_observer_archive_sha256": "2e450891c27437cea7a079cf8d5ff196316e295829e4c14340d30be2c491b691"
+      },
+      "task_parameters": {
+        "grasp_alignment_tolerance": "0.003",
+        "grasp_correction_gain": "0.75",
+        "ik_wrist_roll_seed": 0.0,
+        "jaw_open_angle": "0.42",
+        "physical_pregrasp_lateral_offset": -0.06,
+        "physical_release_ramp_seconds": 0.0,
+        "position_tolerance": 0.003,
+        "pregrasp_distance": 0.13,
+        "transport_mode": "physical_contact"
+      },
+      "world_launch": [
+        "ros2",
+        "launch",
+        "bluerov2_description",
+        "world_launch.py",
+        "gui:=false",
+        "spawn_test_target:=true",
+        "hull_cog_x:=-0.0135",
+        "use_vision_target:=true",
+        "vision_projection_model:=sphere_conic"
+      ],
+      "trials": [
+        {
+          "trial": "integrated_trial_42",
+          "revision": "da2df9d",
+          "integrated_pass": true,
+          "release_two_seconds_error_m": 0.00034989883039577115,
+          "max_vehicle_position_error_m": 0.0007485296379991707
+        }
+      ],
+      "attempts": 1,
+      "passes": 1
+    },
+    {
+      "condition": {
+        "camera_noise_stddev": 0.12,
+        "camera_tilt_rad": 0.147,
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42,
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "executable": {
+        "assessor_archive_sha256": "8b076627ecdc5c4d24222b8d6c76a83641d8f1af8ed0c3537dac1cdcf8a45759",
+        "camera_observer_sha256": {
+          "record_camera_world_accuracy.py": "a6e1d408fbb50f77a1dcb88c03919437fbcc718a4167c94abac2e9689ac796d7",
+          "trial_manifest.py": "ffbbc5dfe0d5f92484cb046aaabb2f21f0699769ea4ed6a60505d4073a4d596e"
+        },
+        "current_publisher_sha256": null,
+        "mission_sha256": "a228b292ffa29e33949d2a9962a623884b4c22117ecd51bd53fc62970121bffe",
+        "reset_sha256": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+        "runner_archive_sha256": "093e70c41558da202bab2247afd3bc1e884fed72b7b3ae91b5a3f225044d9b1e",
+        "transit_verifier_sha256": "5d061d73f7d7c90f93394efce833c2c55c3b735c3ca163e9877e32ea251a8890",
+        "vehicle_observer_archive_sha256": "2e450891c27437cea7a079cf8d5ff196316e295829e4c14340d30be2c491b691"
+      },
+      "task_parameters": {
+        "grasp_alignment_tolerance": "0.003",
+        "grasp_correction_gain": "0.75",
+        "ik_wrist_roll_seed": 0.0,
+        "jaw_open_angle": "0.42",
+        "physical_pregrasp_lateral_offset": -0.06,
+        "physical_release_ramp_seconds": 0.0,
+        "position_tolerance": 0.003,
+        "pregrasp_distance": 0.13,
+        "transport_mode": "physical_contact"
+      },
+      "world_launch": [
+        "ros2",
+        "launch",
+        "bluerov2_description",
+        "world_launch.py",
+        "gui:=false",
+        "spawn_test_target:=true",
+        "hull_cog_x:=-0.0135",
+        "use_vision_target:=true",
+        "vision_projection_model:=sphere_conic",
+        "camera_noise_stddev:=0.12"
+      ],
+      "trials": [
+        {
+          "trial": "integrated_trial_43",
+          "revision": "8ef6998",
+          "integrated_pass": true,
+          "release_two_seconds_error_m": 0.0016708303141778973,
+          "max_vehicle_position_error_m": 0.0006891504322437795
+        }
+      ],
+      "attempts": 1,
+      "passes": 1
+    },
+    {
+      "condition": {
+        "camera_noise_stddev": 0.0,
+        "camera_tilt_rad": 0.147,
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42,
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "executable": {
+        "assessor_archive_sha256": "40912e2cdac10d42e850b8ba9ab81c2ac7062112e4adab1e3baa951df6e15804",
+        "camera_observer_sha256": {
+          "record_camera_world_accuracy.py": "a6e1d408fbb50f77a1dcb88c03919437fbcc718a4167c94abac2e9689ac796d7",
+          "trial_manifest.py": "ffbbc5dfe0d5f92484cb046aaabb2f21f0699769ea4ed6a60505d4073a4d596e"
+        },
+        "current_publisher_sha256": null,
+        "mission_sha256": "a228b292ffa29e33949d2a9962a623884b4c22117ecd51bd53fc62970121bffe",
+        "reset_sha256": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+        "runner_archive_sha256": "093e70c41558da202bab2247afd3bc1e884fed72b7b3ae91b5a3f225044d9b1e",
+        "transit_verifier_sha256": "5d061d73f7d7c90f93394efce833c2c55c3b735c3ca163e9877e32ea251a8890",
+        "vehicle_observer_archive_sha256": "0b1a4e7b4f4bc28c74729c5494dedc3ddda5d8b60efe566a9db20580c7a44c04"
+      },
+      "task_parameters": {
+        "grasp_alignment_tolerance": "0.003",
+        "grasp_correction_gain": "0.75",
+        "ik_wrist_roll_seed": 0.0,
+        "jaw_open_angle": "0.42",
+        "physical_pregrasp_lateral_offset": -0.06,
+        "physical_release_ramp_seconds": 0.0,
+        "position_tolerance": 0.003,
+        "pregrasp_distance": 0.13,
+        "transport_mode": "physical_contact"
+      },
+      "world_launch": [
+        "ros2",
+        "launch",
+        "bluerov2_description",
+        "world_launch.py",
+        "gui:=false",
+        "spawn_test_target:=true",
+        "hull_cog_x:=-0.0135",
+        "use_vision_target:=true",
+        "vision_projection_model:=sphere_conic"
+      ],
+      "trials": [
+        {
+          "trial": "integrated_trial_44",
+          "revision": "3eabf25",
+          "integrated_pass": true,
+          "release_two_seconds_error_m": 0.0015790725260015263,
+          "max_vehicle_position_error_m": 0.0004537659142430254
+        }
+      ],
+      "attempts": 1,
+      "passes": 1
+    },
+    {
+      "condition": {
+        "camera_noise_stddev": 0.0,
+        "camera_tilt_rad": 0.147,
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42,
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "water_current_world_mps": [
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      "executable": {
+        "assessor_archive_sha256": "31966d0ea0659a273726846898649aa129cc4466ad1e270f7397912cebc6a567",
+        "camera_observer_sha256": {
+          "record_camera_world_accuracy.py": "a6e1d408fbb50f77a1dcb88c03919437fbcc718a4167c94abac2e9689ac796d7",
+          "trial_manifest.py": "ffbbc5dfe0d5f92484cb046aaabb2f21f0699769ea4ed6a60505d4073a4d596e"
+        },
+        "current_publisher_sha256": "9a90eea8ba1bee42a40af46eac336a607619fbad5ba97ccf935037b71d1fa7b3",
+        "mission_sha256": "a228b292ffa29e33949d2a9962a623884b4c22117ecd51bd53fc62970121bffe",
+        "reset_sha256": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+        "runner_archive_sha256": "ff136cdb766ce514ecc1a20c10cfa9fc479ece455079c7420415cbdb39e7520d",
+        "transit_verifier_sha256": "5d061d73f7d7c90f93394efce833c2c55c3b735c3ca163e9877e32ea251a8890",
+        "vehicle_observer_archive_sha256": "0b1a4e7b4f4bc28c74729c5494dedc3ddda5d8b60efe566a9db20580c7a44c04"
+      },
+      "task_parameters": {
+        "grasp_alignment_tolerance": "0.003",
+        "grasp_correction_gain": "0.75",
+        "ik_wrist_roll_seed": 0.0,
+        "jaw_open_angle": "0.42",
+        "physical_pregrasp_lateral_offset": -0.06,
+        "physical_release_ramp_seconds": 0.0,
+        "position_tolerance": 0.003,
+        "pregrasp_distance": 0.13,
+        "transport_mode": "physical_contact"
+      },
+      "world_launch": [
+        "ros2",
+        "launch",
+        "bluerov2_description",
+        "world_launch.py",
+        "gui:=false",
+        "spawn_test_target:=true",
+        "hull_cog_x:=-0.0135",
+        "use_vision_target:=true",
+        "vision_projection_model:=sphere_conic"
+      ],
+      "trials": [
+        {
+          "trial": "integrated_trial_45",
+          "revision": "bc059f9",
+          "integrated_pass": true,
+          "release_two_seconds_error_m": 0.001958414025092092,
+          "max_vehicle_position_error_m": 0.008230307825413872
+        }
+      ],
+      "attempts": 1,
+      "passes": 1
+    }
+  ],
+  "note": "Archived observer, runner and assessor hashes identify the archived helper files; mission, reset, transit and camera hashes are recorded at runtime. An archive-time helper can differ from the executed version if edited after a run. Counts are descriptive and not a population success-rate estimate."
+}
