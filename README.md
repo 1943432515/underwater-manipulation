@@ -25,6 +25,12 @@
     colcon build --symlink-install --packages-up-to bluerov2_description
     source install/setup.bash
 
+## Gazebo 放置区域方框
+
+默认 `ocean` 场景在 world `(1.55, 0.20, -1.12)` m 画出青色空心方框，尺寸为 8 × 8 × 6 cm。中心对应艇体保持在 默认 world `(1.0, 0.0, -1.0)` m 时，取放节点的球心目标 `bluerov2/base_link` `(0.55, 0.20, -0.12)` m。方框是纯视觉模型，没有碰撞体，不会承托或吸住小球；任务是否成功仍以球心误差的独立真值记录为准。
+
+启动 `ros2 launch bluerov2_description world_launch.py gui:=true` 即可看到方框。修改艇体作业位姿或取放节点的 `place_position` 时，应同步调整 `urdf/demo_world.sdf` 中 `place_target_marker` 的世界坐标。方框只表示默认演示任务的放置区域，不会自动跟随参数变化。
+
 ## 启动旧版逻辑附着演示
 
 终端 1：
@@ -55,7 +61,7 @@
 
 用以下流程运行独立的集成试验。Gazebo 中的夹爪靠双侧接触夹持球体。运行器会启动新的无界面水下世界，校验车辆往返和相机倾角，复位机械臂与目标，再执行视觉定位、MoveIt 规划、搬运及释放。
 
-将本仓库的 `codex/physical-grasp` 分支检出为 WSL 工作区，在仓库根目录完成上面的编译步骤。以下以 `~/underwater_ws` 为检出位置。为每次试验使用未占用的 ROS 域、Gazebo 分区和全新的输出目录。
+将本仓库的 `main` 分支检出为 WSL 工作区，在仓库根目录完成上面的编译步骤。以下以 `~/underwater_ws` 为检出位置。为每次试验使用未占用的 ROS 域、Gazebo 分区和全新的输出目录。
 
 ```bash
 cd ~/underwater_ws
