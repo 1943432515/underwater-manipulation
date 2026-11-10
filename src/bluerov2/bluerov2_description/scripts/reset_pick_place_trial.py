@@ -57,16 +57,25 @@ def on_joint(msg):
     global latest
     latest = dict(zip(msg.name,msg.position))
 sub = n.create_subscription(JointState,'/bluerov2/joint_states',on_joint,10)
-def call(client, request):
-    if not client.wait_for_service(timeout_sec=8): raise RuntimeError('Service unavailable')
-    f = client.call_async(request)
-    rclpy.spin_until_future_complete(n,f,timeout_sec=12)
-    if not f.done() or f.result() is None: raise RuntimeError('Service response missing')
-    return f.result()
+def call(client, request, *, attempts=1, response_timeout=12):
+    if not client.wait_for_service(timeout_sec=8):
+        raise RuntimeError('Service unavailable')
+    for attempt in range(attempts):
+        future = client.call_async(request)
+        rclpy.spin_until_future_complete(n, future, timeout_sec=response_timeout)
+        if future.done() and future.result() is not None:
+            return future.result()
+        future.cancel()
+        if attempt + 1 < attempts:
+            n.get_logger().warning('Reset scene query had no response; retrying read-only request')
+    raise RuntimeError('Service response missing')
+
+
 try:
     q = GetPlanningScene.Request()
-    q.components.components = 4
-    scene = call(n.create_client(GetPlanningScene,'/get_planning_scene'),q).scene
+    q.components.components = q.components.ROBOT_STATE_ATTACHED_OBJECTS
+    scene_client = n.create_client(GetPlanningScene, '/get_planning_scene')
+    scene = call(scene_client, q, attempts=3, response_timeout=4).scene
     if scene.robot_state.attached_collision_objects: raise RuntimeError('Cannot reset while object attached')
     pc = AsyncParameterClient(n,'/bluerov2/pose_and_arm_hold')
     if not pc.wait_for_services(timeout_sec=8): raise RuntimeError('Hold parameters unavailable')

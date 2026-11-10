@@ -1,0 +1,25 @@
+{
+  "workflow_status": "workflow_completed",
+  "tolerance_m": 0.006,
+  "transport_bilateral_samples": 15852,
+  "gazebo_attached_events_observed": 0,
+  "release_accuracy_pass": true,
+  "scene_ok": true,
+  "coverage_ok": true,
+  "samples": 759,
+  "max_sample_gap_s": 0.09173295900006906,
+  "error_at_two_seconds_m": 0.004158264827016468,
+  "two_second_bracket_s": [
+    1.9985886140000275,
+    2.0004027920000453
+  ],
+  "first_sample": [
+    0.0006596790000230612,
+    0.0029424052326815866
+  ],
+  "last_sample": [
+    1.9985886140000275,
+    0.004157061333349213
+  ],
+  "max_error_m": 0.004158264827016468
+}

@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "staging_x_m": -0.1,
+  "legs": [],
+  "note": "Pose hold uses existing feedback. Independent Gazebo truth is paired by receipt freshness.",
+  "error": "Did not hold staging within 15 mm and 5 degrees for two simulated seconds"
+}

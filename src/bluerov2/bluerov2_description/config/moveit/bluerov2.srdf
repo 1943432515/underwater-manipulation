@@ -6,6 +6,9 @@
   <group name="alpha5_grasp">
     <chain base_link="bluerov2/alpha5_base_link" tip_link="bluerov2/alpha5_grasp_center"/>
   </group>
+  <group name="alpha5_contact">
+    <chain base_link="bluerov2/alpha5_base_link" tip_link="bluerov2/alpha5_contact_center"/>
+  </group>
   <group_state name="hold" group="alpha5">
     <joint name="bluerov2/alpha5_axis_b" value="0.0"/>
     <joint name="bluerov2/alpha5_axis_c" value="3.0"/>

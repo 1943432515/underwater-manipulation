@@ -1,0 +1,23 @@
+test_arm_reset.py
+PASS: identical explicit reset resends goal; invalid reset preserves prior goal
+test_contact_confirmation.py
+PASS: sustained exact-target bilateral contact; reject unilateral, wrong model, duplicates, future, stale, gaps and pre-command samples
+PASS: missing contact reopens jaws; expired contact blocks publishing attach; legacy path preserved
+test_detection_freshness.py
+PASS: old, equal-to-motion and future image stamps rejected; post-motion image accepted
+PASS: repeated stale detections time out before alignment can approve attach
+PASS: initial planning preserves image capture time and rejects stale data
+PASS: TF catch-up spins callbacks and preserves the selected image timestamp
+PASS: image aging during TF catch-up fails closed
+test_detector_projection_models.py
+PASS: legacy and candidate detector callbacks match five real-image fixtures and preserve source stamps
+test_object_placement.py
+PASS: object center offset, composed poses, position goal, and missing-target rejection
+test_place_joint_goal.py
+PASS: actual-center correction produces joint goals; executed-center release gate rejects mismatch
+test_scene_refresh.py
+PASS: unchanged pose deduplicated briefly, refreshed periodically, suppressed while attached
+test_sphere_projection.py
+PASS: 24 ideal sphere round trips, five real-image fixtures, invalid-input rejection
+test_wrist_roll.py
+PASS: wrist seed, disabled mode, missing joint and inconsistent FK rejection

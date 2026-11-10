@@ -1,0 +1,17 @@
+{
+  "pre_attach_target_samples": 2860,
+  "max_pre_attach_displacement_m": 0.0001221179570018993,
+  "grasp_motion_samples": 446,
+  "max_grasp_motion_displacement_m": 0.00012111627788669033,
+  "jaw_ranges_rad": {
+    "bluerov2/alpha5_rs1_130_joint": [
+      0.34943082907748263,
+      0.34967501803617546
+    ],
+    "bluerov2/alpha5_rs1_139_joint": [
+      0.3509966110456592,
+      0.3511105273369397
+    ]
+  },
+  "note": "Received wall-time windows; no contact force proof or strict sensor synchronization."
+}

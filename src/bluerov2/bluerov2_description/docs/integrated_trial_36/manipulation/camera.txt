@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/A/Documents/ChatGPT/大四毕设/output/record_camera_world_accuracy.py", line 128, in <module>
+    result = measure(args.trial / 'camera_accuracy.jsonl', initial_phase)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/A/Documents/ChatGPT/大四毕设/output/record_camera_world_accuracy.py", line 70, in measure
+    if json.loads((output.parent / 'run.json').read_text())['status'] != 'running':
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/Users/A/Documents/ChatGPT/大四毕设/output/integrated_trial36/manipulation/run.json'

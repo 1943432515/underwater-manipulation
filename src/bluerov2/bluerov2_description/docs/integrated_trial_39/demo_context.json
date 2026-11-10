@@ -1,0 +1,19 @@
+{
+  "source": "demo_overview_camera.sdf",
+  "topic": "/demo/overview",
+  "camera_world_pose_xyz_rpy": [
+    2.35,
+    -1.35,
+    -0.25,
+    0,
+    0.43,
+    2.35
+  ],
+  "image_size": [
+    960,
+    540
+  ],
+  "requested_rate_hz": 10,
+  "viewer": "serve_live_simulation.py",
+  "scope": "Additional static observation camera for the requested browser demonstration"
+}

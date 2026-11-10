@@ -1,0 +1,16 @@
+{
+  "contact_messages": 1775,
+  "target_samples": 1808,
+  "matched_normal_center_samples": 1775,
+  "median_contact_center_world_error_m": 5.082315958804835e-06,
+  "max_contact_center_world_error_m": 5.177496798143659e-06,
+  "same_time_tf_samples": 1731,
+  "median_actual_error_in_base_m": 0.010611949311088758,
+  "median_truth_center_in_wrist_m": [
+    0.007443683814880031,
+    -0.0001405003299559393,
+    0.18742532135668244
+  ],
+  "max_paired_contact_truth_stamp_gap_ns": 1000000,
+  "note": "Stationary held state after trial 09. Passive only. Nearest target truth within 5 ms, source-stamped TF at target truth time."
+}

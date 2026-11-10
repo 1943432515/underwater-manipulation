@@ -13,16 +13,19 @@
 
     source /opt/ros/jazzy/setup.bash
     cd ~/underwater_ws
-    rosdep install --from-paths src --ignore-src -r -y --rosdistro jazzy
-    colcon build --symlink-install
+    mapfile -t sim_packages < <(colcon list --base-paths src --packages-up-to bluerov2_description --paths-only)
+    rosdep install --from-paths "${sim_packages[@]}" --ignore-src -r -y --rosdistro jazzy
+    colcon build --symlink-install --packages-up-to bluerov2_description
     source install/setup.bash
 
-如果只想重新编译 BlueROV2 描述包：
+上面的命令在 Bash 中执行，按包清单安装仿真依赖。需要独立使用 Reach 实机或 IP 相机时，再按对应包的说明安装依赖。
+
+修改 BlueROV2 描述包后可重新执行：
 
     colcon build --symlink-install --packages-up-to bluerov2_description
     source install/setup.bash
 
-## 启动仿真
+## 启动旧版逻辑附着演示
 
 终端 1：
 
@@ -44,6 +47,39 @@
 
 抓取节点会使用视觉目标位姿和 TF；到达 grasp 位姿后还会检查目标相对夹爪的位置，必要时做最多三次半步纠偏。目标仍超出 4 cm 容差时，节点会在闭爪和 attach 前停止，避免把 Gazebo 的逻辑附着误当成成功抓取。
 
+## 物理接触抓取与端到端评估
+
+[第 49 轮新模型端到端演示视频](src/bluerov2/bluerov2_description/docs/demo/README.md)展示车辆往返遥测及同轮机载相机画面。
+
+[物理取放评估报告](src/bluerov2/bluerov2_description/docs/physical_evaluation_report.md)汇总试验方法、通过轮次、失败阶段及精度指标。
+
+用以下流程运行独立的集成试验。Gazebo 中的夹爪靠双侧接触夹持球体。运行器会启动新的无界面水下世界，校验车辆往返和相机倾角，复位机械臂与目标，再执行视觉定位、MoveIt 规划、搬运及释放。
+
+将本仓库的 `codex/physical-grasp` 分支检出为 WSL 工作区，在仓库根目录完成上面的编译步骤。以下以 `~/underwater_ws` 为检出位置。为每次试验使用未占用的 ROS 域、Gazebo 分区和全新的输出目录。
+
+```bash
+cd ~/underwater_ws
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+pkg="$PWD/src/bluerov2/bluerov2_description"
+tools="$pkg/docs/integrated_trial_45"
+python3 "$tools/run_vehicle_trim_fixture.py" \
+  --package "$pkg" --output-dir "$PWD/physical_y005_run01" \
+  --ros-domain-id 183 --partition physical_y005_run01 \
+  --revision "$(git rev-parse --short HEAD)" \
+  --target-world-xyz 1.54 0.05 -1.15 --camera-tilt 0.147 \
+  --grasp-correction-gain 0.75 --jaw-open-angle 0.42
+```
+
+复现横向水流条件时，在相同目标和参数下额外加入 `--water-current-xyz 0 0.1 0`。运行器保存 ROS 桥接连通性与水流交付摘要，评估器在有水流配置时要求该摘要通过。
+
+复现相机噪声条件时，在相同目标和参数下额外加入 `--camera-noise-stddev 0.03`。用该试验目录中的图像和 `measure_camera_background_noise.py` 可比较接近前保留的原始画面。
+
+查看输出目录中的 `analysis.json`。其中 `integrated_pass` 汇总车辆往返、作业期间保持、视觉锁定和释放验收。释放验收读取独立真值、夹爪双侧接触、Gazebo 附着事件和最终规划场景。每轮使用相同的控制参数，分别保存成功与失败记录。将各轮目录一起传给 `summarize_integrated_batch.py` 可比较不同目标坐标，脚本会按任务和复位代码哈希、参数及启动配置分组。
+
+- [第 28 轮通过记录](src/bluerov2/bluerov2_description/docs/integrated_trial_28/README.md) 的目标横坐标为 y = 0.05 m，释放后 2 秒的误差为 2.76 mm。
+- [第 29 轮复位中断记录](src/bluerov2/bluerov2_description/docs/integrated_trial_29/README.md) 的目标横坐标为 y = 0.10 m。它在初始场景读取时中断。后续版本为该读取加入了有限重试。
+
 ## 仓库说明
 
 - src/ 包含当前工作区源码快照及本项目对上游代码的修改。
@@ -51,9 +87,11 @@
 - build/、install/、log/ 不纳入 Git；它们可以通过 rosdep 和 colcon 重新生成。
 - 各 ROS 包原有的许可证文件保留在对应目录中。
 
-本快照不包含 ROS 构建产物、仿真日志或运行时缓存。
+本快照不包含 ROS 构建产物或运行时缓存；筛选后的仿真日志和原始记录以评估归档形式保留在 `docs/` 中。
 
 ## 当前验证状态
+
+冻结的原碰撞模型在第 46–48 轮同条件试验中完成 3/3 次物理接触取放。新加入的 MoveIt 外置部件碰撞代理已在[第 49 轮](src/bluerov2/bluerov2_description/docs/integrated_trial_49/README.md)完成一次固定条件的 Gazebo 端到端物理取放验收。该轮保存了完整规划场景与轨迹；独立 MoveIt 回放检查了 998 个轨迹点和 992 个关节中点，均有效。新模型另在预先冻结的[第 50–52 轮同条件批次](src/bluerov2/bluerov2_description/docs/evaluation/proxy_frozen_batch_50_52_README.md)完成 3/3 次独立重启验收；另外三个预声明的[单因素变化试验](src/bluerov2/bluerov2_description/docs/evaluation/proxy_variations_53_55_README.md)分别改变目标横向位置、相机噪声和横向水流，各完成一次整体验收；每个变化条件仍只有一次试验。[完整轨迹记录入口](src/bluerov2/bluerov2_description/docs/trajectory_recording/README.md)可用于后续试验。
 
 已从固定初始状态连续完成一轮视觉抓取、搬运和释放。详见 `src/bluerov2/bluerov2_description/docs/full_cycle_validation.md`，包括独立真值误差及验证范围。该结果尚不代表多轮成功率。
 

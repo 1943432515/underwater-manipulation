@@ -1,0 +1,4 @@
+{
+  "motions": [],
+  "note": "Motion windows use log and recorder wall time. Joint states are last received at each truth sample. Offset estimates are from the contact feedback log."
+}

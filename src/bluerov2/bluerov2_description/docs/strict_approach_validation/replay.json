@@ -1,0 +1,19 @@
+{
+  "attempts": [
+    {
+      "wall_unix_s": 1793824256.9690502,
+      "source_stamp_ns": 949005000000,
+      "permissive_valid": true,
+      "strict_valid": false,
+      "strict_contacts": [
+        [
+          "carry_sphere_test",
+          "bluerov2/alpha5_rs1_139_link"
+        ]
+      ]
+    }
+  ],
+  "note": "Replays received recorded joints/target pose in MoveIt only; not exact source-time synchronization. No physics commands.",
+  "identified_root_collision_rejected": true,
+  "status": "validated"
+}

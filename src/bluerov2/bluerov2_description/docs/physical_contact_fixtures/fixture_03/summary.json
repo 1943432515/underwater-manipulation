@@ -1,0 +1,89 @@
+{
+  "status": "completed",
+  "fixtures": [
+    {
+      "center_in_m1": [
+        0,
+        0,
+        0.185
+      ],
+      "spawn_world_xyz": [
+        1.5117112409412183,
+        0.18322601725606408,
+        -1.2105976349018306
+      ],
+      "contact_messages_during_open": 0,
+      "contact_pairs_during_close": 4600,
+      "joints_after_close": {
+        "bluerov2/alpha5_axis_e": 3.7439163684807037,
+        "bluerov2/alpha5_axis_d": 0.5629951434662853,
+        "bluerov2/alpha5_axis_c": 1.6084240262197647,
+        "bluerov2/alpha5_axis_b": 1.5698877622168368,
+        "bluerov2/alpha5_axis_a": 0.0015686274507643854,
+        "bluerov2/alpha5_rs1_130_joint": 0.26656564734051397,
+        "bluerov2/alpha5_rs1_139_joint": 0.26882194768460266
+      },
+      "target_after_close": [
+        1.511819653214963,
+        0.18315776939380368,
+        -1.2106692893268525
+      ],
+      "before_motion": {
+        "target_world_xyz": [
+          1.511819653214963,
+          0.18315776939380368,
+          -1.2106692893268525
+        ],
+        "target_in_m1": [
+          7.96874474887771e-06,
+          -0.0001368818691263366,
+          0.18504262821434572
+        ],
+        "tf_stamp_ns": 330650000000,
+        "joints": {
+          "bluerov2/alpha5_axis_e": 3.7439163684807037,
+          "bluerov2/alpha5_axis_d": 0.5629951434662853,
+          "bluerov2/alpha5_axis_c": 1.6084240262197647,
+          "bluerov2/alpha5_axis_b": 1.5698877622168368,
+          "bluerov2/alpha5_axis_a": 0.0015686274507643854,
+          "bluerov2/alpha5_rs1_130_joint": 0.26656564734051397,
+          "bluerov2/alpha5_rs1_139_joint": 0.26882194768460266
+        }
+      },
+      "motion_action_status": 4,
+      "motion_error_code": 0,
+      "after_motion": {
+        "target_world_xyz": [
+          1.5163561696274914,
+          0.1829932237451054,
+          -1.1657437355148104
+        ],
+        "target_in_m1": [
+          0.0001649603165830918,
+          -0.00013231775684099945,
+          0.18505087677822363
+        ],
+        "tf_stamp_ns": 336750000000,
+        "joints": {
+          "bluerov2/alpha5_axis_e": 3.743916368480522,
+          "bluerov2/alpha5_axis_d": 0.7129951104112159,
+          "bluerov2/alpha5_axis_c": 1.6084240262274554,
+          "bluerov2/alpha5_axis_b": 1.569887762216836,
+          "bluerov2/alpha5_axis_a": 0.0015686274504738051,
+          "bluerov2/alpha5_rs1_130_joint": 0.26663454733314956,
+          "bluerov2/alpha5_rs1_139_joint": 0.26874248501440756
+        }
+      },
+      "target_world_displacement_m": 0.04515431808532088,
+      "target_relative_shift_m": 0.0001572743575856479,
+      "target_after_reopen": [
+        1.5163219214654537,
+        0.1829827071163466,
+        -1.1658645702292736
+      ]
+    }
+  ],
+  "note": "Ground-truth TF fixture placement. No attach command or visual grasp claim. One direct small joint motion tests physical carrying; this is not a collision-planned mission. Raw contacts recorded independently.",
+  "contact_pair_count": 17420,
+  "contact_message_count": 8710
+}

@@ -1,0 +1,33 @@
+{
+  "configurations": [
+    {
+      "angle_rad": 0.35,
+      "nominal_clearance_m": 0.006359336306609006,
+      "nominal_nearest": "rs1_130/jaw_tip_collision",
+      "grid_minimum_clearance_m": 0.0003631381973080057,
+      "grid_minimum_offset_m": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "grid_nearest": "rs1_130/jaw_tip_collision",
+      "grid_centers_in_collision": 0,
+      "grid_centers": 925
+    },
+    {
+      "angle_rad": 0.42,
+      "nominal_clearance_m": 0.011799100475483125,
+      "nominal_nearest": "rs1_130/jaw_tip_collision",
+      "grid_minimum_clearance_m": 0.005807435007532533,
+      "grid_minimum_offset_m": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "grid_nearest": "rs1_130/jaw_tip_collision",
+      "grid_centers_in_collision": 0,
+      "grid_centers": 925
+    }
+  ],
+  "note": "Sphere radius 15 mm, 1 mm grid within 6 mm of modeled contact center. Jaw collision boxes only. Excludes MoveIt padding, other links and trajectories."
+}

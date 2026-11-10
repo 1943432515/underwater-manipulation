@@ -1,0 +1,62 @@
+{
+  "frozen_manifest_sha256": "5c6dc452b7bac7bf2ee90ab7e6fda1fa994d18dc34526add2700a37026507790",
+  "repo_head": "3db10a3192fd9f3d988c05b70d637aecf4cfff4d",
+  "same_effective_model_hashes": true,
+  "planned_runs": 3,
+  "completed_runs": 3,
+  "integrated_passes": 3,
+  "interpretation": "Three predeclared independent restarts under one fixed target, no camera noise or current; not a population success-rate estimate or varied-condition evidence.",
+  "runs": [
+    {
+      "trial": 50,
+      "integrated_pass": true,
+      "release_two_second_error_mm": 1.383194029096971,
+      "release_window_max_error_mm": 1.6005756290242632,
+      "camera_median_error_mm": 1.0261235736699916,
+      "camera_max_error_mm": 2.691853333844591,
+      "max_worksite_position_error_mm": 0.4685764024143136,
+      "mission_wall_s": 226.23099712700014,
+      "bilateral_contact_samples": 13947,
+      "gazebo_fixed_attachment_events": 0,
+      "move_group_attempts": 5,
+      "successful_plans": 5,
+      "successful_explicit_executions": 3,
+      "failed_plan_attempts": [],
+      "archived_files": 463
+    },
+    {
+      "trial": 51,
+      "integrated_pass": true,
+      "release_two_second_error_mm": 1.7252983651827165,
+      "release_window_max_error_mm": 1.7252983651827165,
+      "camera_median_error_mm": 1.0768085695326826,
+      "camera_max_error_mm": 2.7041294166304906,
+      "max_worksite_position_error_mm": 0.5059009944513471,
+      "mission_wall_s": 235.32274616199993,
+      "bilateral_contact_samples": 15448,
+      "gazebo_fixed_attachment_events": 0,
+      "move_group_attempts": 6,
+      "successful_plans": 6,
+      "successful_explicit_executions": 3,
+      "failed_plan_attempts": [],
+      "archived_files": 464
+    },
+    {
+      "trial": 52,
+      "integrated_pass": true,
+      "release_two_second_error_mm": 2.277017652726583,
+      "release_window_max_error_mm": 2.277017652726583,
+      "camera_median_error_mm": 1.0424323416379022,
+      "camera_max_error_mm": 2.6280120670945557,
+      "max_worksite_position_error_mm": 0.1721741591158357,
+      "mission_wall_s": 235.0017095430003,
+      "bilateral_contact_samples": 15512,
+      "gazebo_fixed_attachment_events": 0,
+      "move_group_attempts": 6,
+      "successful_plans": 6,
+      "successful_explicit_executions": 3,
+      "failed_plan_attempts": [],
+      "archived_files": 473
+    }
+  ]
+}

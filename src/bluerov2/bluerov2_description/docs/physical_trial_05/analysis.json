@@ -1,0 +1,16 @@
+{
+  "revision": "c15362f",
+  "workflow_status": "failed",
+  "observed_phases": [
+    "approach_started"
+  ],
+  "approach_truth_samples": 2254,
+  "max_approach_target_displacement_m": 7.705464933183137e-05,
+  "approach_contact_messages": 0,
+  "transport_contact_samples": 0,
+  "transport_bilateral_unique_stamps": 0,
+  "transport_bilateral_span_sim_s": null,
+  "transport_bilateral_max_gap_sim_s": null,
+  "gazebo_attached_events": 0,
+  "note": "Phase windows use recorder receipt ordering. These passive observations can miss messages and do not authorize task motion."
+}

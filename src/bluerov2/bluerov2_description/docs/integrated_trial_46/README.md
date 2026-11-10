@@ -1,0 +1,7 @@
+# Integrated trial 46: frozen baseline repeat 1/3
+
+This is the first independent restart in the predeclared three-run frozen batch. It used the archived trial 45 runner and observers with the clean ROS 2 install, target world `(1.54, 0.05, -1.15)` m, no camera noise or current, camera tilt 0.147 rad, jaw opening 0.42 rad and grasp correction gain 0.75. The batch manifest was written before this run. `frozen_inputs_postrun_check.log` confirms that the Git revision, fixture and key runtime model/script hashes still matched afterward. The GUI remained closed.
+
+Both transit legs, worksite hold, pregrasp, visual lock, physical bilateral contact transport, final scene and release gates passed. Maximum worksite position error was 2.486 mm. Camera target error was 1.086 mm median and 2.479 mm maximum. The task recorded 15,271 bilateral transport stamps and no fixed Gazebo attachment events. Release error at two wall seconds was 1.663 mm, and the maximum within that window was 2.306 mm; the raw sample gap was at most 79.774 ms, below the 150 ms limit. The task ran for 231.70 wall seconds. The integrated verdict was pass.
+
+`analysis.json`, `configuration.json`, `frozen_batch_manifest.json`, the postrun hash check, raw contact/camera records, service logs and `hashes.json` retain the evidence. This result belongs to the batch summary covering trials 46–48; no single trial estimates a success probability.

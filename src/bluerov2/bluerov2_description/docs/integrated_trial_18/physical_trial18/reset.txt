@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/qx012/underwater_ws/src/bluerov2/bluerov2_description/scripts/reset_pick_place_trial.py", line 132, in <module>
+    raise RuntimeError('Respawn not verified by fresh nearby truth and vision')
+RuntimeError: Respawn not verified by fresh nearby truth and vision

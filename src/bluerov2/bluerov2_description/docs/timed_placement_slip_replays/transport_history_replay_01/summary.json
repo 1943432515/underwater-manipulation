@@ -1,0 +1,225 @@
+{
+  "status": "completed",
+  "fixtures": [
+    {
+      "fixture": 1,
+      "offset_source_trial": 14,
+      "profile": "transport_then_timed",
+      "center_in_m1": [
+        -0.0011024488041007086,
+        -0.0001393954614392623,
+        0.19015419589509897
+      ],
+      "spawn_world_xyz": [
+        1.5410503199465575,
+        0.05087743626470348,
+        -1.1515251842747727
+      ],
+      "contact_messages_during_open": 0,
+      "contact_gate_confirmed": true,
+      "after_close": {
+        "center_in_wrist_m": [
+          -0.0012237107044630186,
+          -0.00016726157956311466,
+          0.19015661111293006
+        ],
+        "center_world_m": [
+          1.5411193272780166,
+          0.0508822593194488,
+          -1.1513553232115155
+        ],
+        "stamp_sim_ns": 2721430000000
+      },
+      "contact_pairs_during_close": 1218,
+      "joints_after_close": {
+        "bluerov2/alpha5_axis_e": 3.319440852486404,
+        "bluerov2/alpha5_axis_d": 0.5818145676814773,
+        "bluerov2/alpha5_axis_c": 1.3140832903363613,
+        "bluerov2/alpha5_axis_b": 0.006473526664037263,
+        "bluerov2/alpha5_axis_a": 0.0015695851397530393,
+        "bluerov2/alpha5_rs1_130_joint": 0.2539959678247229,
+        "bluerov2/alpha5_rs1_139_joint": 0.2568762897527161
+      },
+      "target_after_close": [
+        1.5411202036388152,
+        0.05088287744498838,
+        -1.1513532063282952
+      ],
+      "before_transport": {
+        "center_in_wrist_m": [
+          -0.0012255916805435224,
+          -0.0001660926940701135,
+          0.19016757651891905
+        ],
+        "center_world_m": [
+          1.5411296955039444,
+          0.050893089029325045,
+          -1.1513386144937636
+        ],
+        "stamp_sim_ns": 2722230000000
+      },
+      "before_motion": {
+        "center_in_wrist_m": [
+          -0.0071542619034247745,
+          -0.00018020913840864627,
+          0.1810245035279361
+        ],
+        "center_world_m": [
+          1.5233879762202667,
+          0.18784451606145075,
+          -1.208791118350611
+        ],
+        "stamp_sim_ns": 2732180000000
+      },
+      "transport_shift_m": 0.010897023153325948,
+      "difference_from_original_correction_start_m": 0.00022322227225280488,
+      "after_motion": {
+        "center_in_wrist_m": [
+          0.0014708981090529871,
+          -0.00017939270002685984,
+          0.17902905404847996
+        ],
+        "center_world_m": [
+          1.5201449315955462,
+          0.1999566986746589,
+          -1.1992749817136927
+        ],
+        "stamp_sim_ns": 2735780000000
+      },
+      "stationary_shift_m": 1.1186799936292939e-05,
+      "motion_shift_m": 0.008852977156441708,
+      "target_after_reopen": [
+        1.5179006848157848,
+        0.20188775286942062,
+        -1.197624374245446
+      ]
+    },
+    {
+      "fixture": 2,
+      "offset_source_trial": 14,
+      "profile": "transport_then_timed",
+      "center_in_m1": [
+        -0.0011024488041007086,
+        -0.0001393954614392623,
+        0.19015419589509897
+      ],
+      "spawn_world_xyz": [
+        1.5410433140619135,
+        0.05085453443995626,
+        -1.1515136751708948
+      ],
+      "contact_messages_during_open": 0,
+      "contact_gate_confirmed": true,
+      "after_close": {
+        "center_in_wrist_m": [
+          -0.0012300281412832154,
+          -0.00016755377860674936,
+          0.1901586544812899
+        ],
+        "center_world_m": [
+          1.5411221396736623,
+          0.05087530065723171,
+          -1.1513605150254302
+        ],
+        "stamp_sim_ns": 2748079000000
+      },
+      "contact_pairs_during_close": 1168,
+      "joints_after_close": {
+        "bluerov2/alpha5_axis_e": 3.319440852487038,
+        "bluerov2/alpha5_axis_d": 0.5818145676817369,
+        "bluerov2/alpha5_axis_c": 1.3140832903371167,
+        "bluerov2/alpha5_axis_b": 0.006473526664029883,
+        "bluerov2/alpha5_axis_a": 0.0015702316768972605,
+        "bluerov2/alpha5_rs1_130_joint": 0.2539845479318428,
+        "bluerov2/alpha5_rs1_139_joint": 0.25686471211996786
+      },
+      "target_after_close": [
+        1.541123245996345,
+        0.050877126305510376,
+        -1.1513579969123044
+      ],
+      "before_transport": {
+        "center_in_wrist_m": [
+          -0.0012333761880736344,
+          -0.00016608492314799592,
+          0.19016927961727256
+        ],
+        "center_world_m": [
+          1.541133592558641,
+          0.050891886150666824,
+          -1.1513420529777443
+        ],
+        "stamp_sim_ns": 2748880000000
+      },
+      "before_motion": {
+        "center_in_wrist_m": [
+          -0.007143669892130361,
+          -0.00018001026007172932,
+          0.1810097067753595
+        ],
+        "center_world_m": [
+          1.5233574953160502,
+          0.18787318628928357,
+          -1.2088010373882914
+        ],
+        "stamp_sim_ns": 2758830000000
+      },
+      "transport_shift_m": 0.010900896303952832,
+      "difference_from_original_correction_start_m": 0.00020519819105097416,
+      "after_motion": {
+        "center_in_wrist_m": [
+          0.0012738415794271152,
+          -0.0001795575366394346,
+          0.17902939590637135
+        ],
+        "center_world_m": [
+          1.520270433361609,
+          0.19984821540736322,
+          -1.1993704277761812
+        ],
+        "stamp_sim_ns": 2762328000000
+      },
+      "stationary_shift_m": 1.1236568351568646e-05,
+      "motion_shift_m": 0.00864731927920976,
+      "target_after_reopen": [
+        1.5179846286005219,
+        0.20181535421289545,
+        -1.1976884575887567
+      ]
+    }
+  ],
+  "note": "Ground-truth TF fixture placement. Reclose at the measured pre-transport offset, then replay transport and correction without opening. Raw contacts recorded independently.",
+  "joint_names": [
+    "bluerov2/alpha5_axis_b",
+    "bluerov2/alpha5_axis_c",
+    "bluerov2/alpha5_axis_d",
+    "bluerov2/alpha5_axis_e"
+  ],
+  "start_joints_rad": [
+    0.001352782914894431,
+    1.7584889090970508,
+    0.6902460345055237,
+    3.7547271943372484
+  ],
+  "end_joints_rad": [
+    0.0013110085698188607,
+    1.8430941480716347,
+    0.7626788458447401,
+    3.768539250480682
+  ],
+  "motion_sim_s": 2.718,
+  "first_source_stamp_ns": 2258238000000,
+  "last_source_stamp_ns": 2260956000000,
+  "source_max_gap_sim_s": 0.035,
+  "source_waypoints": 111,
+  "transport_source_waypoints": 398,
+  "transport_duration_sim_s": 9.912,
+  "transport_source_max_gap_sim_s": 0.038,
+  "original_correction_start_offset_m": [
+    -0.007001722803510635,
+    -0.00018233661356537034,
+    0.18086154500659846
+  ],
+  "contact_pair_count": 45522,
+  "contact_message_count": 22761
+}

@@ -1,0 +1,37 @@
+{
+  "startup_or_transit": {
+    "samples": 329,
+    "max_position_error_m": 0.18890577719155957,
+    "max_attitude_error_deg": 8.465168164960609
+  },
+  "approach_started": {
+    "samples": 626,
+    "max_position_error_m": 0.0006891504322437795,
+    "max_attitude_error_deg": 2.3073551914215105
+  },
+  "visual_lock_acquired": {
+    "samples": 244,
+    "max_position_error_m": 0.0002530957362273542,
+    "max_attitude_error_deg": 1.9030767625285203
+  },
+  "closing": {
+    "samples": 3,
+    "max_position_error_m": 0.00015856577503849348,
+    "max_attitude_error_deg": 0.5659938008366524
+  },
+  "payload_scene_added": {
+    "samples": 140,
+    "max_position_error_m": 0.00015879312923963476,
+    "max_attitude_error_deg": 1.3377015889934827
+  },
+  "release_started": {
+    "samples": 1,
+    "max_position_error_m": 0.00011396672595724706,
+    "max_attitude_error_deg": 1.343945043170515
+  },
+  "released": {
+    "samples": 30,
+    "max_position_error_m": 0.00011444742120355723,
+    "max_attitude_error_deg": 1.3834063423000966
+  }
+}

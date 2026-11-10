@@ -1,0 +1,68 @@
+{
+  "status": "failed",
+  "fixtures": [
+    {
+      "fixture": 1,
+      "offset_source_trial": 13,
+      "center_in_m1": [
+        -0.0079885983791661,
+        -0.00018580225688946683,
+        0.1851028059322759
+      ],
+      "spawn_world_xyz": [
+        1.5271283074623796,
+        0.1896635108918176,
+        -1.2075370124989167
+      ],
+      "contact_messages_during_open": 0,
+      "contact_gate_confirmed": true,
+      "after_close": {
+        "center_in_wrist_m": [
+          -0.008164690547433129,
+          -0.00018311881747909084,
+          0.18512706921081307
+        ],
+        "center_world_m": [
+          1.5272599939801905,
+          0.18956996112895755,
+          -1.207626310928733
+        ],
+        "stamp_sim_ns": 2481480000000
+      },
+      "before_motion": {
+        "center_in_wrist_m": [
+          -0.008178950637631521,
+          -0.000182966548525329,
+          0.18513104228465377
+        ],
+        "center_world_m": [
+          1.527264360823512,
+          0.18956403894822357,
+          -1.2076431164049601
+        ],
+        "stamp_sim_ns": 2482280000000
+      }
+    }
+  ],
+  "note": "Ground-truth TF fixture placement. The same joint-space move tests two initial sphere positions with no attachment. Raw contacts recorded independently.",
+  "joint_names": [
+    "bluerov2/alpha5_axis_b",
+    "bluerov2/alpha5_axis_c",
+    "bluerov2/alpha5_axis_d",
+    "bluerov2/alpha5_axis_e"
+  ],
+  "start_joints_rad": [
+    0.001352782914894431,
+    1.7584889090970508,
+    0.6902460345055237,
+    3.7547271943372484
+  ],
+  "end_joints_rad": [
+    0.0013110085698188607,
+    1.8430941480716347,
+    0.7626788458447401,
+    3.768539250480682
+  ],
+  "motion_sim_s": 4,
+  "failure": "'float' object is not iterable"
+}

@@ -1,0 +1,165 @@
+{
+  "scope": "sampled joint position feedback only; no continuous-path or collision certification",
+  "source_urdf": "alpha5_integrated_frozen.urdf",
+  "trials": [
+    {
+      "trial": "integrated_trial46",
+      "trace": "integrated_trial46/manipulation/contacts/trace.jsonl",
+      "target_feedback_samples": 4282,
+      "sim_time_first_s": 42.252,
+      "sim_time_last_s": 146.956,
+      "nonmonotonic_or_duplicate_stamps": 0,
+      "missing_chain_joints": 0,
+      "phase_sample_counts": {
+        "initializing": 67,
+        "approach_started": 2505,
+        "visual_lock_acquired": 932,
+        "closing": 13,
+        "contacts_confirmed": 1,
+        "payload_scene_added": 646,
+        "release_started": 3,
+        "released": 115
+      },
+      "joints": {
+        "bluerov2/alpha5_axis_e": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 6.1,
+          "observed_min_rad": 0.009987931136085593,
+          "observed_max_rad": 3.75791432507792,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_d": {
+          "urdf_lower_rad": -3.49,
+          "urdf_upper_rad": 3.49,
+          "observed_min_rad": -1.5699999999919572,
+          "observed_max_rad": 0.7239782258821781,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_c": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 3.22,
+          "observed_min_rad": 0.23557221836347128,
+          "observed_max_rad": 2.999999999982723,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_b": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 3.22,
+          "observed_min_rad": 1.117595847279693e-07,
+          "observed_max_rad": 0.007841868881199046,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        }
+      }
+    },
+    {
+      "trial": "integrated_trial47",
+      "trace": "integrated_trial47/manipulation/contacts/trace.jsonl",
+      "target_feedback_samples": 4555,
+      "sim_time_first_s": 46.672,
+      "sim_time_last_s": 150.404,
+      "nonmonotonic_or_duplicate_stamps": 0,
+      "missing_chain_joints": 0,
+      "phase_sample_counts": {
+        "initializing": 69,
+        "approach_started": 2716,
+        "visual_lock_acquired": 923,
+        "closing": 13,
+        "contacts_confirmed": 3,
+        "payload_scene_added": 725,
+        "release_started": 2,
+        "released": 104
+      },
+      "joints": {
+        "bluerov2/alpha5_axis_e": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 6.1,
+          "observed_min_rad": 0.00998793613040781,
+          "observed_max_rad": 3.760655785196584,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_d": {
+          "urdf_lower_rad": -3.49,
+          "urdf_upper_rad": 3.49,
+          "observed_min_rad": -1.5699999999919834,
+          "observed_max_rad": 0.7611824220561688,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_c": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 3.22,
+          "observed_min_rad": 0.24497538682637238,
+          "observed_max_rad": 2.999999999982722,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_b": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 3.22,
+          "observed_min_rad": 8.903793742148189e-08,
+          "observed_max_rad": 0.007561940504315275,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        }
+      }
+    },
+    {
+      "trial": "integrated_trial48",
+      "trace": "integrated_trial48/manipulation/contacts/trace.jsonl",
+      "target_feedback_samples": 5873,
+      "sim_time_first_s": 42.043,
+      "sim_time_last_s": 145.9,
+      "nonmonotonic_or_duplicate_stamps": 0,
+      "missing_chain_joints": 0,
+      "phase_sample_counts": {
+        "initializing": 75,
+        "approach_started": 3559,
+        "visual_lock_acquired": 1263,
+        "closing": 15,
+        "contacts_confirmed": 2,
+        "payload_scene_added": 833,
+        "release_started": 4,
+        "released": 122
+      },
+      "joints": {
+        "bluerov2/alpha5_axis_e": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 6.1,
+          "observed_min_rad": 0.009989269834620014,
+          "observed_max_rad": 3.7581645154347085,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_d": {
+          "urdf_lower_rad": -3.49,
+          "urdf_upper_rad": 3.49,
+          "observed_min_rad": -1.5699999999919807,
+          "observed_max_rad": 0.7301360190662274,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_c": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 3.22,
+          "observed_min_rad": 0.2301095277587151,
+          "observed_max_rad": 2.999999999982843,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        },
+        "bluerov2/alpha5_axis_b": {
+          "urdf_lower_rad": 0.0,
+          "urdf_upper_rad": 3.22,
+          "observed_min_rad": 1.1461958695515448e-07,
+          "observed_max_rad": 0.009625978217646193,
+          "largest_lower_violation_rad": 0.0,
+          "largest_upper_violation_rad": 0.0
+        }
+      }
+    }
+  ]
+}

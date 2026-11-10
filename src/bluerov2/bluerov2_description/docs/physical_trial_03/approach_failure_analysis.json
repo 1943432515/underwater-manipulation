@@ -1,0 +1,27 @@
+{
+  "grasp_motion_start_wall": 1793825023.4981108,
+  "grasp_motion_end_wall": 1793825067.983858,
+  "truth_samples": 747,
+  "pregrasp_motion_start_wall": 1793824869.8308387,
+  "pregrasp_motion_end_wall": 1793825023.490848,
+  "pregrasp_max_target_displacement_m": 3.5016629986728276e-05,
+  "pregrasp_contact_message_count": 0,
+  "pregrasp_first_contact": null,
+  "pregrasp_collision_pairs": [],
+  "max_target_displacement_in_grasp_m": 6.303965090959096e-05,
+  "first_target_over_5mm": null,
+  "first_contact": null,
+  "contact_message_count_in_grasp": 0,
+  "jaw_ranges_in_grasp": {
+    "bluerov2/alpha5_rs1_130_joint": [
+      0.3507522265243766,
+      0.3508158197712271
+    ],
+    "bluerov2/alpha5_rs1_139_joint": [
+      0.34878124859289183,
+      0.34879561089623945
+    ]
+  },
+  "collision_pairs_in_grasp": [],
+  "note": "Wall-time windows match task log with passive received observations. Source stamps retained; no exact sensor synchronization or universal causal proof."
+}

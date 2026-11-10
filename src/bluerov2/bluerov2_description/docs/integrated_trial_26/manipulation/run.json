@@ -1,0 +1,31 @@
+{
+  "revision": "0ca1b53",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "parameters": {
+    "transport_mode": "physical_contact",
+    "ik_wrist_roll_seed": 0.0,
+    "pregrasp_distance": 0.13,
+    "physical_pregrasp_lateral_offset": -0.06,
+    "physical_release_ramp_seconds": 0.0,
+    "position_tolerance": 0.003,
+    "grasp_alignment_tolerance": "0.003",
+    "grasp_correction_gain": "0.75",
+    "jaw_open_angle": "0.42"
+  },
+  "status": "workflow_completed",
+  "phase": "done",
+  "ros_domain_id": "179",
+  "gz_partition": "physical_trim_trial26",
+  "mission_script_sha256": "1399aa7271c76a23da47e150e836c9dd3697d075f1520ee10b80595c295fc034",
+  "reset_exit_code": 0,
+  "mission_exit_code": 0,
+  "mission_wall_s": 347.0480644400013,
+  "observer_exit_code": 0,
+  "audit_exit_code": 0,
+  "source_observer_exit_code": 0,
+  "camera_observer_exit_code": 0
+}

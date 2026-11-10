@@ -1,0 +1,22 @@
+{
+  "README.md": "86ead2337261bfc730b63bf37689b4c0cd8f15fad77d09165e6b2cbd9e50c389",
+  "analysis.json": "39429e6efc987eb53162417cec1077ff6c25ed368b7d8910e26ffcd225044e82",
+  "analyze_physical_handoff.py": "d51054789259fdbd3818adfaad34569fe0937509188c63e6ddac579c273e3811",
+  "analyze_physical_roll_and_release.py": "deef396afca0e0fe67ea79ebcf29b5c4ec397a8ae0577dedd11c5659449d0628",
+  "approach.txt": "b1e596a77edd51aee6bbd62f5d580717f5c8ad52a2806ae875cadb5048c6c30d",
+  "contacts.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mission.txt": "087e6561305b779e42390ff2b5e255f2ed94997733a0199e910b0bda877a641a",
+  "observer.txt": "3b807b37f46c1740f6118dad49375191e760f6fd237784ce4c7af9dbe304b19e",
+  "raw_records.zip": "5ae15ea17be8305f2ccbfc86b5ded8610e7b2fb07f89a230142eef6f6cb7138a",
+  "record_physical_contacts_normals.py": "dcad994a819c35816803bd5f92ca8f385f86fa61e8c520a07c4ea0c1cc8af6e3",
+  "record_wrist_contact_motion.py": "c641e4de33b4436c8f4cf39b9d832b265b513ddf22e270eb08fdc4fee2d779ad",
+  "reset.txt": "6052003d767aaa16cc6a04bfeab6efd00ebcdac59847adc9719c67008db90e68",
+  "roll_and_release_analysis.json": "9b623e3423288fa4583c6fe608611757e54ba0289fef50f1dcfdc6e6310ca484",
+  "run.json": "0968a028324639e2fba3b71ef26a26e0cf28487b98fb6463af63a6f61c40babc",
+  "run_physical_trial11.py": "d4fad1ac4c0a281f1b23dc74af3364463ab0a3a2e9c2d8ff948bb09f710e61c0",
+  "scene_audit.json": "991e0b24fa0521e3254242d79ce45d9a40d2665bbbd6fc2e4663d4058bd4ed55",
+  "scene_audit.txt": "d6b95d555dbf08c310216653d4d1373e937b18da804644acc76c1300b5dcd659",
+  "service_logs.zip": "3ede6947ff3d5a259c43b7588158d845dd42b1bcf4d5eb0961dd9fd3e328aeb9",
+  "truth.json": "0b2aa63b623af955c55b974400864373794ad5564ba64e62bb1d24cb176c9922",
+  "wrist_contacts.jsonl": "485f849b6c08afa8d0b44eb4df3f911da00893b027244954a3e91946bb5c6e6a"
+}

@@ -1,0 +1,102 @@
+{
+  "grasp_motion_start_wall": 1793824327.7000163,
+  "grasp_motion_end_wall": 1793824368.4651968,
+  "truth_samples": 666,
+  "pregrasp_motion_start_wall": 1793824214.588976,
+  "pregrasp_motion_end_wall": 1793824327.692419,
+  "pregrasp_max_target_displacement_m": 0.1079042451782095,
+  "pregrasp_contact_message_count": 89,
+  "pregrasp_first_contact": {
+    "kind": "contacts",
+    "source_stamp_ns": 949005000000,
+    "contacts": [
+      {
+        "collision1": "carry_sphere_test::sphere::collision",
+        "collision2": "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_root_collision_collision",
+        "depths": [
+          3.977676765994434e-06
+        ],
+        "positions": [
+          [
+            1.5412015065148628,
+            0.03698447289152351,
+            -1.1573579087710353
+          ]
+        ],
+        "wrenches": [
+          {
+            "body1": "",
+            "force1": [
+              -0.011754582181611416,
+              0.047027183433201114,
+              0.03794181742249874
+            ],
+            "body2": "",
+            "force2": [
+              0.011754582181611416,
+              -0.047027183433201114,
+              -0.03794181742249874
+            ]
+          }
+        ]
+      }
+    ],
+    "joints": {
+      "bluerov2/alpha5_axis_e": 0.10192589434752415,
+      "bluerov2/alpha5_axis_d": -2.206825372816011,
+      "bluerov2/alpha5_axis_c": 2.227761489311717,
+      "bluerov2/alpha5_axis_b": 0.6256359139925226,
+      "bluerov2/alpha5_axis_a": 0.006862745098443452,
+      "bluerov2/alpha5_rs1_130_joint": 0.35184480073281016,
+      "bluerov2/alpha5_rs1_139_joint": 0.3478026220656174
+    },
+    "target_xyz": [
+      1.5399991685333998,
+      0.05000332649274308,
+      -1.1500045031729262
+    ],
+    "wall_unix_s": 1793824256.9690502,
+    "phase": "initializing"
+  },
+  "pregrasp_collision_pairs": [
+    [
+      "carry_sphere_test::sphere::collision",
+      "bluerov2::bluerov2/alpha5_rs1_139_link::bluerov2/alpha5_rs1_139_link_fixed_joint_lump__jaw_root_collision_collision"
+    ]
+  ],
+  "max_target_displacement_in_grasp_m": 0.17135496696741243,
+  "first_target_over_5mm": {
+    "kind": "target",
+    "source_stamp_ns": 972743000000,
+    "xyz": [
+      1.5201646700952365,
+      0.13206578850932424,
+      -1.0826814597606613
+    ],
+    "joints": {
+      "bluerov2/alpha5_axis_e": 0.24059673368786086,
+      "bluerov2/alpha5_axis_d": -3.1674807963092135,
+      "bluerov2/alpha5_axis_c": 1.062834422770583,
+      "bluerov2/alpha5_axis_b": 1.5694107366172612,
+      "bluerov2/alpha5_axis_a": 0.0068627450985993925,
+      "bluerov2/alpha5_rs1_130_joint": 0.35072784877882635,
+      "bluerov2/alpha5_rs1_139_joint": 0.3487974493301595
+    },
+    "wall_unix_s": 1793824327.7272568,
+    "phase": "initializing"
+  },
+  "first_contact": null,
+  "contact_message_count_in_grasp": 0,
+  "jaw_ranges_in_grasp": {
+    "bluerov2/alpha5_rs1_130_joint": [
+      0.3507276232644354,
+      0.3508096316440955
+    ],
+    "bluerov2/alpha5_rs1_139_joint": [
+      0.34879466012800336,
+      0.3487975215794727
+    ]
+  },
+  "collision_pairs_in_grasp": [],
+  "note": "Wall-time windows match task log with passive received observations. Source stamps retained; no exact sensor synchronization or universal causal proof."
+}

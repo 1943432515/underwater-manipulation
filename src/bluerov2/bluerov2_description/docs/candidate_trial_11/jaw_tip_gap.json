@@ -1,0 +1,132 @@
+{
+  "source": "/home/qx012/underwater_ws/src/reach_ros2/reach_description/description/alpha_5/standard_jaws/standard_jaws.urdf.xacro",
+  "note": "Signed gap between projected collision tip boxes in jaw-base y, not mesh aperture or full-path clearance. Negative means crossed/overlapping projections, not penetration depth.",
+  "angles": [
+    {
+      "jaw_joint_angle_rad": 0.0,
+      "signed_projected_tip_gap_m": -0.011199999999999998,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": -0.002149999999999999,
+          "center_z_in_jaw_base_m": 0.0869,
+          "min_y_m": -0.005649999999999999,
+          "max_y_m": 0.001350000000000001
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": 0.0020499999999999997,
+          "center_z_in_jaw_base_m": 0.0869,
+          "min_y_m": -0.0014500000000000003,
+          "max_y_m": 0.005549999999999999
+        }
+      ]
+    },
+    {
+      "jaw_joint_angle_rad": 0.08,
+      "signed_projected_tip_gap_m": 0.0009221720894053657,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.004299625401292584,
+          "center_z_in_jaw_base_m": 0.08805463085276545,
+          "min_y_m": 0.00041124595938755223,
+          "max_y_m": 0.008188004843197615
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.004399305571922845,
+          "center_z_in_jaw_base_m": 0.08804663938336854,
+          "min_y_m": -0.008287685013827876,
+          "max_y_m": -0.0005109261300178134
+        }
+      ]
+    },
+    {
+      "jaw_joint_angle_rad": 0.25,
+      "signed_projected_tip_gap_m": 0.027222489691989232,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.018191012497168955,
+          "center_z_in_jaw_base_m": 0.08877967361769391,
+          "min_y_m": 0.013562799224909083,
+          "max_y_m": 0.022819225769428825
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.01828790373934002,
+          "center_z_in_jaw_base_m": 0.08875493322176846,
+          "min_y_m": -0.022916117011599894,
+          "max_y_m": -0.01365969046708015
+        }
+      ]
+    },
+    {
+      "jaw_joint_angle_rad": 0.3,
+      "signed_projected_tip_gap_m": 0.03501283115810036,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.02227992749984022,
+          "center_z_in_jaw_base_m": 0.08854285077762113,
+          "min_y_m": 0.0174586487545939,
+          "max_y_m": 0.027101206245086537
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.02237546114875278,
+          "center_z_in_jaw_base_m": 0.08851329875695499,
+          "min_y_m": -0.027196739893999098,
+          "max_y_m": -0.017554182403506462
+        }
+      ]
+    },
+    {
+      "jaw_joint_angle_rad": 0.35,
+      "signed_projected_tip_gap_m": 0.04279314263615832,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.026351896214679874,
+          "center_z_in_jaw_base_m": 0.08810196332937903,
+          "min_y_m": 0.02134960268243679,
+          "max_y_m": 0.03135418974692296
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.02644583348596461,
+          "center_z_in_jaw_base_m": 0.08806767354863348,
+          "min_y_m": -0.03144812701820769,
+          "max_y_m": -0.02144353995372153
+        }
+      ]
+    },
+    {
+      "jaw_joint_angle_rad": 0.4,
+      "signed_projected_tip_gap_m": 0.05054397739937583,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.03039674084054112,
+          "center_z_in_jaw_base_m": 0.0874581132619785,
+          "min_y_m": 0.02522593564998777,
+          "max_y_m": 0.03556754603109447
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.03048884693994141,
+          "center_z_in_jaw_base_m": 0.08741917142774763,
+          "min_y_m": -0.03565965213049476,
+          "max_y_m": -0.025318041749388058
+        }
+      ]
+    }
+  ]
+}

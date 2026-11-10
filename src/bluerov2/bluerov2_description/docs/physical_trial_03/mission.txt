@@ -1,0 +1,8 @@
+[INFO] [1793824869.252249191] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793824869.260093956] [autonomous_pick_place]: Target in bluerov2/base_link: (0.555, 0.050, -0.068)
+[INFO] [1793824869.804556494] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793824869.830838604] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.476, 0.050, -0.057)
+[INFO] [1793825023.490848042] [autonomous_pick_place]: pregrasp complete; trajectory points=404
+[INFO] [1793825023.498110885] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.555, 0.050, -0.068)
+[INFO] [1793825067.983858123] [autonomous_pick_place]: grasp complete; trajectory points=139
+[ERROR] [1793825072.988491136] [autonomous_pick_place]: Pick-and-place mission stopped: No target image captured after the grasp motion arrived; refusing to attach

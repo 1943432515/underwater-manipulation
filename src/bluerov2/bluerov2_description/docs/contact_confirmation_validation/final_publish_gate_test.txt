@@ -1,0 +1,3 @@
+PASS: sustained exact-target bilateral contact; reject unilateral, wrong model, duplicates, future, stale, gaps and pre-command samples
+PASS: missing contact reopens jaws; expired contact blocks publishing attach; legacy path preserved
+PASS: contact expiring during subscriber discovery cannot authorize attach

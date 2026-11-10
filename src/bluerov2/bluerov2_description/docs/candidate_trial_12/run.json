@@ -1,0 +1,15 @@
+{
+  "revision": "ff14fdf",
+  "projection_model": "sphere_conic",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "jaw_open_argument": "omitted; exercise default 0.35 rad",
+  "status": "failed",
+  "phase": "mission",
+  "reset_exit_code": 0,
+  "mission_exit_code": 1,
+  "failure": "Mission failed; retain current state"
+}

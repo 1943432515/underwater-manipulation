@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "run": "integrated_trial31",
+      "configured_noise_stddev_normalized": 0.0,
+      "sampled_frames": 20,
+      "median_patch_spatial_stddev_bgr_8bit": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "run": "integrated_trial32",
+      "configured_noise_stddev_normalized": 0.03,
+      "sampled_frames": 20,
+      "median_patch_spatial_stddev_bgr_8bit": [
+        0.28098802188989447,
+        0.28098802188989447,
+        0.28098802188989447
+      ]
+    }
+  ],
+  "note": "Top-center flat background patch in the first 20 retained pre-approach images. Spatial variation is a check on image perturbation, not a calibration of the shader."
+}

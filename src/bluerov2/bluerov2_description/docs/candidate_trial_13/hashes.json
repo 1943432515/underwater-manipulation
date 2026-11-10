@@ -1,0 +1,17 @@
+{
+  "trace_summary.json": "b951ae377401ce246876a531e43ad277a6834c066f920742412577ed3eea0fc2",
+  "summary.json": "d356d0b429291367b06d6b7486d01bdc090564f0206cc2a09e64f97bd1905643",
+  "README.md": "3dcb8fc966e57306f67b4fc420d580012c4c2301115e1b0aa87227f3e8917ff2",
+  "analyze_approach.py": "ba4e01452821b36a10c346a1c4273c205028466a61c3c6226935d7c8ad67d89f",
+  "run.json": "349af17587d79934b71b75bb0be384462b3981c16527c39ce0b57cf3259c346c",
+  "approach_trace.jsonl": "cc39638a7336b4eff5b85603b641dc45dd629b2251183cb4cdf3e7481727c964",
+  "observer.txt": "e08a8f84782de7acbc050dd47e4953e84ce6b7f3238fd2916aec69cc001d909c",
+  "approach_images.zip": "d0d06469860d3b09363ba0472e8e02d731526cbd0eb1f6179928f3cfc08e7db5",
+  "scene_audit.json": "50a02aa7dce052ca0fecfe6d528b536bb6cc5fd939cc5fabdc5f2ab64ff70eb6",
+  "mission.txt": "cd4c3b0f46ee724558b5eb743ecb0de6587ed712d52aafbc80e0095c91b7b702",
+  "approach_analysis.json": "7e5a95bf1d9364c03ac871fba0c7f73be2ef3a0b23dbeafcb51f2ca10fee778b",
+  "scene_audit.txt": "3e1adff52574095f6ef2b21f49dcb04f792b1db5e43ac74140705678d7fc239b",
+  "reset.txt": "6052003d767aaa16cc6a04bfeab6efd00ebcdac59847adc9719c67008db90e68",
+  "trace.txt": "512568548c0bdab5f272dfe2083ee435cab0dbc5d792b7b64c10578e76319ea6",
+  "truth.json": "141c4e226bbbd7b3f3dd0012119625827838eb69f4162e0f74f7ca7ff0446b96"
+}

@@ -1,0 +1,11 @@
+{
+  "revision": "acfcd89",
+  "status": "failed",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "note": "Continuation of the retained grasp in trial 08. No reset or new grasp.",
+  "failure": "Bilateral target contact lost during physical transport"
+}

@@ -1,0 +1,103 @@
+{
+  "created_wall_unix_s": 1794247744.2328932,
+  "repo_head": "e9d8ea5d6f2f1041be80f6b57108a1e5e1a854ad",
+  "baseline_source": "integrated_trial_50 to integrated_trial_52 fixed-condition batch",
+  "baseline_condition": {
+    "target_world_xyz": [
+      1.54,
+      0.05,
+      -1.15
+    ],
+    "camera_tilt_rad": 0.147,
+    "camera_noise_stddev": 0.0,
+    "water_current_world_mps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "grasp_correction_gain": 0.75,
+    "jaw_open_angle_rad": 0.42
+  },
+  "planned_runs": [
+    {
+      "trial": 53,
+      "changed_factor": "target_world_xyz",
+      "ros_domain_id": 208,
+      "gazebo_partition": "physical_proxy_trial53",
+      "output_dir": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_variation_53",
+      "condition": {
+        "target_world_xyz": [
+          1.54,
+          0.1,
+          -1.15
+        ],
+        "camera_tilt_rad": 0.147,
+        "camera_noise_stddev": 0.0,
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42
+      }
+    },
+    {
+      "trial": 54,
+      "changed_factor": "camera_noise_stddev",
+      "ros_domain_id": 209,
+      "gazebo_partition": "physical_proxy_trial54",
+      "output_dir": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_variation_54",
+      "condition": {
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "camera_tilt_rad": 0.147,
+        "camera_noise_stddev": 0.12,
+        "water_current_world_mps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42
+      }
+    },
+    {
+      "trial": 55,
+      "changed_factor": "water_current_world_mps",
+      "ros_domain_id": 210,
+      "gazebo_partition": "physical_proxy_trial55",
+      "output_dir": "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_variation_55",
+      "condition": {
+        "target_world_xyz": [
+          1.54,
+          0.05,
+          -1.15
+        ],
+        "camera_tilt_rad": 0.147,
+        "camera_noise_stddev": 0.0,
+        "water_current_world_mps": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "grasp_correction_gain": 0.75,
+        "jaw_open_angle_rad": 0.42
+      }
+    }
+  ],
+  "source_file_sha256": {
+    "src/bluerov2/bluerov2_description/docs/trajectory_recording/run_integrated_with_trajectory_evidence.py": "03de713564f36724b943efc0997c081fe32169f84095e22f40574cd91dabd841",
+    "src/bluerov2/bluerov2_description/docs/trajectory_recording/run_physical_with_trajectory_evidence.py": "b2af7c0b03f680e449ea95abfac4a149e191b2374c712c9581c862d3bd364686",
+    "src/bluerov2/bluerov2_description/scripts/autonomous_pick_place.py": "1cc561efeca64da1e745b11754a026bd99f2932bb586a94a64e584bb67fa7d1b",
+    "src/bluerov2/bluerov2_description/scripts/reset_pick_place_trial.py": "6e192e31a2113176fb78d14450e9c6cde3971d85aa1abb418d6922f5d497647c",
+    "src/bluerov2/bluerov2_description/launch/world_launch.py": "619122778032f2c47db56b7d603c21cadd290b2a50963c5004e2f86416b0b333",
+    "src/bluerov2/bluerov2_description/launch/moveit_planning_launch.py": "c557391635d3c9a4b85623cf47ae96fe34788b598cfcdf16fdcdeb7fd6ee871d",
+    "src/bluerov2/bluerov2_description/urdf/bluerov2.xacro": "c2336f5f673a82e82ad0ba69d1a26ed4e9cd43c95206c18791444767d17d2e83",
+    "src/reach_ros2/reach_description/description/alpha_5/standard_jaws/alpha_5.config.xacro": "691a1b2c8649c18d0268f064f3795773944490f5d941da7323056d1384375d79"
+  },
+  "interpretation": "One run per varied condition; observe outcome, do not estimate condition-specific success rates."
+}

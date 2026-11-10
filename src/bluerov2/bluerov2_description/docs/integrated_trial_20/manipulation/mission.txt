@@ -1,0 +1,18 @@
+[INFO] [1793965496.463411637] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793965496.472998604] [autonomous_pick_place]: Target in bluerov2/base_link: (0.539, 0.100, -0.149)
+[INFO] [1793965496.718783256] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793965496.731431417] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.410, 0.040, -0.131)
+[INFO] [1793965709.474542356] [autonomous_pick_place]: pregrasp complete; trajectory points=692
+[INFO] [1793965710.357185967] [autonomous_pick_place]: Stationary target confirmed at pregrasp: visual difference=0.0026 m
+[INFO] [1793965710.365443504] [autonomous_pick_place]: Physical phase: visual_lock_acquired
+[INFO] [1793965710.382242782] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.534, 0.101, -0.164)
+[INFO] [1793965710.487816984] [autonomous_pick_place]: Approach time budget for grasp: plan=20.650s, remaining=44.827s, reserve=5.000s, fits=True
+[INFO] [1793965774.848493207] [autonomous_pick_place]: grasp complete; trajectory points=208
+[INFO] [1793965774.850290712] [autonomous_pick_place]: Predicted alignment from pregrasp visual lock: error=0.0142 m; contact confirmation still required
+[WARN] [1793965774.852774856] [autonomous_pick_place]: Grasp alignment error is 0.014 m; applying 0.75 position step (1/3)
+[INFO] [1793965774.865861754] [autonomous_pick_place]: Planning grasp_alignment_1: bluerov2/alpha5_contact_center -> (0.537, 0.102, -0.156)
+[INFO] [1793965774.885121959] [autonomous_pick_place]: Approach time budget for grasp_alignment_1: plan=1.860s, remaining=24.142s, reserve=1.000s, fits=True
+[INFO] [1793965778.614672660] [autonomous_pick_place]: grasp_alignment_1 complete; trajectory points=20
+[INFO] [1793965778.617230668] [autonomous_pick_place]: Predicted alignment from pregrasp visual lock: error=0.0038 m; contact confirmation still required
+[WARN] [1793965778.618770409] [autonomous_pick_place]: Grasp alignment error is 0.004 m; applying 0.75 position step (2/3)
+[ERROR] [1793965778.667305773] [autonomous_pick_place]: Pick-and-place mission stopped: Requested wrist roll is not a valid collision-free state

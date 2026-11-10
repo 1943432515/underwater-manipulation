@@ -1,0 +1,22 @@
+{
+  "source": "/bluerov2/target_pose_gt",
+  "frame": "world (from configured Gazebo model pose publisher; Pose has no header)",
+  "sample_count": 513,
+  "reception_span_wall_s": 1.2576756460002798,
+  "mean_xyz_m": [
+    1.527377883930273,
+    0.19935975434215392,
+    -1.2017946935503947
+  ],
+  "first_to_last_distance_m": 0.0004959231226994085,
+  "axis_range_m": [
+    0.00012479065105552856,
+    0.0004798572715344618,
+    1.0199803555543951e-05
+  ],
+  "attached_object_ids": [],
+  "world_object_ids": [
+    "carry_sphere_test"
+  ],
+  "note": "Post-release observation only; no task success or placement tolerance is inferred."
+}

@@ -1,0 +1,9 @@
+{
+  "ROS_DOMAIN_ID": 168,
+  "GZ_PARTITION": "candidate_clean_repro",
+  "source_revision": "5c8d32a",
+  "world_command": "ros2 launch bluerov2_description stable_underwater_launch.py gui:=false use_vision_target:=true vision_projection_model:=sphere_conic vision_sphere_radius_margin_px:=0.5 vision_sphere_projection_scale:=1.0",
+  "moveit_command": "ros2 launch bluerov2_description moveit_planning_launch.py",
+  "diagnostic_command": "ros2 launch bluerov2_description perception_truth_bridge.launch.py",
+  "note": "New independent world, old domain 167 world remained running; no manual detector replacement. Config dump uses no-daemon after stale CLI discovery. ros2 control verb unavailable; queried list_controllers service instead."
+}

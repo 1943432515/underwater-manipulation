@@ -1,0 +1,14 @@
+{
+  "bluerov2/alpha5_rs1_130_joint": {
+    "joint_feedback": 0.42082996672704925,
+    "moveit_current_state": 0.42083103888907486
+  },
+  "bluerov2/alpha5_rs1_139_joint": {
+    "joint_feedback": 0.4183076623704239,
+    "moveit_current_state": 0.41830704288884074
+  },
+  "bluerov2/alpha5_axis_a": {
+    "joint_feedback": 0.008235294118385639,
+    "moveit_current_state": 0.008235294118385245
+  }
+}

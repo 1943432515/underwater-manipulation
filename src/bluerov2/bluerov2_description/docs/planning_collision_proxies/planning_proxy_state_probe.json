@@ -1,0 +1,2246 @@
+{
+  "scope": "detached-object arm-group state validity on sampled feedback; no continuous-path or payload collision proof",
+  "sampling": "first row per phase plus every 50th target feedback row",
+  "source_target_counts": {
+    "46": 4282,
+    "47": 4555,
+    "48": 5873
+  },
+  "queries": 317,
+  "invalid": [],
+  "per_trial": {
+    "46": {
+      "queries": 93,
+      "invalid": 0
+    },
+    "47": {
+      "queries": 99,
+      "invalid": 0
+    },
+    "48": {
+      "queries": 125,
+      "invalid": 0
+    }
+  },
+  "results": [
+    {
+      "trial": 46,
+      "sim_stamp_ns": 42252000000,
+      "phase": "initializing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 43429000000,
+      "phase": "initializing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 44651000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 45882000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 47082000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 48330000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 49573000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 50722000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 51962000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 53212000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 54451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 55678000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 56936000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 58187000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 59433000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 60682000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 61933000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 63182000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 64424000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 65631000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 66851000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 68104000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 69354000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 70622000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 71851000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 73134000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 74381000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 75701000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 76962000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 78214000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 79451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 80703000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 81966000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 83211000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 84451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 85703000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 86957000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 88215000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 89451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 90698000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 91935000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 93183000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 94437000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 95678000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 96937000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 98184000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 99407000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 100651000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 101906000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 103165000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 104407000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 105651000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 106908000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 108156000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 109401000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 110591000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 111835000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 112997000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 114051000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 115277000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 116501000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 117648000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 118773000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 119900000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 121051000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 122278000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 123451000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 124640000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 125880000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 127078000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 128301000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 129558000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 130804000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 132027000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 133251000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 134426000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 135602000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 136782000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 137923000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 139112000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 140280000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 141401000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 142578000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 143731000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 144927000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 146179000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 43851000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 106206000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 128415000000,
+      "phase": "closing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 128732000000,
+      "phase": "contacts_confirmed",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 128753000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 144051000000,
+      "phase": "release_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 46,
+      "sim_stamp_ns": 144126000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 46672000000,
+      "phase": "initializing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 47701000000,
+      "phase": "initializing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 48771000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 49851000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 50879000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 51999000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 53126000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 54251000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 55401000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 56526000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 57651000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 58851000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 60045000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 61151000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 62327000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 63433000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 64555000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 65781000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 66942000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 68079000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 69248000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 70401000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 71601000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 72750000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 73875000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 75006000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 76233000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 77370000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 78503000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 79700000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 80827000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 81973000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 83174000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 84328000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 85478000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 86651000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 87765000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 88930000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 90134000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 91251000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 92443000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 93625000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 94727000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 95877000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 97043000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 98201000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 99380000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 100552000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 101651000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 102824000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 103921000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 105045000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 106233000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 107415000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 108520000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 109700000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 110877000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 112043000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 113245000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 114415000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 115499000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 116651000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 117839000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 118947000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 120101000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 121243000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 122370000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 123504000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 124649000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 125779000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 126875000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 128034000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 129122000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 130280000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 131417000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 132501000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 133640000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 134748000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 135851000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 136977000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 138101000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 139197000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 140301000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 141413000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 142524000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 143631000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 144725000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 145745000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 146847000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 147948000000,
+      "phase": "release_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 149127000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 150301000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 48101000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 110524000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 131597000000,
+      "phase": "closing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 131874000000,
+      "phase": "contacts_confirmed",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 131933000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 147927000000,
+      "phase": "release_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 47,
+      "sim_stamp_ns": 147971000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 42043000000,
+      "phase": "initializing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 43037000000,
+      "phase": "initializing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 43917000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 45006000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 46100000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 47149000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 48226000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 49118000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 50039000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 50839000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 51760000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 52671000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 53531000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 54206000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 54845000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 55639000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 56638000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 57589000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 58538000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 59494000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 60494000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 61473000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 62474000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 63471000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 64435000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 65439000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 66440000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 67451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 68451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 69439000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 70426000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 71451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 72451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 73451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 74451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 75451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 76421000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 77432000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 78430000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 79290000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 80197000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 80800000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 81401000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 82051000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 82786000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 83552000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 84284000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 85022000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 85774000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 86451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 87187000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 87952000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 88756000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 89570000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 90400000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 91228000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 92026000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 92846000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 93642000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 94451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 95251000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 96051000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 96872000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 97702000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 98472000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 99325000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 100167000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 100996000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 101839000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 102670000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 103451000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 104272000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 105089000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 105978000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 106891000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 107802000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 108670000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 109522000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 110381000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 111232000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 112156000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 113096000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 113948000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 114831000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 115766000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 116651000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 117538000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 118317000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 119088000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 119944000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 120843000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 121751000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 122673000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 123550000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 124531000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 125495000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 126329000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 127193000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 128097000000,
+      "phase": "closing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 129072000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 130004000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 130917000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 131846000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 132734000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 133626000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 134531000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 135391000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 136273000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 137071000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 137951000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 138851000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 139753000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 140716000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 141649000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 142578000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 143451000000,
+      "phase": "release_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 144382000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 145451000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 43496000000,
+      "phase": "approach_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 105708000000,
+      "phase": "visual_lock_acquired",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 128030000000,
+      "phase": "closing",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 128334000000,
+      "phase": "contacts_confirmed",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 128375000000,
+      "phase": "payload_scene_added",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 143412000000,
+      "phase": "release_started",
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "trial": 48,
+      "sim_stamp_ns": 143474000000,
+      "phase": "released",
+      "valid": true,
+      "contacts": []
+    }
+  ]
+}

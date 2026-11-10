@@ -1,0 +1,40 @@
+[INFO] [1793988052.122300652] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793988052.143015228] [autonomous_pick_place]: Initialized physical approach scene from current camera observation
+[INFO] [1793988052.145546292] [autonomous_pick_place]: Target in bluerov2/base_link: (0.539, 0.050, -0.149)
+[INFO] [1793988052.349369835] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793988052.383057623] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.411, -0.010, -0.131)
+[INFO] [1793988220.041098282] [autonomous_pick_place]: pregrasp complete; trajectory points=623
+[INFO] [1793988220.284769450] [autonomous_pick_place]: Stationary target confirmed at pregrasp: visual difference=0.0006 m
+[INFO] [1793988220.292718253] [autonomous_pick_place]: Physical phase: visual_lock_acquired
+[INFO] [1793988220.302035829] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.535, 0.050, -0.165)
+[INFO] [1793988220.400245587] [autonomous_pick_place]: Approach time budget for grasp: plan=38.692s, remaining=44.918s, reserve=5.000s, fits=True
+[INFO] [1793988329.592315030] [autonomous_pick_place]: grasp complete; trajectory points=388
+[INFO] [1793988329.595555901] [autonomous_pick_place]: Predicted alignment from pregrasp visual lock: error=0.0103 m; contact confirmation still required
+[WARN] [1793988329.598419097] [autonomous_pick_place]: Grasp alignment error is 0.010 m; applying 0.75 position step (1/3)
+[INFO] [1793988329.609491125] [autonomous_pick_place]: Planning grasp_alignment_1: bluerov2/alpha5_contact_center -> (0.537, 0.050, -0.156)
+[INFO] [1793988329.620548924] [autonomous_pick_place]: Approach time budget for grasp_alignment_1: plan=1.718s, remaining=6.200s, reserve=1.000s, fits=True
+[INFO] [1793988332.296628447] [autonomous_pick_place]: grasp_alignment_1 complete; trajectory points=19
+[INFO] [1793988332.298460749] [autonomous_pick_place]: Predicted alignment from pregrasp visual lock: error=0.0022 m; contact confirmation still required
+[INFO] [1793988332.301936609] [autonomous_pick_place]: Physical phase: closing
+[INFO] [1793988333.248482174] [autonomous_pick_place]: Sustained target contact confirmed on both fingers
+[INFO] [1793988333.249880829] [autonomous_pick_place]: Physical phase: contacts_confirmed
+[INFO] [1793988333.276512471] [autonomous_pick_place]: Contact sphere center in bluerov2/alpha5_m1_link: (-0.00047631785551849326, -0.0001703769641610009, 0.1870727417873692), normal agreement=0.00036 m
+[INFO] [1793988333.291170715] [autonomous_pick_place]: Physical phase: payload_scene_added
+[INFO] [1793988333.297408084] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(-0.0004763178555184881, -0.00017037696416100098, 0.18707274178736924)
+[INFO] [1793988333.325152414] [autonomous_pick_place]: Placement IK center error=0.0000 m
+[INFO] [1793988333.327082625] [autonomous_pick_place]: Planning place: bluerov2/alpha5_m1_link -> (0.550, 0.200, -0.120)
+[INFO] [1793988374.659093925] [autonomous_pick_place]: place complete; trajectory points=138
+[INFO] [1793988374.671278460] [autonomous_pick_place]: Contact sphere center in bluerov2/alpha5_m1_link: (-0.004846536888206465, -0.00018095768981751803, 0.18264476865229373), normal agreement=0.00001 m
+[INFO] [1793988374.673044214] [autonomous_pick_place]: Payload offset change since previous motion=0.0062 m
+[INFO] [1793988375.192016718] [autonomous_pick_place]: Placing object center: link=bluerov2/alpha5_m1_link, offset=(-0.0048465368882064696, -0.00018095768981753803, 0.18264476865229376)
+[INFO] [1793988375.194526991] [autonomous_pick_place]: Correcting physical placement 1/3: error=0.0059 m, gain=0.5
+[INFO] [1793988375.226468886] [autonomous_pick_place]: Placement IK center error=0.0001 m
+[INFO] [1793988375.228439918] [autonomous_pick_place]: Planning place_contact_correction: bluerov2/alpha5_m1_link -> (0.550, 0.198, -0.122)
+[INFO] [1793988379.316449217] [autonomous_pick_place]: place_contact_correction complete; trajectory points=14
+[INFO] [1793988379.330054144] [autonomous_pick_place]: Contact sphere center in bluerov2/alpha5_m1_link: (-0.00393298074461268, -0.0001806989316004426, 0.18205224945734733), normal agreement=0.00001 m
+[INFO] [1793988379.331368051] [autonomous_pick_place]: Payload offset change since previous motion=0.0011 m
+[INFO] [1793988379.464882442] [autonomous_pick_place]: Executed placement center error=0.0030 m
+[INFO] [1793988379.466078970] [autonomous_pick_place]: Physical phase: transport_complete
+[INFO] [1793988379.468587762] [autonomous_pick_place]: Physical phase: release_started
+[INFO] [1793988379.576827938] [autonomous_pick_place]: Physical phase: released
+[INFO] [1793988379.579358647] [autonomous_pick_place]: Pick-and-place cycle completed

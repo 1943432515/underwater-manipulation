@@ -1,0 +1,86 @@
+{
+  "revision": "6f3e478",
+  "mission_script_sha256": "fad1b26e8b3373114a28d1a965808fae4a9179fdbf7068c9b86c3b4f76a64a52",
+  "parameters": {
+    "transport_mode": "physical_contact",
+    "ik_wrist_roll_seed": 0.0,
+    "pregrasp_distance": 0.13,
+    "physical_pregrasp_lateral_offset": -0.06,
+    "physical_release_ramp_seconds": 0.0,
+    "position_tolerance": 0.003,
+    "grasp_alignment_tolerance": "0.003"
+  },
+  "trials": [
+    {
+      "trial": "physical_trial15",
+      "target_world_xyz": [
+        1.54,
+        0.05,
+        -1.15
+      ],
+      "workflow_status": "workflow_completed",
+      "bilateral_grasp_confirmed": true,
+      "release_acknowledged": true,
+      "release_accuracy_pass": true,
+      "placement_max_error_mm": 3.6038063887808005,
+      "placement_error_at_two_seconds_mm": 3.6038063887808005,
+      "mission_wall_s": 274.05454984,
+      "logged_moveit_failure_codes": [],
+      "logged_ik_failures": 0,
+      "unexpected_target_contact_reported": false,
+      "camera_error_by_receipt_phase": {
+        "approach_started": {
+          "samples": 307,
+          "median_error_m": 0.0012495925551764876,
+          "max_error_m": 0.002877248892891585,
+          "within_3mm": 307
+        },
+        "visual_lock_acquired": {
+          "samples": 181,
+          "median_error_m": 0.0030956762871175852,
+          "max_error_m": 0.05378128873201743,
+          "within_3mm": 87
+        }
+      },
+      "terminal_error": null
+    },
+    {
+      "trial": "physical_trial16",
+      "target_world_xyz": [
+        1.54,
+        0.1,
+        -1.15
+      ],
+      "workflow_status": "failed",
+      "bilateral_grasp_confirmed": false,
+      "release_acknowledged": false,
+      "release_accuracy_pass": false,
+      "placement_max_error_mm": null,
+      "placement_error_at_two_seconds_mm": null,
+      "mission_wall_s": 313.7570441419999,
+      "logged_moveit_failure_codes": [],
+      "logged_ik_failures": 0,
+      "unexpected_target_contact_reported": false,
+      "camera_error_by_receipt_phase": {
+        "approach_started": {
+          "samples": 689,
+          "median_error_m": 0.0007147531891023724,
+          "max_error_m": 0.0025697565846715545,
+          "within_3mm": 689
+        },
+        "visual_lock_acquired": {
+          "samples": 387,
+          "median_error_m": 0.0016290691061596316,
+          "max_error_m": 1.6826022428897596,
+          "within_3mm": 232
+        }
+      },
+      "terminal_error": "Pregrasp visual lock exceeded its prediction horizon"
+    }
+  ],
+  "attempted": 2,
+  "grasp_confirmed": 1,
+  "workflow_completed": 1,
+  "release_accuracy_pass": 1,
+  "note": "Planning failures are observed MoveIt/IK log events, not OMPL internal attempts. The approach collision guard monitors robot-to-target contact only. The camera statistics reflect visible detections, with no inference about missing frames."
+}

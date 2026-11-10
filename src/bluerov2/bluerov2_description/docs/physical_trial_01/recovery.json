@@ -1,0 +1,13 @@
+{
+  "purpose": "Open jaws and restore scene ownership after failed first physical mission; no Gazebo attachment, detach or respawn command.",
+  "before_attached_scene_ids": [
+    "carry_sphere_test"
+  ],
+  "claim_ack": "payload_owned:1793824090973137525",
+  "release_ack": "perception_owned:1793824091163083142",
+  "after_attached_scene_ids": [],
+  "after_world_ids": [
+    "carry_sphere_test"
+  ],
+  "status": "recovered"
+}

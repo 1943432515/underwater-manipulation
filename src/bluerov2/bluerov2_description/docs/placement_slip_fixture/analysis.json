@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "observed_attachment_events": 0,
+  "fixtures": [
+    {
+      "fixture": 1,
+      "offset_source_trial": 13,
+      "contact_gate_confirmed": true,
+      "stationary_shift_mm": 0.015380308904824357,
+      "motion_shift_mm": 2.302041516388666,
+      "bilateral_motion_samples": 3598,
+      "bilateral_motion_span_sim_s": 4.849,
+      "bilateral_motion_max_gap_sim_s": 0.014
+    },
+    {
+      "fixture": 2,
+      "offset_source_trial": 14,
+      "contact_gate_confirmed": true,
+      "stationary_shift_mm": 0.01637802867412939,
+      "motion_shift_mm": 0.8931220592630179,
+      "bilateral_motion_samples": 3578,
+      "bilateral_motion_span_sim_s": 4.851,
+      "bilateral_motion_max_gap_sim_s": 0.011
+    },
+    {
+      "fixture": 3,
+      "offset_source_trial": 14,
+      "contact_gate_confirmed": true,
+      "stationary_shift_mm": 0.016713080463771804,
+      "motion_shift_mm": 0.8941758566671009,
+      "bilateral_motion_samples": 3612,
+      "bilateral_motion_span_sim_s": 4.85,
+      "bilateral_motion_max_gap_sim_s": 0.019
+    },
+    {
+      "fixture": 4,
+      "offset_source_trial": 13,
+      "contact_gate_confirmed": true,
+      "stationary_shift_mm": 0.015888218866226395,
+      "motion_shift_mm": 2.319442555355402,
+      "bilateral_motion_samples": 3573,
+      "bilateral_motion_span_sim_s": 4.851,
+      "bilateral_motion_max_gap_sim_s": 0.025
+    }
+  ]
+}

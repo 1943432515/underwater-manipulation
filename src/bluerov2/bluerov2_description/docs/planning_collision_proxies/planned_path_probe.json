@@ -1,0 +1,83 @@
+{
+  "scope": "new joint-space plans between archived pregrasp/grasp feedback in detached-object standalone MoveIt scene; no Gazebo execution or world target",
+  "results": [
+    {
+      "trial": 46,
+      "error_code": 1,
+      "planning_time_s": 0.018050438,
+      "start_q": {
+        "bluerov2/alpha5_axis_e": 3.062996583875547,
+        "bluerov2/alpha5_axis_d": -0.5583456300609436,
+        "bluerov2/alpha5_axis_c": 0.2355777394347957,
+        "bluerov2/alpha5_axis_b": 0.007841854227261491
+      },
+      "goal_q": {
+        "bluerov2/alpha5_axis_e": 3.3242095608923474,
+        "bluerov2/alpha5_axis_d": 0.18056773579984478,
+        "bluerov2/alpha5_axis_c": 1.163773277714825,
+        "bluerov2/alpha5_axis_b": 0.0029487974339018367
+      },
+      "trajectory_points": 198,
+      "trajectory_joint_names": [
+        "bluerov2/alpha5_axis_e",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_b"
+      ],
+      "trajectory_duration_s": 19.658949753999998,
+      "invalid_waypoints": []
+    },
+    {
+      "trial": 47,
+      "error_code": 1,
+      "planning_time_s": 0.003510515,
+      "start_q": {
+        "bluerov2/alpha5_axis_e": 3.067875538879248,
+        "bluerov2/alpha5_axis_d": -0.565435204782362,
+        "bluerov2/alpha5_axis_c": 0.2449820896943151,
+        "bluerov2/alpha5_axis_b": 0.0027423639059957652
+      },
+      "goal_q": {
+        "bluerov2/alpha5_axis_e": 3.3258713286853387,
+        "bluerov2/alpha5_axis_d": 0.17333515684840842,
+        "bluerov2/alpha5_axis_c": 1.1613052596198763,
+        "bluerov2/alpha5_axis_b": 0.0024013689603952434
+      },
+      "trajectory_points": 196,
+      "trajectory_joint_names": [
+        "bluerov2/alpha5_axis_e",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_b"
+      ],
+      "trajectory_duration_s": 19.406848386,
+      "invalid_waypoints": []
+    },
+    {
+      "trial": 48,
+      "error_code": 1,
+      "planning_time_s": 0.013860085,
+      "start_q": {
+        "bluerov2/alpha5_axis_e": 3.072014527779563,
+        "bluerov2/alpha5_axis_d": -0.5610811958240172,
+        "bluerov2/alpha5_axis_c": 0.2301214628855774,
+        "bluerov2/alpha5_axis_b": 0.009625937465983956
+      },
+      "goal_q": {
+        "bluerov2/alpha5_axis_e": 3.325944722368729,
+        "bluerov2/alpha5_axis_d": 0.17930457337649616,
+        "bluerov2/alpha5_axis_c": 1.157973601902029,
+        "bluerov2/alpha5_axis_b": 0.0019781417791357287
+      },
+      "trajectory_points": 195,
+      "trajectory_joint_names": [
+        "bluerov2/alpha5_axis_e",
+        "bluerov2/alpha5_axis_d",
+        "bluerov2/alpha5_axis_c",
+        "bluerov2/alpha5_axis_b"
+      ],
+      "trajectory_duration_s": 19.371554182,
+      "invalid_waypoints": []
+    }
+  ]
+}

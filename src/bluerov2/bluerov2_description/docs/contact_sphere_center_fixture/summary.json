@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "fixtures": [
+    {
+      "center_in_m1": [
+        0,
+        0,
+        0.185
+      ],
+      "spawn_world_xyz": [
+        1.5249431239335987,
+        0.19241806963034463,
+        -1.2056189171718479
+      ],
+      "contact_messages_during_open": 0,
+      "contact_gate_confirmed": true,
+      "contact_pairs_during_close": 1196,
+      "joints_after_close": {
+        "bluerov2/alpha5_axis_e": 3.7452522407794637,
+        "bluerov2/alpha5_axis_d": 0.6968495498208656,
+        "bluerov2/alpha5_axis_c": 1.7780247226079744,
+        "bluerov2/alpha5_axis_b": 1.5716628682482827,
+        "bluerov2/alpha5_axis_a": 0.0015699125947582437,
+        "bluerov2/alpha5_rs1_130_joint": 0.2664031349435781,
+        "bluerov2/alpha5_rs1_139_joint": 0.26868620595179643
+      },
+      "target_after_close": [
+        1.5250383701055492,
+        0.19235741650070387,
+        -1.2056839509561301
+      ],
+      "target_after_reopen": [
+        1.5250935320034862,
+        0.1922980297406505,
+        -1.2057591215394887
+      ]
+    }
+  ],
+  "note": "Ground-truth TF fixture placement. No attach command, arm motion or visual grasp claim. Raw contacts recorded independently.",
+  "contact_pair_count": 1270,
+  "contact_message_count": 635
+}

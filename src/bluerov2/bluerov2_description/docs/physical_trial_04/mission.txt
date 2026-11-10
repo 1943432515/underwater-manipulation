@@ -1,0 +1,9 @@
+[INFO] [1793908818.707207968] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793908818.711353330] [autonomous_pick_place]: Target in bluerov2/base_link: (0.554, 0.050, -0.068)
+[INFO] [1793908818.860161247] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793908818.875879771] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.475, 0.050, -0.057)
+[INFO] [1793908957.694579270] [autonomous_pick_place]: pregrasp complete; trajectory points=683
+[INFO] [1793908958.089042550] [autonomous_pick_place]: Physical phase: visual_lock_acquired
+[INFO] [1793908958.095309164] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.555, 0.053, -0.073)
+[ERROR] [1793908975.706154863] [autonomous_pick_place]: Unexpected target contact during open-gripper approach
+[ERROR] [1793908975.751338543] [autonomous_pick_place]: Pick-and-place mission stopped: Unexpected target contact during open-gripper approach

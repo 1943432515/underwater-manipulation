@@ -1,0 +1,19 @@
+{
+  "mission_start_wall": 1793820344.5556943,
+  "grasp_start_wall": 1793820486.7804651,
+  "grasp_end_wall": 1793820508.976056,
+  "attached_received_wall": 1793820509.5455983,
+  "pre_attach_target_samples": 3122,
+  "max_pre_attach_target_displacement_m": 0.00014817010768397587,
+  "grasp_motion_samples": 419,
+  "max_grasp_motion_target_displacement_m": 0.00014716700291250717,
+  "left_grasp_motion_joint_range_rad": [
+    0.34932100036743874,
+    0.3495500185703445
+  ],
+  "right_grasp_motion_joint_range_rad": [
+    0.35110294875399173,
+    0.3511899529935655
+  ],
+  "note": "Log/trace received wall-time alignment; source and joint stamps retained in raw trace. No contact sensor or force proof."
+}

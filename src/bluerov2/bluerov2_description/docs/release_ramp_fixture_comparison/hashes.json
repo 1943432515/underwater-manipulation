@@ -1,0 +1,15 @@
+{
+  "01/analysis.json": "73cb520ec317dbaede6bc8f719b17cfb8127b43165924178c59f0aa137dcf67d",
+  "01/release_ramp_fixture01_console.txt": "c63865bbc8b02f3fc3891184a0437e2621523ecfccdabaf2e0afa05361d66e43",
+  "01/run_release_ramp_fixture01.py": "6ff9c558fc0f8af158cb71c31376f349f9d91f584db270c8dd5e62097f2df5be",
+  "01/summary.json": "22b4b3e8f8cd30b899cb0be8e40e7c3297b268ac540cd0a8d7fd976188ccf5f5",
+  "01/trace.zip": "e35ef554fea8f07888c708f57391cd52b7616f5a97dd21cc264017057cd7b2ce",
+  "02/analysis.json": "1f6c724bd2f8460e29068cb2623bab68a51c92275c3afdfee83fd49286b75346",
+  "02/release_ramp_fixture02_console.txt": "05c19afad855895668ca9f771e7e5008a41bddfaa035d80f91bcf9fafd606995",
+  "02/run_release_ramp_fixture02.py": "fcc7abe937364caf79dd1b862fd3725b4e7ff2525661fe76ef6b9fab8099b203",
+  "02/summary.json": "b3a18ce29151fdfce74b09b2e2f5bed3fcdb2f3acb6740e125d893b27e76bec5",
+  "02/trace.zip": "d101ac82155a6cf8db4b9b0b9d9dc438d214593c68b1198de4cb7670df22cd87",
+  "README.md": "97710727eebe049ac4e1a909168847875b49004db1315cee32592797220c292e",
+  "measure_contact_release.py": "06690800556003e56bac4839ed39cd73ae735df5141d8b8311280840f7401b05",
+  "prepare_release_ramp_fixture.py": "8b15ca00595fcda165a8e9edecafbf2a07580df0e053e43001bed5795e6ae11d"
+}

@@ -151,10 +151,19 @@
       <origin xyz="0 0 -0.022" rpy="0 0 0"/>
       <geometry>
         <mesh filename="package://bluerov2_description/meshes/ping360_sonar.dae"
-              scale="0.01 0.01 0.01"/>/>
+              scale="0.01 0.01 0.01"/>
       </geometry>
 
     </visual>
+    <xacro:if value="$(arg planning_collision_proxies)">
+      <!-- Mesh is 77 mm across and 83 mm tall after its 0.01 scale. -->
+      <collision>
+        <origin xyz="0 0 -0.022" rpy="0 0 0"/>
+        <geometry>
+          <cylinder length="0.09" radius="0.04"/>
+        </geometry>
+      </collision>
+    </xacro:if>
 </link>
 
 <joint name="sonar" type="fixed">
@@ -214,6 +223,13 @@
   <sensor name="camera" type="camera">
     <camera>
     <optical_frame_id>${ns}/camera_optical</optical_frame_id>
+    <xacro:if value="${float(camera_noise_stddev) > 0}">
+        <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>$(arg camera_noise_stddev)</stddev>
+        </noise>
+    </xacro:if>
     <horizontal_fov>1.047</horizontal_fov>
     <image>
         <width>640</width>

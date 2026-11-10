@@ -3,6 +3,8 @@ from simple_launch import SimpleLauncher, GazeboBridge
 sl = SimpleLauncher(use_sim_time = True)
 
 sl.declare_arg('namespace', default_value='bluerov2')
+sl.declare_arg('hull_cog_x', default_value=0.0)
+sl.declare_arg('camera_noise_stddev', default_value=0.0)
 sl.declare_arg('ground_truth',default_value=True)
 sl.declare_arg('sliders',default_value=False)
 sl.declare_arg('camera', True)
@@ -11,6 +13,9 @@ sl.declare_arg('spawn_test_target', default_value=True)
 sl.declare_arg('use_vision_target', default_value=False)
 sl.declare_arg('vision_depth_scale', default_value=0.99)
 sl.declare_arg('vision_diameter_switch_px', default_value=45.0)
+sl.declare_arg('vision_projection_model', default_value='legacy')
+sl.declare_arg('vision_sphere_radius_margin_px', default_value=0.5)
+sl.declare_arg('vision_sphere_projection_scale', default_value=1.0)
 
 # initial pose
 sl.declare_gazebo_axes(x=1., y=0., z=-1., roll=0.,pitch=0., yaw=0.)
@@ -25,7 +30,9 @@ def launch_setup():
     
     # robot state publisher
     sl.include('bluerov2_description', 'state_publisher_launch.py',
-               launch_arguments={'namespace': ns, 'use_sim_time': sl.sim_time})
+               launch_arguments={'namespace': ns, 'use_sim_time': sl.sim_time,
+                                 'hull_cog_x': sl.arg('hull_cog_x'),
+                                 'camera_noise_stddev': sl.arg('camera_noise_stddev')})
                
     with sl.group(ns=ns):
                     
@@ -147,6 +154,9 @@ def launch_setup():
                 parameters={
                     'depth_scale': sl.arg('vision_depth_scale'),
                     'diameter_switch_px': sl.arg('vision_diameter_switch_px'),
+                    'projection_model': sl.arg('vision_projection_model'),
+                    'sphere_radius_margin_px': sl.arg('vision_sphere_radius_margin_px'),
+                    'sphere_projection_scale': sl.arg('vision_sphere_projection_scale'),
                 },
                 output="screen",
             )

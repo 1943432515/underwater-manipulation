@@ -20,6 +20,15 @@
           </friction>
         </surface>
       </collision>
+      <!-- Read-only physical contact telemetry; does not attach the target. -->
+      <sensor name="target_contact" type="contact">
+        <contact>
+          <collision>collision</collision>
+          <topic>/carry_sphere_test/contacts</topic>
+        </contact>
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+      </sensor>
       <visual name="visual">
         <geometry><sphere><radius>0.015</radius></sphere></geometry>
         <material>

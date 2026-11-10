@@ -1,0 +1,21 @@
+{
+  "started_wall_unix_s": 1793821157.4108396,
+  "finished_wall_unix_s": 1793821370.5970988,
+  "counts": {
+    "target_samples": 3989,
+    "images": 371,
+    "grasp_events": 2
+  },
+  "first_target_xyz": [
+    1.54,
+    0.05,
+    -1.150069045423625
+  ],
+  "last_target_xyz": [
+    1.5267144178251273,
+    0.19921124170579776,
+    -1.2012672600913774
+  ],
+  "stop_requested": true,
+  "note": "Passive observations; no contact event sensor. Image/target source stamps and received joint stamps retained, not forced synchronous."
+}

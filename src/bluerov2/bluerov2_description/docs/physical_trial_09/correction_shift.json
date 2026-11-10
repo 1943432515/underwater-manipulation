@@ -1,0 +1,69 @@
+{
+  "events": {
+    "before_place": {
+      "wall_unix_s": 1793910841.5665958,
+      "source_stamp_ns": 1067481000000,
+      "xyz": [
+        1.5422172274528212,
+        0.04701878584674989,
+        -1.1511743071610072
+      ],
+      "joints": {
+        "bluerov2/alpha5_axis_e": 3.3016819076224446,
+        "bluerov2/alpha5_axis_d": 0.5964826361798256,
+        "bluerov2/alpha5_axis_c": 1.327510498830275,
+        "bluerov2/alpha5_axis_b": 1.5802936701697334,
+        "bluerov2/alpha5_axis_a": 0.0017485928788121322,
+        "bluerov2/alpha5_rs1_130_joint": 0.25310863147637885,
+        "bluerov2/alpha5_rs1_139_joint": 0.25516971706992786
+      }
+    },
+    "before_correction": {
+      "wall_unix_s": 1793910864.5536823,
+      "source_stamp_ns": 1077761000000,
+      "xyz": [
+        1.5201194494701702,
+        0.19217490700304574,
+        -1.2051079516743242
+      ],
+      "joints": {
+        "bluerov2/alpha5_axis_e": 3.751735458172759,
+        "bluerov2/alpha5_axis_d": 0.7032288780499665,
+        "bluerov2/alpha5_axis_c": 1.7744304394984824,
+        "bluerov2/alpha5_axis_b": 1.5720050380328208,
+        "bluerov2/alpha5_axis_a": 0.0015686274506285197,
+        "bluerov2/alpha5_rs1_130_joint": 0.25918662939643466,
+        "bluerov2/alpha5_rs1_139_joint": 0.26147421429809387
+      }
+    },
+    "after_correction": {
+      "wall_unix_s": 1793910870.9082563,
+      "source_stamp_ns": 1080763000000,
+      "xyz": [
+        1.5315129518625032,
+        0.20371504834535115,
+        -1.2059045358025373
+      ],
+      "joints": {
+        "bluerov2/alpha5_axis_e": 3.752295610288394,
+        "bluerov2/alpha5_axis_d": 0.7707553992042189,
+        "bluerov2/alpha5_axis_c": 1.8709875893168075,
+        "bluerov2/alpha5_axis_b": 1.5721937472527021,
+        "bluerov2/alpha5_axis_a": 0.0015686274506557572,
+        "bluerov2/alpha5_rs1_130_joint": 0.2589889601139489,
+        "bluerov2/alpha5_rs1_139_joint": 0.26129578417062593
+      }
+    }
+  },
+  "correction_world_target_displacement_m": 0.01623641910144619,
+  "correction_joint_delta_rad": {
+    "bluerov2/alpha5_axis_e": 0.0005601521156353151,
+    "bluerov2/alpha5_axis_d": 0.0675265211542524,
+    "bluerov2/alpha5_axis_c": 0.09655714981832508,
+    "bluerov2/alpha5_axis_b": 0.00018870921988134448,
+    "bluerov2/alpha5_axis_a": 2.723754381761534e-14,
+    "bluerov2/alpha5_rs1_130_joint": -0.00019766928248576843,
+    "bluerov2/alpha5_rs1_139_joint": -0.0001784301274679323
+  },
+  "note": "Nearest target recorder receipts to task log events. Joint values are last received, not timestamp-synchronized."
+}

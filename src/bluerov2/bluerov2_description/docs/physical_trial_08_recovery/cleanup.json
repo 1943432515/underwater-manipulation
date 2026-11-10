@@ -1,0 +1,7 @@
+{
+  "purpose": "Open jaws and restore scene ownership after failed correction resume; no Gazebo attachment, detach or respawn command.",
+  "before_attached_scene_ids": [
+    "carry_sphere_test"
+  ],
+  "claim_ack": "payload_owned:1793910601617744606"
+}

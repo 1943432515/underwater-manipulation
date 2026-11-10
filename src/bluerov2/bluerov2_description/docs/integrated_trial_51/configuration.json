@@ -1,0 +1,83 @@
+{
+  "commands": {
+    "world": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "world_launch.py",
+      "gui:=false",
+      "spawn_test_target:=true",
+      "hull_cog_x:=-0.0135",
+      "use_vision_target:=true",
+      "vision_projection_model:=sphere_conic"
+    ],
+    "moveit": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "moveit_planning_launch.py"
+    ],
+    "pose_hold": [
+      "ros2",
+      "run",
+      "bluerov2_description",
+      "pose_hold_publisher.py",
+      "--ros-args",
+      "-r",
+      "__ns:=/bluerov2",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    "pid": [
+      "ros2",
+      "run",
+      "auv_control",
+      "cascaded_pid",
+      "--ros-args",
+      "-r",
+      "__ns:=/bluerov2",
+      "--params-file",
+      "/home/qx012/bluerov2-clean.lBrvppQj/install/bluerov2_control/share/bluerov2_control/config/cascaded_pid.yaml",
+      "-p",
+      "use_hydro:=false"
+    ],
+    "contacts": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "contact_diagnostics.launch.py"
+    ],
+    "truth": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "perception_truth_bridge.launch.py"
+    ],
+    "vehicle_hold": [
+      "/usr/bin/python3",
+      "/home/qx012/underwater_ws_gitlab_snapshot/src/bluerov2/bluerov2_description/docs/integrated_trial_45/record_vehicle_hold.py",
+      "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_proxy_repeat_51"
+    ]
+  },
+  "ros_domain_id": "206",
+  "gazebo_partition": "physical_proxy_trial51",
+  "revision": "3db10a3192fd9f3d988c05b70d637aecf4cfff4d",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "camera_tilt_rad": 0.147,
+  "camera_noise_stddev": 0.0,
+  "water_current_world_mps": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "current_publisher_sha256": null,
+  "transit_verifier_sha256": "5d061d73f7d7c90f93394efce833c2c55c3b735c3ca163e9877e32ea251a8890",
+  "grasp_correction_gain": 0.75,
+  "jaw_open_angle_rad": 0.42,
+  "manipulation_dir": "manipulation",
+  "complete_moveit_trajectory_evidence": true
+}

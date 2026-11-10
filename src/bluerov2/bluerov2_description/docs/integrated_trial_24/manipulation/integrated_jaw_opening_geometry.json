@@ -1,0 +1,48 @@
+{
+  "source": "/home/qx012/underwater_ws/install/reach_description/share/reach_description/description/alpha_5/standard_jaws/standard_jaws.urdf.xacro",
+  "note": "Signed gap between projected collision tip boxes in jaw-base y, not mesh aperture or full-path clearance. Negative means crossed/overlapping projections, not penetration depth.",
+  "angles": [
+    {
+      "jaw_joint_angle_rad": 0.35,
+      "signed_projected_tip_gap_m": 0.04279314263615832,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.026351896214679874,
+          "center_z_in_jaw_base_m": 0.08810196332937903,
+          "min_y_m": 0.02134960268243679,
+          "max_y_m": 0.03135418974692296
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.02644583348596461,
+          "center_z_in_jaw_base_m": 0.08806767354863348,
+          "min_y_m": -0.03144812701820769,
+          "max_y_m": -0.02144353995372153
+        }
+      ]
+    },
+    {
+      "jaw_joint_angle_rad": 0.42,
+      "signed_projected_tip_gap_m": 0.05363171467775611,
+      "sphere_diameter_m": 0.03,
+      "fingers": [
+        {
+          "finger": "rs1_130",
+          "center_y_m": 0.03200481644825337,
+          "center_z_in_jaw_base_m": 0.08714408722148607,
+          "min_y_m": 0.02677020289186244,
+          "max_y_m": 0.0372394300046443
+        },
+        {
+          "finger": "rs1_139",
+          "center_y_m": -0.0320961253422846,
+          "center_z_in_jaw_base_m": 0.08710331117618011,
+          "min_y_m": -0.03733073889867553,
+          "max_y_m": -0.02686151178589367
+        }
+      ]
+    }
+  ]
+}

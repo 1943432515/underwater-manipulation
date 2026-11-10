@@ -1,0 +1,20 @@
+{
+  "README.md": "7ae1014edf416e5e811b711ce4bfd34d87f41a0b5ea67935fcdfe574ebd7337a",
+  "analysis.json": "d0934189c1016f13087a2fb209f06daaff9b1584b51c0baf335b04d601a5861a",
+  "analyze_physical_handoff.py": "d51054789259fdbd3818adfaad34569fe0937509188c63e6ddac579c273e3811",
+  "approach.txt": "57f7631a74dd5bc85863cb113ced8dea947c370e5e9b29a16d893cc3338c2606",
+  "audit_held_jaw_contact_location.py": "4448c81046ac21b96760e21aae29bc24a76c325c71ada6477eb65b596e535738",
+  "audit_physical_wrist_roll_path.py": "7a05691163c305e1f51d9e8f7186de694fed47139f5f199c929c7860ddf80167",
+  "contacts.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mission.txt": "52d07b31cfa4c8e066dd99a1f193cd1ca7647e3f778a71a692dcdbd5226afb2e",
+  "observer.txt": "6e8743c20c839cb42d7e7b074b5fb832e429acb54c2a61eb7f0199410bde77e5",
+  "pre_reset_held_jaw_contact_location.json": "16d234b7398cf444287f30becdb2a6568c4637878c1d8b6c4b448ede7c9684be",
+  "raw_records.zip": "3e8f229c9077f1d53b41c86d0290a95cdd14daf7484e3ce1cf864512a03f0273",
+  "record_physical_contacts_normals.py": "dcad994a819c35816803bd5f92ca8f385f86fa61e8c520a07c4ea0c1cc8af6e3",
+  "record_wrist_contact_motion.py": "c641e4de33b4436c8f4cf39b9d832b265b513ddf22e270eb08fdc4fee2d779ad",
+  "reset.txt": "6052003d767aaa16cc6a04bfeab6efd00ebcdac59847adc9719c67008db90e68",
+  "run.json": "e709e92995300d5900814a5e067073a50cd5b3d8c56cd1611f75d3e2e1df70ae",
+  "run_physical_trial10.py": "39c44c5a81f452a7098980087c5a99a5bb02b71c952670b3dfee23932f6573fc",
+  "service_logs.zip": "710dfd766c71257cdba8bf7a806bbc6766ed494791abce0902133adc0ecb0af3",
+  "wrist_contacts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

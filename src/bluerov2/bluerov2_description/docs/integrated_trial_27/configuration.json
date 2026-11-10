@@ -1,0 +1,74 @@
+{
+  "commands": {
+    "world": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "world_launch.py",
+      "gui:=false",
+      "spawn_test_target:=true",
+      "hull_cog_x:=-0.0135",
+      "use_vision_target:=true",
+      "vision_projection_model:=sphere_conic"
+    ],
+    "moveit": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "moveit_planning_launch.py"
+    ],
+    "pose_hold": [
+      "ros2",
+      "run",
+      "bluerov2_description",
+      "pose_hold_publisher.py",
+      "--ros-args",
+      "-r",
+      "__ns:=/bluerov2",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    "pid": [
+      "ros2",
+      "run",
+      "auv_control",
+      "cascaded_pid",
+      "--ros-args",
+      "-r",
+      "__ns:=/bluerov2",
+      "--params-file",
+      "/home/qx012/underwater_ws/install/bluerov2_control/share/bluerov2_control/config/cascaded_pid.yaml",
+      "-p",
+      "use_hydro:=false"
+    ],
+    "contacts": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "contact_diagnostics.launch.py"
+    ],
+    "truth": [
+      "ros2",
+      "launch",
+      "bluerov2_description",
+      "perception_truth_bridge.launch.py"
+    ],
+    "vehicle_hold": [
+      "/usr/bin/python3",
+      "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/record_vehicle_hold.py",
+      "/mnt/c/Users/A/Documents/ChatGPT/\u5927\u56db\u6bd5\u8bbe/output/integrated_trial27"
+    ]
+  },
+  "ros_domain_id": "180",
+  "gazebo_partition": "physical_trim_trial27",
+  "revision": "0ca1b53",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "camera_tilt_rad": 0.147,
+  "grasp_correction_gain": 0.75,
+  "jaw_open_angle_rad": 0.42,
+  "manipulation_dir": "manipulation"
+}

@@ -1,0 +1,10 @@
+[INFO] [1793955882.874712916] [autonomous_pick_place]: Inputs ready: target frame bluerov2/camera_optical transforms to bluerov2/base_link
+[INFO] [1793955885.100336055] [autonomous_pick_place]: Target in bluerov2/base_link: (0.555, 0.101, -0.072)
+[INFO] [1793955885.353647585] [autonomous_pick_place]: Physical phase: approach_started
+[INFO] [1793955885.421193673] [autonomous_pick_place]: Planning pregrasp: bluerov2/alpha5_contact_center -> (0.426, 0.041, -0.054)
+[INFO] [1793956041.120632119] [autonomous_pick_place]: pregrasp complete; trajectory points=687
+[INFO] [1793956041.469004945] [autonomous_pick_place]: Stationary target confirmed at pregrasp: visual difference=0.0011 m
+[INFO] [1793956041.472042181] [autonomous_pick_place]: Physical phase: visual_lock_acquired
+[INFO] [1793956041.481191784] [autonomous_pick_place]: Planning grasp: bluerov2/alpha5_contact_center -> (0.555, 0.101, -0.076)
+[INFO] [1793956173.551371884] [autonomous_pick_place]: grasp complete; trajectory points=490
+[ERROR] [1793956173.552892071] [autonomous_pick_place]: Pick-and-place mission stopped: Pregrasp visual lock exceeded its prediction horizon

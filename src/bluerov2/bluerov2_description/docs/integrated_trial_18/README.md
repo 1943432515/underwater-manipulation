@@ -1,0 +1,7 @@
+# Integrated trial 18
+
+This clean isolated Gazebo trial chained unloaded vehicle transit, arm and target reset, and camera-driven manipulation with the opt-in hull center of gravity at −13.5 mm. The target was `(1.54, 0.10, -1.15)` m and the camera tilt remained at its startup value. The intent was to compare with the successful trial 17 at the same world target on the original hull model.
+
+The commanded 0.10 m staging and return both held within 15 mm and 5 degrees for two simulated seconds. Attitude maxima were below 0.1 degree. The arm/target reset then failed its fresh nearby truth and vision check. The independent approach trace contains the target near the intended spawn, but the detector repeatedly reported it was not visible. Recorded camera frames were present. A representative late frame showed an empty field of view. No grasp or release was attempted.
+
+The model's 60 degree horizontal field of view and 640 × 400 image imply a vertical half-angle of about 19.8 degrees. With the nearly level trimmed vehicle, the sphere center at the worksite is about 22 degrees below the camera axis, estimated from the model's 0.17 m forward camera offset. The baseline vehicle's roughly 8.4 degree downward pitch previously kept the target visible. The next run commands the existing camera tilt to 0.147 rad, checks feedback, and repeats the same target. Trial 18 remains a failed integrated attempt.

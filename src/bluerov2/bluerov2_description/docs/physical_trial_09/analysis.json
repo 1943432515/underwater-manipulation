@@ -1,0 +1,27 @@
+{
+  "revision": "acfcd89",
+  "workflow_status": "failed",
+  "observed_phases": [
+    "visual_lock_acquired",
+    "closing",
+    "contacts_confirmed",
+    "payload_scene_added"
+  ],
+  "approach_truth_samples": 728,
+  "max_approach_target_displacement_m": 0.0001431544771535176,
+  "approach_contact_messages": 0,
+  "transport_contact_samples": 14783,
+  "transport_target_displacement_m": 0.1619633829511242,
+  "transport_bilateral_unique_stamps": 14783,
+  "transport_bilateral_span_sim_s": 14.88,
+  "transport_bilateral_max_gap_sim_s": 0.006,
+  "gazebo_attached_events": 0,
+  "contact_midpoint_replay": {
+    "samples": 14783,
+    "median_world_error_m": 0.004066460281691103,
+    "max_world_error_m": 0.004196250614957197,
+    "median_contact_span_m": 0.02885907874037473,
+    "note": "Diagnostic midpoint compared to latest received target truth. Contact and truth times are not synchronized."
+  },
+  "note": "Phase windows use recorder receipt ordering. These passive observations can miss messages and do not authorize task motion."
+}

@@ -1,0 +1,14 @@
+{
+  "approach_started": {
+    "samples": 307,
+    "median_error_m": 0.0012495925551764876,
+    "max_error_m": 0.002877248892891585,
+    "within_3mm": 307
+  },
+  "visual_lock_acquired": {
+    "samples": 181,
+    "median_error_m": 0.0030956762871175852,
+    "max_error_m": 0.05378128873201743,
+    "within_3mm": 87
+  }
+}

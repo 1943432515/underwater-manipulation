@@ -1,0 +1,7 @@
+{
+  "workflow_status": "failed",
+  "tolerance_m": 0.006,
+  "transport_bilateral_samples": 0,
+  "gazebo_attached_events_observed": 0,
+  "release_accuracy_pass": false
+}

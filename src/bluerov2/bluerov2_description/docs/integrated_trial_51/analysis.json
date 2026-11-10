@@ -1,0 +1,92 @@
+{
+  "integrated_pass": true,
+  "transit_pass": true,
+  "worksite_hold_pass": true,
+  "camera_and_lock_observed": true,
+  "current_delivery_pass": true,
+  "release_accuracy_pass": true,
+  "manipulation_status": "workflow_completed",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "hold": {
+    "samples": 1029,
+    "coverage_ok": true,
+    "max_position_error_m": 0.0005059009944513471,
+    "max_attitude_error_deg": 2.2637314990344763,
+    "max_sample_gap_sim_s": 0.11,
+    "observed_phases": [
+      "approach_started",
+      "closing",
+      "payload_scene_added",
+      "release_started",
+      "released",
+      "startup_or_transit",
+      "visual_lock_acquired"
+    ],
+    "phase_source": "vehicle phase subscription",
+    "phase_events_observed": [
+      "approach_started",
+      "closing",
+      "contacts_confirmed",
+      "payload_scene_added",
+      "release_started",
+      "released",
+      "transport_complete",
+      "visual_lock_acquired"
+    ]
+  },
+  "release": {
+    "workflow_status": "workflow_completed",
+    "tolerance_m": 0.006,
+    "transport_bilateral_samples": 15448,
+    "gazebo_attached_events_observed": 0,
+    "release_accuracy_pass": true,
+    "scene_ok": true,
+    "coverage_ok": true,
+    "samples": 817,
+    "max_sample_gap_s": 0.08881469100015238,
+    "error_at_two_seconds_m": 0.0017252983651827164,
+    "two_second_bracket_s": [
+      1.9997310680000737,
+      2.0013200309999775
+    ],
+    "first_sample": [
+      0.0010077450001517718,
+      0.0011060787450240302
+    ],
+    "last_sample": [
+      1.9997310680000737,
+      0.001725149748401154
+    ],
+    "max_error_m": 0.0017252983651827164
+  },
+  "camera": {
+    "samples": 849,
+    "discarded": 0,
+    "unprocessed_at_stop": 0,
+    "mean_error_m": 0.0011557821200042881,
+    "median_error_m": 0.0010768085695326826,
+    "max_error_m": 0.0027041294166304905,
+    "first_capture_sim_ns": 44450000000,
+    "last_capture_sim_ns": 129300000000,
+    "by_phase": {
+      "approach_started": {
+        "samples": 624,
+        "median_error_m": 0.0010416003773447199,
+        "max_error_m": 0.0027041294166304905,
+        "within_3mm": 624
+      },
+      "visual_lock_acquired": {
+        "samples": 225,
+        "median_error_m": 0.0012211168655001652,
+        "max_error_m": 0.0023702402146612207,
+        "within_3mm": 225
+      }
+    }
+  },
+  "current_delivery": null,
+  "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+}

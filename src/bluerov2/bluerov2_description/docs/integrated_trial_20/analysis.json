@@ -1,0 +1,57 @@
+{
+  "integrated_pass": false,
+  "transit_pass": true,
+  "worksite_hold_pass": false,
+  "camera_and_lock_observed": true,
+  "release_accuracy_pass": false,
+  "manipulation_status": "failed",
+  "target_world_xyz": [
+    1.54,
+    0.1,
+    -1.15
+  ],
+  "hold": {
+    "samples": 920,
+    "coverage_ok": false,
+    "max_position_error_m": 0.0003398335593503967,
+    "max_attitude_error_deg": 2.3313267042201566,
+    "max_sample_gap_sim_s": 0.106,
+    "observed_phases": [
+      "approach_started",
+      "startup_or_transit",
+      "visual_lock_acquired"
+    ]
+  },
+  "release": {
+    "workflow_status": "failed",
+    "tolerance_m": 0.006,
+    "transport_bilateral_samples": 0,
+    "gazebo_attached_events_observed": 0,
+    "release_accuracy_pass": false
+  },
+  "camera": {
+    "samples": 873,
+    "discarded": 0,
+    "unprocessed_at_stop": 0,
+    "mean_error_m": 0.0008779788689714426,
+    "median_error_m": 0.0007556936916228251,
+    "max_error_m": 0.0030078163936388576,
+    "first_capture_sim_ns": 42000000000,
+    "last_capture_sim_ns": 129250000000,
+    "by_phase": {
+      "approach_started": {
+        "samples": 695,
+        "median_error_m": 0.0007834073102676719,
+        "max_error_m": 0.0024217275499832896,
+        "within_3mm": 695
+      },
+      "visual_lock_acquired": {
+        "samples": 178,
+        "median_error_m": 0.0006540496158775938,
+        "max_error_m": 0.0030078163936388576,
+        "within_3mm": 177
+      }
+    }
+  },
+  "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+}

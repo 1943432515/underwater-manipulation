@@ -1,0 +1,18 @@
+{
+  "scripts/autonomous_pick_place.py": "a11f0610d1eafd0bfb318fb5fe1550bf66ec9302e15e074b62ee8517568c3f30",
+  "scripts/visual_target_detector.py": "d58909b183e7c618213e401e26d565bb37e76012bc312c47a62b9998e53dd807",
+  "scripts/sphere_projection.py": "ac2a82e81dd8cbfb6c85d7a928a1c53582c5780e07c3f880e911ff2ef3592cfd",
+  "scripts/grasp_manager.py": "65142a3420aa192e0bbe551020fe4670e830a138a84e12a01b3247db4df973c2",
+  "scripts/target_scene_object.py": "676f80f83bfc48d8ec0f0d2bc9144bf9b6ced242f044cad8502101444370d5c6",
+  "scripts/reset_pick_place_trial.py": "0595b8e64b42d08a47387ce7492222289394fd488ed856294b9243c7b627bee5",
+  "scripts/pose_hold_publisher.py": "b5bc608014909b2d834083d99d30f7c624237b76f8a48acbd1c6cc4ad76454fe",
+  "launch/moveit_planning_launch.py": "f872ab7ddfb2388c33f6043d937932a61308b634d3acd84eb1a396e70185400e",
+  "launch/upload_bluerov2_launch.py": "4f4c951be45df6f68fd928adb22eb0e559d638aca6aee3a8a8a5fbd4ba1cc05c",
+  "launch/perception_truth_bridge.launch.py": "1e29a7bcf1815f78ee8148b16d147e5078727ed4a914333261b19edcfb605e8e",
+  "launch/world_launch.py": "86d2b9a606ef7fa8108d9d1db2752d8a48cb926d691c3f26d188440a5fcb8446",
+  "launch/state_publisher_launch.py": "471fa64fc9b1a93b843db2ad62c7c0b9ef29adb44a6a81a844f059e4f9f99baf",
+  "launch/stable_underwater_launch.py": "008bfaaab69da6481042f6979d9e260ab2d76eb3af7ab40e9bf3f10d2e76de1c",
+  "urdf/bluerov2.xacro": "cd8badcde8ab25061f4cb3e3c3e75b263ba16c7bf83d4cfb5cb6fa17e3daa319",
+  "config/moveit/bluerov2.srdf": "6fe91878e26cbf6558ced6c710567f639294c49e26bf07ff1b84cc081f88615a",
+  "config/moveit/kinematics.yaml": "b5020fa69713f7b864a68a3f2e811e8ca43fde35de7875f86b7a40c3a24d7546"
+}

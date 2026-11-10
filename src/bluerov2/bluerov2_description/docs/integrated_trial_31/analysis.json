@@ -1,0 +1,81 @@
+{
+  "integrated_pass": true,
+  "transit_pass": true,
+  "worksite_hold_pass": true,
+  "camera_and_lock_observed": true,
+  "release_accuracy_pass": true,
+  "manipulation_status": "workflow_completed",
+  "target_world_xyz": [
+    1.54,
+    0.05,
+    -1.15
+  ],
+  "hold": {
+    "samples": 1021,
+    "coverage_ok": true,
+    "max_position_error_m": 0.00038712356754165626,
+    "max_attitude_error_deg": 2.261850625365817,
+    "max_sample_gap_sim_s": 0.109,
+    "observed_phases": [
+      "approach_started",
+      "closing",
+      "contacts_confirmed",
+      "payload_scene_added",
+      "release_started",
+      "released",
+      "startup_or_transit",
+      "visual_lock_acquired"
+    ],
+    "phase_source": "vehicle phase subscription"
+  },
+  "release": {
+    "workflow_status": "workflow_completed",
+    "tolerance_m": 0.006,
+    "transport_bilateral_samples": 14836,
+    "gazebo_attached_events_observed": 0,
+    "release_accuracy_pass": true,
+    "scene_ok": true,
+    "coverage_ok": true,
+    "samples": 620,
+    "max_sample_gap_s": 0.10590751899997031,
+    "error_at_two_seconds_m": 0.0005150919902418651,
+    "two_second_bracket_s": [
+      1.999047508999979,
+      2.0012342339999805
+    ],
+    "first_sample": [
+      0.0016263549999848692,
+      0.0007342344168852671
+    ],
+    "last_sample": [
+      1.999047508999979,
+      0.0005149305630261047
+    ],
+    "max_error_m": 0.0007342344168852671
+  },
+  "camera": {
+    "samples": 847,
+    "discarded": 0,
+    "unprocessed_at_stop": 0,
+    "mean_error_m": 0.0010988801805436935,
+    "median_error_m": 0.0010321093328668565,
+    "max_error_m": 0.0026818986798326475,
+    "first_capture_sim_ns": 48300000000,
+    "last_capture_sim_ns": 132950000000,
+    "by_phase": {
+      "approach_started": {
+        "samples": 625,
+        "median_error_m": 0.0010479019249370891,
+        "max_error_m": 0.0026818986798326475,
+        "within_3mm": 625
+      },
+      "visual_lock_acquired": {
+        "samples": 222,
+        "median_error_m": 0.0009756027548768495,
+        "max_error_m": 0.002429654178732493,
+        "within_3mm": 222
+      }
+    }
+  },
+  "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+}

@@ -1,0 +1,65 @@
+{
+  "fixtures": [
+    {
+      "fixture": 1,
+      "ramp_sim_s": 0.0,
+      "last_jaw_contact_sim_ns": 1872602000000,
+      "contact_after_ramp_start_sim_s": 0.004,
+      "open_or_ack_after_contact_sim_s": 0.013,
+      "status": "measured",
+      "world_drift_after_1_sim_s_m": 1.031690941409153e-05,
+      "world_delta_after_1_sim_s_m": [
+        3.815402274121027e-06,
+        5.022984059632751e-06,
+        -8.1640037041808e-06
+      ]
+    },
+    {
+      "fixture": 2,
+      "ramp_sim_s": 0.8,
+      "last_jaw_contact_sim_ns": 1878101000000,
+      "contact_after_ramp_start_sim_s": 0.585,
+      "open_or_ack_after_contact_sim_s": 0.25,
+      "status": "measured",
+      "world_drift_after_1_sim_s_m": 0.012956600155821483,
+      "world_delta_after_1_sim_s_m": [
+        -0.008328353741654748,
+        0.00735868328378253,
+        0.006660464839684854
+      ]
+    },
+    {
+      "fixture": 3,
+      "ramp_sim_s": 0.8,
+      "last_jaw_contact_sim_ns": 1883851000000,
+      "contact_after_ramp_start_sim_s": 0.6,
+      "open_or_ack_after_contact_sim_s": 0.229,
+      "status": "measured",
+      "world_drift_after_1_sim_s_m": 0.00027211904736567196,
+      "world_delta_after_1_sim_s_m": [
+        -0.0002563599859062293,
+        8.909083212826907e-05,
+        1.9777694406863944e-05
+      ]
+    },
+    {
+      "fixture": 4,
+      "ramp_sim_s": 0.0,
+      "last_jaw_contact_sim_ns": 1889101000000,
+      "contact_after_ramp_start_sim_s": 0.014,
+      "open_or_ack_after_contact_sim_s": 0.008,
+      "status": "measured",
+      "world_drift_after_1_sim_s_m": 2.8428284682147718e-05,
+      "world_delta_after_1_sim_s_m": [
+        -1.279792260966417e-05,
+        -1.0537643857305712e-05,
+        -2.3094124984135433e-05
+      ]
+    }
+  ],
+  "median_drift_by_ramp_m": {
+    "0.0": 1.9372597048119623e-05,
+    "0.8": 0.006614359601593577
+  },
+  "note": "Last received jaw contact is a proxy for separation. Truth is interpolated by source stamps, and 1 s is simulated time."
+}
