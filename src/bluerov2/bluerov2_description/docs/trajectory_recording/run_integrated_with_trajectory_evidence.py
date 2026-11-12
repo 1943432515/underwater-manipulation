@@ -29,7 +29,11 @@ parser.add_argument('--water-current-xyz', type=float, nargs=3, default=(0.0, 0.
 parser.add_argument('--grasp-correction-gain', type=float, default=.5)
 parser.add_argument('--jaw-open-angle', type=float, required=True)
 parser.add_argument('--package', type=Path, required=True, help='Source directory of bluerov2_description')
+parser.add_argument('--gui', action='store_true', help='Show the Gazebo window during the complete trial')
+parser.add_argument('--linger-seconds', type=float, default=0.0, help='Keep the GUI open after a successful trial')
 args = parser.parse_args()
+if not 0 <= args.linger_seconds <= 600 or not math.isfinite(args.linger_seconds):
+    parser.error('linger-seconds must be finite and between 0 and 600')
 if not 0 <= args.camera_noise_stddev <= 1:
     parser.error('Camera noise standard deviation must be between 0 and 1')
 if not 0 < args.grasp_correction_gain <= 1:
@@ -58,7 +62,7 @@ out = args.output_dir.resolve()
 out.mkdir(exist_ok=False)
 env = dict(os.environ, ROS_DOMAIN_ID=str(args.ros_domain_id), GZ_PARTITION=args.partition)
 commands = {
-    'world': ['ros2', 'launch', 'bluerov2_description', 'world_launch.py', 'gui:=false',
+    'world': ['ros2', 'launch', 'bluerov2_description', 'world_launch.py', 'gui:=true' if args.gui else 'gui:=false',
               'spawn_test_target:=false', 'hull_cog_x:=-0.0135'],
     'moveit': ['ros2', 'launch', 'bluerov2_description', 'moveit_planning_launch.py'],
     'pose_hold': ['ros2', 'run', 'bluerov2_description', 'pose_hold_publisher.py', '--ros-args',
@@ -215,4 +219,7 @@ with ExitStack() as stack:
         from assess_integrated_trial import assess
         assessment = assess(out)
         (out / 'analysis.json').write_text(json.dumps(assessment, indent=2) + '\n')
+        if args.gui and args.linger_seconds and result.returncode == 0 and assessment['integrated_pass']:
+            print(f'GUI_DEMO_COMPLETE_KEEPING_WINDOW_OPEN_FOR_{args.linger_seconds:g}_SECONDS', flush=True)
+            time.sleep(args.linger_seconds)
         raise SystemExit(result.returncode or (0 if assessment['integrated_pass'] else 1))
