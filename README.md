@@ -81,6 +81,8 @@ python3 "$tools/run_vehicle_trim_fixture.py" \
 
 复现相机噪声条件时，在相同目标和参数下额外加入 `--camera-noise-stddev 0.03`。用该试验目录中的图像和 `measure_camera_background_noise.py` 可比较接近前保留的原始画面。
 
+需要在 Gazebo 窗口观看完整取放时，可改用 `docs/trajectory_recording/run_integrated_with_trajectory_evidence.py` 并传入 `--gui --linger-seconds 120`；其余目标、相机、夹爪、ROS 域和分区参数沿用上例。运行器会在成功后保留窗口两分钟，并在退出时关闭自己启动的进程。GUI 会增加渲染负载，仍须查看本轮的 `analysis.json` 判断验收。
+
 查看输出目录中的 `analysis.json`。其中 `integrated_pass` 汇总车辆往返、作业期间保持、视觉锁定和释放验收。释放验收读取独立真值、夹爪双侧接触、Gazebo 附着事件和最终规划场景。每轮使用相同的控制参数，分别保存成功与失败记录。将各轮目录一起传给 `summarize_integrated_batch.py` 可比较不同目标坐标，脚本会按任务和复位代码哈希、参数及启动配置分组。
 
 - [第 28 轮通过记录](src/bluerov2/bluerov2_description/docs/integrated_trial_28/README.md) 的目标横坐标为 y = 0.05 m，释放后 2 秒的误差为 2.76 mm。
