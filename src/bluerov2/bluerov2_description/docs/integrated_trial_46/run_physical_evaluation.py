@@ -26,6 +26,10 @@ def run_trial(args):
         if not name or not separator or not value or name == 'transport_mode':
             raise ValueError(f'Invalid evaluation parameter override: {override}')
         parameters[name] = value
+    place_goal = json.loads(parameters.get('place_position', '[0.55, 0.20, -0.12]'))
+    if not isinstance(place_goal, list) or len(place_goal) != 3 or not all(
+            isinstance(value, (int, float)) and math.isfinite(value) for value in place_goal):
+        raise ValueError('place_position must be a finite three-vector')
     state = {'revision': args.revision, 'target_world_xyz': args.target_world_xyz,
              'parameters': parameters, 'status': 'running', 'phase': 'reset',
              'ros_domain_id': os.environ.get('ROS_DOMAIN_ID'), 'gz_partition': os.environ.get('GZ_PARTITION'),
@@ -59,7 +63,9 @@ def run_trial(args):
     with ExitStack() as stack:
         try:
             observers = (
-                ('observer', base / 'record_physical_truth_window.py', ['--output', str(out / 'truth.json'), '--timeout', '900']),
+                ('observer', base / 'record_physical_truth_window.py',
+                 ['--output', str(out / 'truth.json'), '--timeout', '900',
+                  '--goal-base', *(str(value) for value in place_goal)]),
                 ('contacts', base / 'record_physical_contacts_normals.py', ['--output-dir', str(out / 'contacts'), '--timeout', '900']),
                 ('approach', scripts / 'record_approach_trace.py', ['--output-dir', str(out / 'approach'), '--seconds', '900']),
                 ('release_source', base / 'record_release_source_truth.py', [str(out)]),
