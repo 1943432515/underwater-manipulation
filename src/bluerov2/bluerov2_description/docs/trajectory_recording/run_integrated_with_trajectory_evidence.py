@@ -30,6 +30,8 @@ parser.add_argument('--grasp-correction-gain', type=float, default=.5)
 parser.add_argument('--jaw-open-angle', type=float, required=True)
 parser.add_argument('--package', type=Path, required=True, help='Source directory of bluerov2_description')
 parser.add_argument('--gui', action='store_true', help='Show the Gazebo window during the complete trial')
+parser.add_argument('--visual-worksite', action='store_true',
+                    help='Move the ROV to a camera selected worksite before the pick-and-place cycle')
 parser.add_argument('--linger-seconds', type=float, default=0.0, help='Keep the GUI open after a successful trial')
 args = parser.parse_args()
 if not 0 <= args.linger_seconds <= 600 or not math.isfinite(args.linger_seconds):
@@ -94,6 +96,10 @@ if args.camera_noise_stddev:
                                                           if 'current' in commands else None),
                                                       'transit_verifier_sha256': hashlib.sha256(
                                                           (base / 'verify_vehicle_transit.py').read_bytes()).hexdigest(),
+                                                      'visual_worksite': args.visual_worksite,
+                                                      'visual_worksite_sha256': (hashlib.sha256(
+                                                          (base / 'target_relative_worksite.py').read_bytes()).hexdigest()
+                                                          if args.visual_worksite else None),
                                                       'grasp_correction_gain': args.grasp_correction_gain,
                                                       'jaw_open_angle_rad': args.jaw_open_angle,
                                                       'manipulation_dir': 'manipulation',
@@ -187,12 +193,30 @@ with ExitStack() as stack:
         if args.camera_tilt is not None:
             subprocess.run([sys.executable, str(base / 'set_camera_tilt.py'), '--angle', str(args.camera_tilt),
                             '--output', str(out / 'camera_tilt.json')], env=env, check=True)
+        visual_worksite = None
+        if args.visual_worksite:
+            with (out / 'visual_reset.log').open('w') as stream:
+                reset = subprocess.run([sys.executable, str(package / 'scripts/reset_pick_place_trial.py'),
+                                        '--ros-args', '-p', f'target_world_xyz:={args.target_world_xyz}'],
+                                       stdout=stream, stderr=subprocess.STDOUT, env=env)
+            if reset.returncode:
+                raise RuntimeError(f'Visual worksite target reset failed, see {out / "visual_reset.log"}')
+            with (out / 'visual_worksite.log').open('w') as stream:
+                selection = subprocess.run([sys.executable, str(base / 'target_relative_worksite.py'),
+                                            '--output', str(out / 'visual_worksite.json')],
+                                           stdout=stream, stderr=subprocess.STDOUT, env=env)
+            if selection.returncode:
+                raise RuntimeError(f'Visual worksite selection failed, see {out / "visual_worksite.log"}')
+            visual_worksite = json.loads((out / 'visual_worksite.json').read_text())
+            print('VISUAL_WORKSITE_OK', flush=True)
         command = [sys.executable, str(Path(__file__).resolve().parent / 'run_physical_with_trajectory_evidence.py'),
                    '--package', str(package),
                    '--output-dir', str(out / 'manipulation'), '--revision', args.revision,
                    '--target-world-xyz', *(str(v) for v in args.target_world_xyz),
                    '--parameter', 'grasp_alignment_tolerance:=0.003',
                    '--parameter', f'grasp_correction_gain:={args.grasp_correction_gain}']
+        if visual_worksite is not None:
+            command.extend(('--parameter', f'place_position:={visual_worksite["fixed_place_base_m"]}'))
         if args.jaw_open_angle is not None:
             command.extend(('--parameter', f'jaw_open_angle:={args.jaw_open_angle}'))
         result = subprocess.run(command, env=env)
