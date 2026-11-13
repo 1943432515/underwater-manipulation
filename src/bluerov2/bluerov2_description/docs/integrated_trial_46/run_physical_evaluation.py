@@ -68,7 +68,8 @@ def run_trial(args):
                   '--goal-base', *(str(value) for value in place_goal)]),
                 ('contacts', base / 'record_physical_contacts_normals.py', ['--output-dir', str(out / 'contacts'), '--timeout', '900']),
                 ('approach', scripts / 'record_approach_trace.py', ['--output-dir', str(out / 'approach'), '--seconds', '900']),
-                ('release_source', base / 'record_release_source_truth.py', [str(out)]),
+                ('release_source', base / 'record_release_source_truth.py',
+                 [str(out), '--goal-base', *(str(value) for value in place_goal)]),
                 ('camera', base / 'record_camera_world_accuracy.py', [str(out)]),
             )
             processes = {}

@@ -18,7 +18,10 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('trial', type=Path)
+parser.add_argument('--goal-base', type=float, nargs=3, default=[.55, .2, -.12])
 args = parser.parse_args()
+if not all(math.isfinite(value) for value in args.goal_base):
+    parser.error('Goal base coordinates must be finite')
 rclpy.init(args=[])
 node = rclpy.create_node('source_time_release_truth')
 node.set_parameters([Parameter('use_sim_time', value=True)])
@@ -80,7 +83,7 @@ try:
             p = msg.pose.position
             coords = [base.x,base.y,base.z]
             stream.write(json.dumps({'source_stamp_ns':stamp(msg),'target_world_m':[p.x,p.y,p.z],
-                                     'target_in_base_m':coords,'error_to_goal_m':math.dist(coords,[.55,.2,-.12]),
+                                     'target_in_base_m':coords,'error_to_goal_m':math.dist(coords,args.goal_base),
                                      'release_start_observed_sim_ns':started,'release_ack_observed_sim_ns':released})+'\n')
             stream.flush()
             last_ns = stamp(msg)
