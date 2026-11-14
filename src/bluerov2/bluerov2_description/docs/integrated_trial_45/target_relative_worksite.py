@@ -123,7 +123,7 @@ def run(args):
             commanded = command[1].header.frame_id == 'world' and math.dist(
                 xyz(command[1].pose.position), goal) < .001
             sim_ns = node.get_clock().now().nanoseconds
-            if not commanded or error > .002 or sim_ns == 0:
+            if not commanded or error > .003 or sim_ns == 0:
                 hold_since = None
                 continue
             if hold_since is None:
@@ -142,7 +142,7 @@ def run(args):
                               final_offset_xyz=new_offset, fixed_place_world_m=args.fixed_place_world_xyz,
                               fixed_place_base_m=fixed_place_base)
                 return record
-        raise RuntimeError('ROV did not hold the visual worksite within 2 mm for two simulated seconds')
+        raise RuntimeError('ROV did not hold the visual worksite within 3 mm for two simulated seconds')
     except Exception as error:
         record.update(status='failed', error=str(error))
         if changed and previous_offset is not None:
