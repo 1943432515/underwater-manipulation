@@ -84,8 +84,8 @@ class AutonomousPickPlace(Node):
         self.declare_parameter("ik_joint_tolerance", 0.01)
         self.declare_parameter("ik_wrist_roll_seed", -1.0)
         self.declare_parameter("action_timeout", 300.0)
-        self.declare_parameter("velocity_scaling", 0.10)
-        self.declare_parameter("acceleration_scaling", 0.10)
+        self.declare_parameter("velocity_scaling", 0.20)
+        self.declare_parameter("acceleration_scaling", 0.20)
         self.declare_parameter("trajectory_record_path", "")
 
         self.planning_frame = self.get_parameter("planning_frame").value
