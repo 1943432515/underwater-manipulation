@@ -1,0 +1,47 @@
+{
+  "method": "For each failed worksite trial, select vehicle_hold_trace rows whose goal_world_m is within 1 mm of visual_worksite.goal_world_m; calculate Euclidean vehicle-to-goal error from vehicle_world_m. The release record is copied from the existing frozen assessment.",
+  "worksite_failures": {
+    "x150_y08_r01": {
+      "goal_world_m": [
+        0.9602341435814677,
+        0.030482617824944228,
+        -0.999862115738328
+      ],
+      "matching_trace_samples": 245,
+      "minimum_position_error_m": 0.0045064450097540695,
+      "median_position_error_m": 0.005224581412126669,
+      "final_position_error_m": 0.0045064450097540695,
+      "final_error_xyz_m": [
+        -5.785369634980775e-05,
+        0.004500980766554891,
+        -0.0002141768308173697
+      ],
+      "final_sim_s": 70.001
+    },
+    "x150_y08_r02": {
+      "goal_world_m": [
+        0.961160485917778,
+        0.0307149841360395,
+        -1.0002584417439875
+      ],
+      "matching_trace_samples": 244,
+      "minimum_position_error_m": 0.004445290113430719,
+      "median_position_error_m": 0.005143714232899226,
+      "final_position_error_m": 0.004445290113430719,
+      "final_error_xyz_m": [
+        -6.075580643383205e-05,
+        0.004439197748007148,
+        -0.00022458022761973062
+      ],
+      "final_sim_s": 69.128
+    }
+  },
+  "release_coverage_failure": {
+    "name": "x150_y16_r02",
+    "marker_error_m": 0.0034794179774973993,
+    "release_error_at_two_seconds_m": 0.00048509465127391543,
+    "max_sample_gap_s": 0.16124521599886066,
+    "allowed_max_sample_gap_s": 0.15,
+    "coverage_ok": false
+  }
+}

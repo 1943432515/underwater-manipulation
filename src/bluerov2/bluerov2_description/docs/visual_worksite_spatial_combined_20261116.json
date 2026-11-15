@@ -1,0 +1,1318 @@
+{
+  "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+  "jobs": [
+    [
+      "x150_y08_r01",
+      [
+        1.5,
+        0.08,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x154_y08_r01",
+      [
+        1.54,
+        0.08,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x150_y16_r01",
+      [
+        1.5,
+        0.16,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x154_y16_r01",
+      [
+        1.54,
+        0.16,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x150_y08_r02",
+      [
+        1.5,
+        0.08,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x154_y08_r02",
+      [
+        1.54,
+        0.08,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x150_y16_r02",
+      [
+        1.5,
+        0.16,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ],
+    [
+      "x154_y16_r02",
+      [
+        1.54,
+        0.16,
+        -1.15
+      ],
+      0.12,
+      [
+        0.0,
+        0.1,
+        0.0
+      ]
+    ]
+  ],
+  "sites_world_m": [
+    [
+      "x150_y08",
+      [
+        1.5,
+        0.08,
+        -1.15
+      ]
+    ],
+    [
+      "x154_y08",
+      [
+        1.54,
+        0.08,
+        -1.15
+      ]
+    ],
+    [
+      "x150_y16",
+      [
+        1.5,
+        0.16,
+        -1.15
+      ]
+    ],
+    [
+      "x154_y16",
+      [
+        1.54,
+        0.16,
+        -1.15
+      ]
+    ]
+  ],
+  "design": "Two full trials at each of four grid corners, interleaved by repeat, under simultaneous camera noise 0.12 and world +Y current 0.1 m/s; no replacements",
+  "results": [
+    {
+      "name": "x150_y08_r01",
+      "target_world_m": [
+        1.5,
+        0.08,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 1,
+      "elapsed_wall_s": 225.2974042099995,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x150_y08_r01",
+      "worksite": {
+        "status": "failed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5002750907282467,
+          0.08039523942774811,
+          -1.1497437544054618
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          0.9602341435814677,
+          0.030482617824944228,
+          -0.999862115738328
+        ],
+        "requested_move_world_m": [
+          -0.03976627307200864,
+          0.030482645513717176,
+          0.00013883637650280445
+        ],
+        "requested_move_m": 0.050105562835796404,
+        "error": "ROV did not hold the visual worksite within 3 mm for two simulated seconds"
+      },
+      "passed": false,
+      "failure_stage": "visual_worksite"
+    },
+    {
+      "name": "x154_y08_r01",
+      "target_world_m": [
+        1.54,
+        0.08,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 0,
+      "elapsed_wall_s": 558.0071050829993,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x154_y08_r01",
+      "analysis": {
+        "integrated_pass": true,
+        "transit_pass": true,
+        "worksite_hold_pass": true,
+        "camera_and_lock_observed": true,
+        "current_delivery_pass": true,
+        "release_accuracy_pass": true,
+        "manipulation_status": "workflow_completed",
+        "fixed_world_marker_pass": true,
+        "fixed_world_marker_error_m": 0.0043478800910928105,
+        "target_world_xyz": [
+          1.54,
+          0.08,
+          -1.15
+        ],
+        "hold": {
+          "samples": 978,
+          "coverage_ok": true,
+          "max_position_error_m": 0.004775066198820995,
+          "max_attitude_error_deg": 2.2525197079299595,
+          "max_sample_gap_sim_s": 0.119,
+          "observed_phases": [
+            "approach_started",
+            "closing",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "startup_or_transit",
+            "visual_lock_acquired"
+          ],
+          "phase_source": "vehicle phase subscription",
+          "phase_events_observed": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "transport_complete",
+            "visual_lock_acquired"
+          ]
+        },
+        "release": {
+          "workflow_status": "workflow_completed",
+          "tolerance_m": 0.006,
+          "transport_bilateral_samples": 10992,
+          "gazebo_attached_events_observed": 0,
+          "release_accuracy_pass": true,
+          "scene_ok": true,
+          "coverage_ok": true,
+          "samples": 584,
+          "max_sample_gap_s": 0.09819771500042407,
+          "error_at_two_seconds_m": 0.0021185973709655684,
+          "two_second_bracket_s": [
+            1.9963115400005336,
+            2.0238261570011673
+          ],
+          "first_sample": [
+            0.004332739999881596,
+            0.0027502976242491568
+          ],
+          "last_sample": [
+            1.9963115400005336,
+            0.002118782929956202
+          ],
+          "max_error_m": 0.0027502976242491568
+        },
+        "camera": {
+          "samples": 812,
+          "discarded": 0,
+          "unprocessed_at_stop": 0,
+          "mean_error_m": 0.0010297110739242742,
+          "median_error_m": 0.0009556234671080923,
+          "max_error_m": 0.004474139218368962,
+          "first_capture_sim_ns": 64800000000,
+          "last_capture_sim_ns": 145900000000,
+          "by_phase": {
+            "approach_started": {
+              "samples": 619,
+              "median_error_m": 0.0009312127782138409,
+              "max_error_m": 0.004474139218368962,
+              "within_3mm": 616
+            },
+            "visual_lock_acquired": {
+              "samples": 193,
+              "median_error_m": 0.0009838033205890253,
+              "max_error_m": 0.002593913445129327,
+              "within_3mm": 193
+            }
+          }
+        },
+        "current_delivery": {
+          "requested_world_mps": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "connectivity_log_rows": 1011,
+          "min_ros_subscribers": 1,
+          "max_sample_gap_wall_s": 1.4605484008789062,
+          "last_sample_age_wall_s": 0.303896427154541,
+          "publisher_alive_at_mission_end": true,
+          "current_delivery_ok": true
+        },
+        "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+      },
+      "worksite": {
+        "status": "completed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.539593998166332,
+          0.08017188206665807,
+          -1.149482220181032
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          0.9995528852294041,
+          0.03026400456553526,
+          -0.9995995991031456
+        ],
+        "requested_move_world_m": [
+          -0.0004475314240722783,
+          0.03026403225430821,
+          0.00040135301168520154
+        ],
+        "requested_move_m": 0.030270001931042696,
+        "final_truth_world_m": [
+          0.9996443605507056,
+          0.031679134090191755,
+          -0.9999791368770669
+        ],
+        "final_error_m": 0.0014679946279856954,
+        "hold_sim_s": 2.0,
+        "final_offset_xyz": [
+          -0.0004475314240722783,
+          0.03026403225430821,
+          0.00040135301168520154
+        ],
+        "fixed_place_world_m": [
+          1.55,
+          0.2,
+          -1.12
+        ],
+        "fixed_place_base_m": [
+          0.5503203457717049,
+          0.1684213869592597,
+          -0.12004370255368935
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "x150_y16_r01",
+      "target_world_m": [
+        1.5,
+        0.16,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 0,
+      "elapsed_wall_s": 579.0276329950011,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x150_y16_r01",
+      "analysis": {
+        "integrated_pass": true,
+        "transit_pass": true,
+        "worksite_hold_pass": true,
+        "camera_and_lock_observed": true,
+        "current_delivery_pass": true,
+        "release_accuracy_pass": true,
+        "manipulation_status": "workflow_completed",
+        "fixed_world_marker_pass": true,
+        "fixed_world_marker_error_m": 0.004059025487840861,
+        "target_world_xyz": [
+          1.5,
+          0.16,
+          -1.15
+        ],
+        "hold": {
+          "samples": 972,
+          "coverage_ok": true,
+          "max_position_error_m": 0.004535037478009597,
+          "max_attitude_error_deg": 2.2557231529115227,
+          "max_sample_gap_sim_s": 0.103,
+          "observed_phases": [
+            "approach_started",
+            "closing",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "startup_or_transit",
+            "visual_lock_acquired"
+          ],
+          "phase_source": "vehicle phase subscription",
+          "phase_events_observed": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "transport_complete",
+            "visual_lock_acquired"
+          ]
+        },
+        "release": {
+          "workflow_status": "workflow_completed",
+          "tolerance_m": 0.006,
+          "transport_bilateral_samples": 10850,
+          "gazebo_attached_events_observed": 0,
+          "release_accuracy_pass": true,
+          "scene_ok": true,
+          "coverage_ok": true,
+          "samples": 537,
+          "max_sample_gap_s": 0.12935673900028632,
+          "error_at_two_seconds_m": 0.0007443777716963344,
+          "two_second_bracket_s": [
+            1.9995001099996443,
+            2.0031691050007794
+          ],
+          "first_sample": [
+            0.004616682999767363,
+            0.000810258727430468
+          ],
+          "last_sample": [
+            1.9995001099996443,
+            0.0007444946901780225
+          ],
+          "max_error_m": 0.000810258727430468
+        },
+        "camera": {
+          "samples": 795,
+          "discarded": 0,
+          "unprocessed_at_stop": 0,
+          "mean_error_m": 0.0010459135419141113,
+          "median_error_m": 0.0009637264497226621,
+          "max_error_m": 0.002792429524582314,
+          "first_capture_sim_ns": 68800000000,
+          "last_capture_sim_ns": 148200000000,
+          "by_phase": {
+            "approach_started": {
+              "samples": 618,
+              "median_error_m": 0.0009655480218013473,
+              "max_error_m": 0.002792429524582314,
+              "within_3mm": 618
+            },
+            "visual_lock_acquired": {
+              "samples": 177,
+              "median_error_m": 0.0009202193197179822,
+              "max_error_m": 0.0021800338190819907,
+              "within_3mm": 177
+            }
+          }
+        },
+        "current_delivery": {
+          "requested_world_mps": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "connectivity_log_rows": 1054,
+          "min_ros_subscribers": 1,
+          "max_sample_gap_wall_s": 1.486030101776123,
+          "last_sample_age_wall_s": 0.07276105880737305,
+          "publisher_alive_at_mission_end": true,
+          "current_delivery_ok": true
+        },
+        "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+      },
+      "worksite": {
+        "status": "completed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5006424833050256,
+          0.16047374526243463,
+          -1.1499567673209836
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          0.9606018263184486,
+          0.1105598364209117,
+          -1.0000745118480074
+        ],
+        "requested_move_world_m": [
+          -0.039398590335027794,
+          0.11055986410968464,
+          -7.355973317668685e-05
+        ],
+        "requested_move_m": 0.11737008938981697,
+        "final_truth_world_m": [
+          0.9619947755501076,
+          0.11271826209182255,
+          -1.000367619586413
+        ],
+        "final_error_m": 0.0025855407722833543,
+        "hold_sim_s": 2.0,
+        "final_offset_xyz": [
+          -0.039398590335027794,
+          0.11055986410968464,
+          -7.355973317668685e-05
+        ],
+        "fixed_place_world_m": [
+          1.55,
+          0.2,
+          -1.12
+        ],
+        "fixed_place_base_m": [
+          0.5879834122065847,
+          0.0873848480139714,
+          -0.11966290100923382
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "x154_y16_r01",
+      "target_world_m": [
+        1.54,
+        0.16,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 0,
+      "elapsed_wall_s": 627.8355409249998,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x154_y16_r01",
+      "analysis": {
+        "integrated_pass": true,
+        "transit_pass": true,
+        "worksite_hold_pass": true,
+        "camera_and_lock_observed": true,
+        "current_delivery_pass": true,
+        "release_accuracy_pass": true,
+        "manipulation_status": "workflow_completed",
+        "fixed_world_marker_pass": true,
+        "fixed_world_marker_error_m": 0.003451609201751979,
+        "target_world_xyz": [
+          1.54,
+          0.16,
+          -1.15
+        ],
+        "hold": {
+          "samples": 1110,
+          "coverage_ok": true,
+          "max_position_error_m": 0.00448797433913228,
+          "max_attitude_error_deg": 2.2443615968363932,
+          "max_sample_gap_sim_s": 0.102,
+          "observed_phases": [
+            "approach_started",
+            "closing",
+            "payload_scene_added",
+            "released",
+            "startup_or_transit",
+            "visual_lock_acquired"
+          ],
+          "phase_source": "vehicle phase subscription",
+          "phase_events_observed": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "transport_complete",
+            "visual_lock_acquired"
+          ]
+        },
+        "release": {
+          "workflow_status": "workflow_completed",
+          "tolerance_m": 0.006,
+          "transport_bilateral_samples": 6743,
+          "gazebo_attached_events_observed": 0,
+          "release_accuracy_pass": true,
+          "scene_ok": true,
+          "coverage_ok": true,
+          "samples": 583,
+          "max_sample_gap_s": 0.10178167300000496,
+          "error_at_two_seconds_m": 0.00250852131992256,
+          "two_second_bracket_s": [
+            1.984266163999564,
+            2.0031228190000547
+          ],
+          "first_sample": [
+            0.0008629599997220794,
+            0.0026347783886855615
+          ],
+          "last_sample": [
+            1.984266163999564,
+            0.0025085622724547283
+          ],
+          "max_error_m": 0.0026347783886855615
+        },
+        "camera": {
+          "samples": 640,
+          "discarded": 0,
+          "unprocessed_at_stop": 0,
+          "mean_error_m": 0.00724514484406892,
+          "median_error_m": 0.006981215355117911,
+          "max_error_m": 0.015989901828854472,
+          "first_capture_sim_ns": 67500000000,
+          "last_capture_sim_ns": 146250000000,
+          "by_phase": {
+            "approach_started": {
+              "samples": 490,
+              "median_error_m": 0.007057975777028022,
+              "max_error_m": 0.015989901828854472,
+              "within_3mm": 0
+            },
+            "visual_lock_acquired": {
+              "samples": 150,
+              "median_error_m": 0.00658106784133915,
+              "max_error_m": 0.012305197179084121,
+              "within_3mm": 0
+            }
+          }
+        },
+        "current_delivery": {
+          "requested_world_mps": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "connectivity_log_rows": 1153,
+          "min_ros_subscribers": 1,
+          "max_sample_gap_wall_s": 1.454615831375122,
+          "last_sample_age_wall_s": 0.35550570487976074,
+          "publisher_alive_at_mission_end": true,
+          "current_delivery_ok": true
+        },
+        "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+      },
+      "worksite": {
+        "status": "completed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5468056676568605,
+          0.16098147783875802,
+          -1.1517613236089383
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          1.0067646747328207,
+          0.1110698805085405,
+          -1.0018795087895156
+        ],
+        "requested_move_world_m": [
+          0.006764258079344332,
+          0.11106990819731344,
+          -0.0018785566746848392
+        ],
+        "requested_move_m": 0.11129154805960609,
+        "final_truth_world_m": [
+          1.006523876174451,
+          0.11231088787243859,
+          -1.002090416115248
+        ],
+        "final_error_m": 0.0012816259684517118,
+        "hold_sim_s": 2.0,
+        "final_offset_xyz": [
+          0.006764258079344332,
+          0.11106990819731344,
+          -0.0018785566746848392
+        ],
+        "fixed_place_world_m": [
+          1.55,
+          0.2,
+          -1.12
+        ],
+        "fixed_place_base_m": [
+          0.5434505464803254,
+          0.08771244359207213,
+          -0.11801163055738706
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "x150_y08_r02",
+      "target_world_m": [
+        1.5,
+        0.08,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 1,
+      "elapsed_wall_s": 224.21889133600052,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x150_y08_r02",
+      "worksite": {
+        "status": "failed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5012009745294232,
+          0.0806305486178736,
+          -1.150140752516658
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          0.961160485917778,
+          0.0307149841360395,
+          -1.0002584417439875
+        ],
+        "requested_move_world_m": [
+          -0.03883993073569836,
+          0.030715011824812448,
+          -0.00025748962915672635
+        ],
+        "requested_move_m": 0.04951786013007163,
+        "error": "ROV did not hold the visual worksite within 3 mm for two simulated seconds"
+      },
+      "passed": false,
+      "failure_stage": "visual_worksite"
+    },
+    {
+      "name": "x154_y08_r02",
+      "target_world_m": [
+        1.54,
+        0.08,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 0,
+      "elapsed_wall_s": 557.6177737790003,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x154_y08_r02",
+      "analysis": {
+        "integrated_pass": true,
+        "transit_pass": true,
+        "worksite_hold_pass": true,
+        "camera_and_lock_observed": true,
+        "current_delivery_pass": true,
+        "release_accuracy_pass": true,
+        "manipulation_status": "workflow_completed",
+        "fixed_world_marker_pass": true,
+        "fixed_world_marker_error_m": 0.005899955668036765,
+        "target_world_xyz": [
+          1.54,
+          0.08,
+          -1.15
+        ],
+        "hold": {
+          "samples": 965,
+          "coverage_ok": true,
+          "max_position_error_m": 0.004670258779817026,
+          "max_attitude_error_deg": 2.25575090098646,
+          "max_sample_gap_sim_s": 0.103,
+          "observed_phases": [
+            "approach_started",
+            "closing",
+            "payload_scene_added",
+            "released",
+            "startup_or_transit",
+            "visual_lock_acquired"
+          ],
+          "phase_source": "vehicle phase subscription",
+          "phase_events_observed": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "transport_complete",
+            "visual_lock_acquired"
+          ]
+        },
+        "release": {
+          "workflow_status": "workflow_completed",
+          "tolerance_m": 0.006,
+          "transport_bilateral_samples": 10046,
+          "gazebo_attached_events_observed": 0,
+          "release_accuracy_pass": true,
+          "scene_ok": true,
+          "coverage_ok": true,
+          "samples": 584,
+          "max_sample_gap_s": 0.11097182599951338,
+          "error_at_two_seconds_m": 0.002303152995122009,
+          "two_second_bracket_s": [
+            1.9469554990009783,
+            2.0518835010007024
+          ],
+          "first_sample": [
+            0.0008299100009026006,
+            0.00249271898410132
+          ],
+          "last_sample": [
+            1.9469554990009783,
+            0.00230324282459689
+          ],
+          "max_error_m": 0.00249271898410132
+        },
+        "camera": {
+          "samples": 801,
+          "discarded": 0,
+          "unprocessed_at_stop": 0,
+          "mean_error_m": 0.0010351432438384736,
+          "median_error_m": 0.000918539949603187,
+          "max_error_m": 0.003087447107060437,
+          "first_capture_sim_ns": 64850000000,
+          "last_capture_sim_ns": 144950000000,
+          "by_phase": {
+            "approach_started": {
+              "samples": 620,
+              "median_error_m": 0.0009017302423134205,
+              "max_error_m": 0.003087447107060437,
+              "within_3mm": 619
+            },
+            "visual_lock_acquired": {
+              "samples": 181,
+              "median_error_m": 0.0009296967314046595,
+              "max_error_m": 0.002825505450071359,
+              "within_3mm": 181
+            }
+          }
+        },
+        "current_delivery": {
+          "requested_world_mps": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "connectivity_log_rows": 1016,
+          "min_ros_subscribers": 1,
+          "max_sample_gap_wall_s": 1.4758632183074951,
+          "last_sample_age_wall_s": 0.23142099380493164,
+          "publisher_alive_at_mission_end": true,
+          "current_delivery_ok": true
+        },
+        "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+      },
+      "worksite": {
+        "status": "completed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5421127883848589,
+          0.08071791030947444,
+          -1.1505144598059174
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          1.002067669317677,
+          0.030847043205127933,
+          -1.0006339541156373
+        ],
+        "requested_move_world_m": [
+          0.002067252664200714,
+          0.03084707089390088,
+          -0.0006330020008065151
+        ],
+        "requested_move_m": 0.030922742566661464,
+        "final_truth_world_m": [
+          1.0010462838213534,
+          0.03238526741545031,
+          -1.000466277139043
+        ],
+        "final_error_m": 0.0018540435868129189,
+        "hold_sim_s": 2.0,
+        "final_offset_xyz": [
+          0.002067252664200714,
+          0.03084707089390088,
+          -0.0006330020008065151
+        ],
+        "fixed_place_world_m": [
+          1.55,
+          0.2,
+          -1.12
+        ],
+        "fixed_place_base_m": [
+          0.5489105553174907,
+          0.1677261779903402,
+          -0.11957559727859679
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "x150_y16_r02",
+      "target_world_m": [
+        1.5,
+        0.16,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 1,
+      "elapsed_wall_s": 577.2243833700013,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x150_y16_r02",
+      "analysis": {
+        "integrated_pass": false,
+        "transit_pass": true,
+        "worksite_hold_pass": true,
+        "camera_and_lock_observed": true,
+        "current_delivery_pass": true,
+        "release_accuracy_pass": false,
+        "manipulation_status": "workflow_completed",
+        "fixed_world_marker_pass": true,
+        "fixed_world_marker_error_m": 0.0034794179774973993,
+        "target_world_xyz": [
+          1.5,
+          0.16,
+          -1.15
+        ],
+        "hold": {
+          "samples": 972,
+          "coverage_ok": true,
+          "max_position_error_m": 0.004600602547584184,
+          "max_attitude_error_deg": 2.256896077727369,
+          "max_sample_gap_sim_s": 0.103,
+          "observed_phases": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "released",
+            "startup_or_transit",
+            "visual_lock_acquired"
+          ],
+          "phase_source": "vehicle phase subscription",
+          "phase_events_observed": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "transport_complete",
+            "visual_lock_acquired"
+          ]
+        },
+        "release": {
+          "workflow_status": "workflow_completed",
+          "tolerance_m": 0.006,
+          "transport_bilateral_samples": 10596,
+          "gazebo_attached_events_observed": 0,
+          "release_accuracy_pass": false,
+          "scene_ok": true,
+          "coverage_ok": false,
+          "samples": 475,
+          "max_sample_gap_s": 0.16124521599886066,
+          "error_at_two_seconds_m": 0.00048509465127391543,
+          "two_second_bracket_s": [
+            1.9985015929996734,
+            2.0005206540008658
+          ],
+          "first_sample": [
+            0.006765602000086801,
+            0.00045713366331958055
+          ],
+          "last_sample": [
+            1.9985015929996734,
+            0.0004850152811085396
+          ],
+          "max_error_m": 0.00048509465127391543
+        },
+        "camera": {
+          "samples": 793,
+          "discarded": 0,
+          "unprocessed_at_stop": 0,
+          "mean_error_m": 0.001063922260037815,
+          "median_error_m": 0.0009247175593239825,
+          "max_error_m": 0.0033120109952118003,
+          "first_capture_sim_ns": 67900000000,
+          "last_capture_sim_ns": 147150000000,
+          "by_phase": {
+            "approach_started": {
+              "samples": 619,
+              "median_error_m": 0.0008836730228884375,
+              "max_error_m": 0.0033120109952118003,
+              "within_3mm": 617
+            },
+            "visual_lock_acquired": {
+              "samples": 174,
+              "median_error_m": 0.0009945754032976047,
+              "max_error_m": 0.002191132330892329,
+              "within_3mm": 174
+            }
+          }
+        },
+        "current_delivery": {
+          "requested_world_mps": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "connectivity_log_rows": 1052,
+          "min_ros_subscribers": 1,
+          "max_sample_gap_wall_s": 1.5625076293945312,
+          "last_sample_age_wall_s": 0.42828917503356934,
+          "publisher_alive_at_mission_end": true,
+          "current_delivery_ok": true
+        },
+        "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+      },
+      "worksite": {
+        "status": "completed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5012825418348386,
+          0.1608117348376212,
+          -1.1503100151447239
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          0.9612411281575662,
+          0.110902093527273,
+          -1.0004290649951948
+        ],
+        "requested_move_world_m": [
+          -0.03875928849591015,
+          0.11090212121604594,
+          -0.00042811288036403994
+        ],
+        "requested_move_m": 0.11748083339662718,
+        "final_truth_world_m": [
+          0.962628255626628,
+          0.11306704756091551,
+          -1.0007188828876146
+        ],
+        "final_error_m": 0.002587497438448466,
+        "hold_sim_s": 2.0,
+        "final_offset_xyz": [
+          -0.03875928849591015,
+          0.11090212121604594,
+          -0.00042811288036403994
+        ],
+        "fixed_place_world_m": [
+          1.55,
+          0.2,
+          -1.12
+        ],
+        "fixed_place_base_m": [
+          0.5873508614896104,
+          0.08702934064342976,
+          -0.11931226546419071
+        ]
+      },
+      "passed": false,
+      "failure_stage": "integrated_assessment"
+    },
+    {
+      "name": "x154_y16_r02",
+      "target_world_m": [
+        1.54,
+        0.16,
+        -1.15
+      ],
+      "revision": "a47992dbc75f407dd33d3fd7e482b01e09bd8828",
+      "camera_noise_stddev": 0.12,
+      "water_current_world_mps": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "exit_code": 0,
+      "elapsed_wall_s": 561.7658295000001,
+      "output_dir": "/home/qx012/visual_worksite_spatial_combined_20261115/x154_y16_r02",
+      "analysis": {
+        "integrated_pass": true,
+        "transit_pass": true,
+        "worksite_hold_pass": true,
+        "camera_and_lock_observed": true,
+        "current_delivery_pass": true,
+        "release_accuracy_pass": true,
+        "manipulation_status": "workflow_completed",
+        "fixed_world_marker_pass": true,
+        "fixed_world_marker_error_m": 0.0029213168910245365,
+        "target_world_xyz": [
+          1.54,
+          0.16,
+          -1.15
+        ],
+        "hold": {
+          "samples": 924,
+          "coverage_ok": true,
+          "max_position_error_m": 0.004381180701027102,
+          "max_attitude_error_deg": 2.2487079397293637,
+          "max_sample_gap_sim_s": 0.105,
+          "observed_phases": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "startup_or_transit",
+            "visual_lock_acquired"
+          ],
+          "phase_source": "vehicle phase subscription",
+          "phase_events_observed": [
+            "approach_started",
+            "closing",
+            "contacts_confirmed",
+            "payload_scene_added",
+            "release_started",
+            "released",
+            "transport_complete",
+            "visual_lock_acquired"
+          ]
+        },
+        "release": {
+          "workflow_status": "workflow_completed",
+          "tolerance_m": 0.006,
+          "transport_bilateral_samples": 6848,
+          "gazebo_attached_events_observed": 0,
+          "release_accuracy_pass": true,
+          "scene_ok": true,
+          "coverage_ok": true,
+          "samples": 581,
+          "max_sample_gap_s": 0.10473347400329658,
+          "error_at_two_seconds_m": 0.0013601059103701388,
+          "two_second_bracket_s": [
+            1.9916846619998978,
+            2.0133207500002754
+          ],
+          "first_sample": [
+            0.0067379119973338675,
+            0.0016196579635150666
+          ],
+          "last_sample": [
+            1.9916846619998978,
+            0.0013605588950289403
+          ],
+          "max_error_m": 0.0016196579635150666
+        },
+        "camera": {
+          "samples": 663,
+          "discarded": 0,
+          "unprocessed_at_stop": 0,
+          "mean_error_m": 0.007035265015675866,
+          "median_error_m": 0.006359031346240136,
+          "max_error_m": 0.020008354613023166,
+          "first_capture_sim_ns": 69900000000,
+          "last_capture_sim_ns": 149350000000,
+          "by_phase": {
+            "approach_started": {
+              "samples": 481,
+              "median_error_m": 0.0063437862731663556,
+              "max_error_m": 0.020008354613023166,
+              "within_3mm": 0
+            },
+            "visual_lock_acquired": {
+              "samples": 182,
+              "median_error_m": 0.006463744739192125,
+              "max_error_m": 0.018349869260109116,
+              "within_3mm": 0
+            }
+          }
+        },
+        "current_delivery": {
+          "requested_world_mps": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "connectivity_log_rows": 1024,
+          "min_ros_subscribers": 1,
+          "max_sample_gap_wall_s": 1.516223430633545,
+          "last_sample_age_wall_s": 0.022870779037475586,
+          "publisher_alive_at_mission_end": true,
+          "current_delivery_ok": true
+        },
+        "note": "Vehicle truth and command are paired by receipt freshness. The separate release check uses a two-wall-second window."
+      },
+      "worksite": {
+        "status": "completed",
+        "desired_target_base_m": [
+          0.54,
+          0.05,
+          -0.15
+        ],
+        "maximum_move_m": 0.2,
+        "camera_target_world_m": [
+          1.5455871364361298,
+          0.16040095909578417,
+          -1.1510660739702936
+        ],
+        "initial_command_world_m": [
+          1.0000004166534764,
+          -2.7688772948042004e-08,
+          -1.0000009521148308
+        ],
+        "goal_world_m": [
+          1.0055456616257532,
+          0.1104987838189393,
+          -1.0011828581411937
+        ],
+        "requested_move_world_m": [
+          0.005545244972276819,
+          0.11049881150771224,
+          -0.0011819060263629222
+        ],
+        "requested_move_m": 0.11064417738080315,
+        "final_truth_world_m": [
+          1.0053365706794293,
+          0.11168203595143344,
+          -1.0014333835682685
+        ],
+        "final_error_m": 0.0012274231635819868,
+        "hold_sim_s": 2.0,
+        "final_offset_xyz": [
+          0.005545244972276819,
+          0.11049881150771224,
+          -0.0011819060263629222
+        ],
+        "fixed_place_world_m": [
+          1.55,
+          0.2,
+          -1.12
+        ],
+        "fixed_place_base_m": [
+          0.5446380444141099,
+          0.08834290661929291,
+          -0.11866605385093787
+        ]
+      },
+      "passed": true
+    }
+  ]
+}
