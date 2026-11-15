@@ -82,15 +82,17 @@
     
     <!-- Visual-only drop-zone frame. The physical goal is the sphere center at
          (0.55, 0.20, -0.12) in bluerov2/base_link when the vehicle holds its
-         nominal world pose (1.0, 0.0, -1.0). No collisions or contacts. -->
+         nominal world pose (1.0, 0.0, -1.0). The 40 mm frame keeps its
+         near edge clear of the 30 mm sphere at the y=0.16 grid corner.
+         No collisions or contacts. -->
     <model name="place_target_marker">
       <static>true</static>
       <pose>1.55 0.20 -1.12 0 0 0</pose>
       <link name="frame">
         <visual name="x_edge_0">
-          <pose>0.000 -0.040 -0.030 0 0 0</pose>
+          <pose>0.000 -0.020 -0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.080 0.003 0.003</size></box></geometry>
+          <geometry><box><size>0.040 0.003 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -98,9 +100,9 @@
           </material>
         </visual>
         <visual name="x_edge_1">
-          <pose>0.000 0.040 -0.030 0 0 0</pose>
+          <pose>0.000 0.020 -0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.080 0.003 0.003</size></box></geometry>
+          <geometry><box><size>0.040 0.003 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -108,9 +110,9 @@
           </material>
         </visual>
         <visual name="y_edge_2">
-          <pose>-0.040 0.000 -0.030 0 0 0</pose>
+          <pose>-0.020 0.000 -0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.080 0.003</size></box></geometry>
+          <geometry><box><size>0.003 0.040 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -118,9 +120,9 @@
           </material>
         </visual>
         <visual name="y_edge_3">
-          <pose>0.040 0.000 -0.030 0 0 0</pose>
+          <pose>0.020 0.000 -0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.080 0.003</size></box></geometry>
+          <geometry><box><size>0.003 0.040 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -128,9 +130,9 @@
           </material>
         </visual>
         <visual name="x_edge_4">
-          <pose>0.000 -0.040 0.030 0 0 0</pose>
+          <pose>0.000 -0.020 0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.080 0.003 0.003</size></box></geometry>
+          <geometry><box><size>0.040 0.003 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -138,9 +140,9 @@
           </material>
         </visual>
         <visual name="x_edge_5">
-          <pose>0.000 0.040 0.030 0 0 0</pose>
+          <pose>0.000 0.020 0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.080 0.003 0.003</size></box></geometry>
+          <geometry><box><size>0.040 0.003 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -148,9 +150,9 @@
           </material>
         </visual>
         <visual name="y_edge_6">
-          <pose>-0.040 0.000 0.030 0 0 0</pose>
+          <pose>-0.020 0.000 0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.080 0.003</size></box></geometry>
+          <geometry><box><size>0.003 0.040 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -158,9 +160,9 @@
           </material>
         </visual>
         <visual name="y_edge_7">
-          <pose>0.040 0.000 0.030 0 0 0</pose>
+          <pose>0.020 0.000 0.020 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.080 0.003</size></box></geometry>
+          <geometry><box><size>0.003 0.040 0.003</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -168,9 +170,9 @@
           </material>
         </visual>
         <visual name="z_edge_8">
-          <pose>-0.040 -0.040 0.000 0 0 0</pose>
+          <pose>-0.020 -0.020 0.000 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.003 0.060</size></box></geometry>
+          <geometry><box><size>0.003 0.003 0.040</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -178,9 +180,9 @@
           </material>
         </visual>
         <visual name="z_edge_9">
-          <pose>-0.040 0.040 0.000 0 0 0</pose>
+          <pose>-0.020 0.020 0.000 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.003 0.060</size></box></geometry>
+          <geometry><box><size>0.003 0.003 0.040</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -188,9 +190,9 @@
           </material>
         </visual>
         <visual name="z_edge_10">
-          <pose>0.040 -0.040 0.000 0 0 0</pose>
+          <pose>0.020 -0.020 0.000 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.003 0.060</size></box></geometry>
+          <geometry><box><size>0.003 0.003 0.040</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
@@ -198,9 +200,9 @@
           </material>
         </visual>
         <visual name="z_edge_11">
-          <pose>0.040 0.040 0.000 0 0 0</pose>
+          <pose>0.020 0.020 0.000 0 0 0</pose>
           <cast_shadows>false</cast_shadows>
-          <geometry><box><size>0.003 0.003 0.060</size></box></geometry>
+          <geometry><box><size>0.003 0.003 0.040</size></box></geometry>
           <material>
             <ambient>0.02 0.85 1 1</ambient>
             <diffuse>0.02 0.85 1 1</diffuse>
