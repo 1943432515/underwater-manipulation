@@ -84,11 +84,19 @@ def assess(root):
     camera_pass = (camera.get('by_phase', {}).get('approach_started', {}).get('samples', 0) > 0
                    and 'visual_lock_acquired' in phases)
     release_pass = release.get('release_accuracy_pass', False)
+    marker_error = None
+    marker_pass = True
+    if config.get('visual_worksite'):
+        selection = json.loads((root / 'visual_worksite.json').read_text())
+        scene = json.loads((run_dir / 'scene_audit.json').read_text())
+        marker_error = math.dist(scene['mean_xyz_m'], selection['fixed_place_world_m'])
+        marker_pass = marker_error <= .006
     return {'integrated_pass': bool(transit_pass and hold_pass and camera_pass and release_pass
-                                    and current_delivery_pass),
+                                    and current_delivery_pass and marker_pass),
             'transit_pass': transit_pass, 'worksite_hold_pass': hold_pass, 'camera_and_lock_observed': camera_pass,
             'current_delivery_pass': current_delivery_pass,
             'release_accuracy_pass': release_pass, 'manipulation_status': run.get('status', 'missing'),
+            'fixed_world_marker_pass': marker_pass, 'fixed_world_marker_error_m': marker_error,
             'target_world_xyz': run.get('target_world_xyz', config.get('target_world_xyz')),
             'hold': {'samples': len(mission), 'coverage_ok': hold_coverage, 'max_position_error_m': max_position,
                      'max_attitude_error_deg': max_attitude, 'max_sample_gap_sim_s': max_gap,
