@@ -53,6 +53,10 @@ def summarize(roots):
                    'transit_verifier_sha256': config.get('transit_verifier_sha256'),
                    'camera_observer_sha256': run.get('camera_observer_sha256'),
                    'water_current_world_mps': config.get('water_current_world_mps', [0.0, 0.0, 0.0]),
+                   'water_current_profile': config.get('water_current_profile', 'constant'),
+                   'water_current_amplitude_world_mps': config.get('water_current_amplitude_world_mps', [0.0, 0.0, 0.0]),
+                   'water_current_frequency_hz': config.get('water_current_frequency_hz', 0.1),
+                   'water_current_phase_rad': config.get('water_current_phase_rad', 0.0),
                    'current_publisher_sha256': config.get('current_publisher_sha256'),
                    'parameters': parameters,
                    'world_arguments': config['commands']['world'], 'camera_tilt_rad': config.get('camera_tilt_rad', 0.0)}

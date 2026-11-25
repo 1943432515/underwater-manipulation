@@ -59,11 +59,15 @@ def assess(root):
     release_path = run_dir / 'release_accuracy.json'
     release = json.loads(release_path.read_text()) if release_path.exists() else {}
     requested_current = config.get('water_current_world_mps', (0.0, 0.0, 0.0))
+    requested_profile = config.get('water_current_profile', 'constant')
+    requested_amplitude = config.get('water_current_amplitude_world_mps', (0.0, 0.0, 0.0))
     current_summary_path = root / 'current_delivery_summary.json'
     current_delivery = (json.loads(current_summary_path.read_text()) if current_summary_path.exists() else None)
-    current_delivery_pass = (not any(requested_current) or bool(
+    current_delivery_pass = (not any(requested_current) and requested_profile == 'constant' or bool(
         current_delivery and current_delivery.get('current_delivery_ok')
-        and list(current_delivery.get('requested_world_mps', ())) == list(requested_current)))
+        and list(current_delivery.get('requested_world_mps', ())) == list(requested_current)
+        and current_delivery.get('profile', 'constant') == requested_profile
+        and list(current_delivery.get('amplitude_world_mps', (0.0, 0.0, 0.0))) == list(requested_amplitude)))
     camera = camera_evidence(run_dir)
     trace_path = root / 'vehicle_hold_trace.jsonl'
     trace = [json.loads(line) for line in trace_path.read_text().splitlines()] if trace_path.exists() else []

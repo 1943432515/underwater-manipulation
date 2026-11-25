@@ -25,7 +25,11 @@ parser.add_argument('--camera-tilt', type=float, required=True)
 parser.add_argument('--camera-noise-stddev', type=float, default=0.0,
                     help='Gazebo camera Gaussian noise in normalized pixel units')
 parser.add_argument('--water-current-xyz', type=float, nargs=3, default=(0.0, 0.0, 0.0),
-                    help='Constant ocean current velocity in world coordinates, m/s')
+                    help='Mean ocean current velocity in world coordinates, m/s')
+parser.add_argument('--water-current-profile', choices=('constant', 'sine'), default='constant')
+parser.add_argument('--water-current-amplitude-xyz', type=float, nargs=3, default=(0.0, 0.0, 0.0))
+parser.add_argument('--water-current-frequency-hz', type=float, default=0.1)
+parser.add_argument('--water-current-phase-rad', type=float, default=0.0)
 parser.add_argument('--grasp-correction-gain', type=float, default=.5)
 parser.add_argument('--jaw-open-angle', type=float, required=True)
 parser.add_argument('--package', type=Path, required=True, help='Source directory of bluerov2_description')
@@ -44,8 +48,16 @@ if args.jaw_open_angle is not None and not .08 < args.jaw_open_angle <= .5:
     parser.error('Jaw opening must exceed the closing setpoint and stay within 0.5 rad')
 if args.target_world_xyz is not None and not all(math.isfinite(v) for v in args.target_world_xyz):
     parser.error('Target coordinates must be finite')
-if not all(math.isfinite(v) and abs(v) <= 1 for v in args.water_current_xyz):
-    parser.error('Water current components must be finite and within 1 m/s')
+if not all(math.isfinite(v) for v in (*args.water_current_xyz, *args.water_current_amplitude_xyz,
+                                      args.water_current_frequency_hz, args.water_current_phase_rad)):
+    parser.error('Water current profile parameters must be finite')
+if any(abs(base) + abs(amplitude) > 1 for base, amplitude in zip(args.water_current_xyz,
+                                                                  args.water_current_amplitude_xyz)):
+    parser.error('Water current components must remain within 1 m/s')
+if args.water_current_profile == 'sine' and (args.water_current_frequency_hz <= 0 or not any(args.water_current_amplitude_xyz)):
+    parser.error('Sine current requires positive frequency and nonzero amplitude')
+if args.water_current_profile == 'constant' and any(args.water_current_amplitude_xyz):
+    parser.error('Amplitude requires --water-current-profile sine')
 package = args.package
 if args.target_world_xyz is not None:
     if package is None:
@@ -73,9 +85,13 @@ commands = {
             str(pid_config),
             '-p', 'use_hydro:=false'],
 }
-if any(args.water_current_xyz):
+if any(args.water_current_xyz) or args.water_current_profile == 'sine':
     commands['current'] = [sys.executable, str(base / 'publish_ocean_current.py'),
                            '--xyz', *(str(v) for v in args.water_current_xyz),
+                           '--profile', args.water_current_profile,
+                           '--amplitude-xyz', *(str(v) for v in args.water_current_amplitude_xyz),
+                           '--frequency-hz', str(args.water_current_frequency_hz),
+                           '--phase-rad', str(args.water_current_phase_rad),
                            '--output', str(out / 'current_samples.jsonl')]
 if args.target_world_xyz is not None:
     world = commands['world']
@@ -91,6 +107,10 @@ if args.camera_noise_stddev:
                                                       'target_world_xyz': args.target_world_xyz, 'camera_tilt_rad': args.camera_tilt,
                                                       'camera_noise_stddev': args.camera_noise_stddev,
                                                       'water_current_world_mps': args.water_current_xyz,
+                                                      'water_current_profile': args.water_current_profile,
+                                                      'water_current_amplitude_world_mps': args.water_current_amplitude_xyz,
+                                                      'water_current_frequency_hz': args.water_current_frequency_hz,
+                                                      'water_current_phase_rad': args.water_current_phase_rad,
                                                       'current_publisher_sha256': (hashlib.sha256(
                                                           (base / 'publish_ocean_current.py').read_bytes()).hexdigest()
                                                           if 'current' in commands else None),
@@ -227,7 +247,21 @@ with ExitStack() as stack:
                 lines = lines[:-1]
             rows = [json.loads(line) for line in lines]
             gaps = [b['wall_unix_s'] - a['wall_unix_s'] for a, b in zip(rows, rows[1:])]
+            observed_ranges = [max((row['xyz_mps'][axis] for row in rows), default=0.0)
+                               - min((row['xyz_mps'][axis] for row in rows), default=0.0)
+                               for axis in range(3)]
+            elapsed_span = rows[-1]['sim_time_s'] - rows[0]['sim_time_s'] if len(rows) >= 2 else 0.0
+            waveform_observed = (args.water_current_profile == 'constant' or
+                                 (elapsed_span >= 1 / args.water_current_frequency_hz and
+                                  any(span >= abs(amplitude) for span, amplitude in
+                                      zip(observed_ranges, args.water_current_amplitude_xyz) if amplitude)))
             summary = {'requested_world_mps': args.water_current_xyz,
+                       'profile': args.water_current_profile,
+                       'amplitude_world_mps': args.water_current_amplitude_xyz,
+                       'frequency_hz': args.water_current_frequency_hz,
+                       'observed_component_ranges_mps': observed_ranges,
+                       'observed_elapsed_span_s': elapsed_span,
+                       'waveform_observed': waveform_observed,
                        'connectivity_log_rows': len(rows),
                        'min_ros_subscribers': min((row['ros_subscribers'] for row in rows), default=0),
                        'max_sample_gap_wall_s': max(gaps, default=None),
@@ -235,7 +269,7 @@ with ExitStack() as stack:
                        'publisher_alive_at_mission_end': processes['current'].poll() is None}
             summary['current_delivery_ok'] = bool(
                 summary['publisher_alive_at_mission_end'] and len(rows) >= 2
-                and summary['min_ros_subscribers'] >= 1
+                and summary['min_ros_subscribers'] >= 1 and waveform_observed
                 and summary['max_sample_gap_wall_s'] <= 2
                 and summary['last_sample_age_wall_s'] <= 2)
             (out / 'current_delivery_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
