@@ -91,10 +91,14 @@ def assess(root):
     marker_error = None
     marker_pass = True
     if config.get('visual_worksite'):
-        selection = json.loads((root / 'visual_worksite.json').read_text())
-        scene = json.loads((run_dir / 'scene_audit.json').read_text())
-        marker_error = math.dist(scene['mean_xyz_m'], selection['fixed_place_world_m'])
-        marker_pass = marker_error <= .006
+        selection_path = root / 'visual_worksite.json'
+        scene_path = run_dir / 'scene_audit.json'
+        marker_pass = selection_path.exists() and scene_path.exists()
+        if marker_pass:
+            selection = json.loads(selection_path.read_text())
+            scene = json.loads(scene_path.read_text())
+            marker_error = math.dist(scene['mean_xyz_m'], selection['fixed_place_world_m'])
+            marker_pass = marker_error <= .006
     return {'integrated_pass': bool(transit_pass and hold_pass and camera_pass and release_pass
                                     and current_delivery_pass and marker_pass),
             'transit_pass': transit_pass, 'worksite_hold_pass': hold_pass, 'camera_and_lock_observed': camera_pass,
