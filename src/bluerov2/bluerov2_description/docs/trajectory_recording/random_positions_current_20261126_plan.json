@@ -1,0 +1,80 @@
+{
+  "revision": "f1bc4cc75cdc5f6643eeb326c39efd8f676b2bcc",
+  "seed": 20261126,
+  "sampled_rectangle_m": {
+    "x": [
+      1.502,
+      1.538
+    ],
+    "y": [
+      0.084,
+      0.156
+    ],
+    "z": -1.15
+  },
+  "min_position_separation_m": 0.015,
+  "positions_world_m": [
+    [
+      1.519,
+      0.086,
+      -1.15
+    ],
+    [
+      1.512,
+      0.13,
+      -1.15
+    ],
+    [
+      1.525,
+      0.105,
+      -1.15
+    ],
+    [
+      1.53,
+      0.123,
+      -1.15
+    ],
+    [
+      1.536,
+      0.145,
+      -1.15
+    ],
+    [
+      1.511,
+      0.114,
+      -1.15
+    ],
+    [
+      1.524,
+      0.155,
+      -1.15
+    ],
+    [
+      1.502,
+      0.094,
+      -1.15
+    ]
+  ],
+  "conditions": {
+    "camera_noise_stddev": 0.12,
+    "camera_tilt_rad": 0.147,
+    "grasp_correction_gain": 0.75,
+    "jaw_open_angle_rad": 0.42,
+    "constant_current_world_mps": [
+      0,
+      0.1,
+      0
+    ],
+    "sine_current_mean_world_mps": [
+      0,
+      0.1,
+      0
+    ],
+    "sine_current_amplitude_world_mps": [
+      0,
+      0.05,
+      0
+    ],
+    "sine_frequency_hz": 0.1
+  }
+}

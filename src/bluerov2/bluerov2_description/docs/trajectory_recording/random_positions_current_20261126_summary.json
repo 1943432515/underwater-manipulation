@@ -1,0 +1,500 @@
+{
+  "plan": {
+    "revision": "f1bc4cc75cdc5f6643eeb326c39efd8f676b2bcc",
+    "seed": 20261126,
+    "sampled_rectangle_m": {
+      "x": [
+        1.502,
+        1.538
+      ],
+      "y": [
+        0.084,
+        0.156
+      ],
+      "z": -1.15
+    },
+    "min_position_separation_m": 0.015,
+    "positions_world_m": [
+      [
+        1.519,
+        0.086,
+        -1.15
+      ],
+      [
+        1.512,
+        0.13,
+        -1.15
+      ],
+      [
+        1.525,
+        0.105,
+        -1.15
+      ],
+      [
+        1.53,
+        0.123,
+        -1.15
+      ],
+      [
+        1.536,
+        0.145,
+        -1.15
+      ],
+      [
+        1.511,
+        0.114,
+        -1.15
+      ],
+      [
+        1.524,
+        0.155,
+        -1.15
+      ],
+      [
+        1.502,
+        0.094,
+        -1.15
+      ]
+    ],
+    "conditions": {
+      "camera_noise_stddev": 0.12,
+      "camera_tilt_rad": 0.147,
+      "grasp_correction_gain": 0.75,
+      "jaw_open_angle_rad": 0.42,
+      "constant_current_world_mps": [
+        0,
+        0.1,
+        0
+      ],
+      "sine_current_mean_world_mps": [
+        0,
+        0.1,
+        0
+      ],
+      "sine_current_amplitude_world_mps": [
+        0,
+        0.05,
+        0
+      ],
+      "sine_frequency_hz": 0.1
+    }
+  },
+  "rows": [
+    {
+      "position_index": 1,
+      "target_world_xyz": [
+        1.519,
+        0.086,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_01_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.002708749963945177,
+      "marker_delta_xyz_mm": [
+        -1.251,
+        -0.499,
+        -2.35
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.001244252799764688,
+      "worksite_settle_error_m": 0.0014827757669617753,
+      "vehicle_max_position_error_m": 0.0003377503264941693,
+      "camera_approach_median_error_m": 0.000958645656047764,
+      "camera_approach_max_error_m": 0.0024804202623108233,
+      "grasp_final_alignment_m": 0.0016,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 1,
+      "target_world_xyz": [
+        1.519,
+        0.086,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_01_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.005618689743153682,
+      "marker_delta_xyz_mm": [
+        -1.344,
+        -4.295,
+        -3.364
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0012557506594476973,
+      "worksite_settle_error_m": 0.0018334434021957083,
+      "vehicle_max_position_error_m": 0.0052295325197013265,
+      "camera_approach_median_error_m": 0.0008534428299378195,
+      "camera_approach_max_error_m": 0.0024293940525357068,
+      "grasp_final_alignment_m": 0.0027,
+      "grasp_corrections": 1
+    },
+    {
+      "position_index": 2,
+      "target_world_xyz": [
+        1.512,
+        0.13,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_02_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.0026737230341337104,
+      "marker_delta_xyz_mm": [
+        1.138,
+        -1.115,
+        -2.147
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.002742420999942162,
+      "worksite_settle_error_m": 0.0013365017412971666,
+      "vehicle_max_position_error_m": 0.00021330507712946043,
+      "camera_approach_median_error_m": 0.000822876694121814,
+      "camera_approach_max_error_m": 0.0025208675340651493,
+      "grasp_final_alignment_m": 0.0025,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 2,
+      "target_world_xyz": [
+        1.512,
+        0.13,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_02_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.005665621850950993,
+      "marker_delta_xyz_mm": [
+        0.05,
+        -4.935,
+        -2.782
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.001073975823312807,
+      "worksite_settle_error_m": 0.001816105496153863,
+      "vehicle_max_position_error_m": 0.005121630448409889,
+      "camera_approach_median_error_m": 0.0009222891342884536,
+      "camera_approach_max_error_m": 0.002779268755165206,
+      "grasp_final_alignment_m": 0.0029,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 3,
+      "target_world_xyz": [
+        1.525,
+        0.105,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_03_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.002285193576683912,
+      "marker_delta_xyz_mm": [
+        0.244,
+        -2.104,
+        -0.857
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0026945073511296432,
+      "worksite_settle_error_m": 0.001376095419704172,
+      "vehicle_max_position_error_m": 0.00021451754417979363,
+      "camera_approach_median_error_m": 0.0009769156965188106,
+      "camera_approach_max_error_m": 0.002770235241212438,
+      "grasp_final_alignment_m": 0.0013,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 3,
+      "target_world_xyz": [
+        1.525,
+        0.105,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_03_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.005878488919162221,
+      "marker_delta_xyz_mm": [
+        0.748,
+        -5.16,
+        -2.716
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.002321435269267059,
+      "worksite_settle_error_m": 0.0023675205321117077,
+      "vehicle_max_position_error_m": 0.005045148508228527,
+      "camera_approach_median_error_m": 0.0008494132594607693,
+      "camera_approach_max_error_m": 0.002765850768282802,
+      "grasp_final_alignment_m": 0.0028,
+      "grasp_corrections": 3
+    },
+    {
+      "position_index": 4,
+      "target_world_xyz": [
+        1.53,
+        0.123,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_04_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.0015840169905778862,
+      "marker_delta_xyz_mm": [
+        -0.228,
+        -0.882,
+        -1.296
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0025149621854775248,
+      "worksite_settle_error_m": 0.0013515846629854023,
+      "vehicle_max_position_error_m": 0.00022670220608676163,
+      "camera_approach_median_error_m": 0.0009373510376994473,
+      "camera_approach_max_error_m": 0.0023102774318648584,
+      "grasp_final_alignment_m": 0.0013,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 4,
+      "target_world_xyz": [
+        1.53,
+        0.123,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_04_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.0010812687009757642,
+      "marker_delta_xyz_mm": [
+        0.593,
+        0.878,
+        0.216
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0008672381454788124,
+      "worksite_settle_error_m": 0.002414469341950233,
+      "vehicle_max_position_error_m": 0.005158091336364353,
+      "camera_approach_median_error_m": 0.000860687226394763,
+      "camera_approach_max_error_m": 0.003320179173610379,
+      "grasp_final_alignment_m": 0.003,
+      "grasp_corrections": 3
+    },
+    {
+      "position_index": 5,
+      "target_world_xyz": [
+        1.536,
+        0.145,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_05_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.0018801591543323231,
+      "marker_delta_xyz_mm": [
+        1.777,
+        -0.42,
+        0.447
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0024745087964734703,
+      "worksite_settle_error_m": 0.0013415458771069693,
+      "vehicle_max_position_error_m": 0.00040345498364089804,
+      "camera_approach_median_error_m": 0.0009693727841121051,
+      "camera_approach_max_error_m": 0.002510802183644476,
+      "grasp_final_alignment_m": 0.002,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 5,
+      "target_world_xyz": [
+        1.536,
+        0.145,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_05_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.00319844115519807,
+      "marker_delta_xyz_mm": [
+        1.796,
+        2.457,
+        0.983
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0020759795052724427,
+      "worksite_settle_error_m": 0.0026036302306936686,
+      "vehicle_max_position_error_m": 0.005306769620077176,
+      "camera_approach_median_error_m": 0.0008348444355305228,
+      "camera_approach_max_error_m": 0.0028745731994124484,
+      "grasp_final_alignment_m": 0.0017,
+      "grasp_corrections": 3
+    },
+    {
+      "position_index": 6,
+      "target_world_xyz": [
+        1.511,
+        0.114,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_06_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.003269689155915168,
+      "marker_delta_xyz_mm": [
+        -0.948,
+        0.029,
+        -3.129
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0012677774730404734,
+      "worksite_settle_error_m": 0.0013699114008652593,
+      "vehicle_max_position_error_m": 0.00024320465905077463,
+      "camera_approach_median_error_m": 0.0008209170052850944,
+      "camera_approach_max_error_m": 0.003084432904585808,
+      "grasp_final_alignment_m": 0.0025,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 6,
+      "target_world_xyz": [
+        1.511,
+        0.114,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_06_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.003983324462383473,
+      "marker_delta_xyz_mm": [
+        1.129,
+        -3.363,
+        -1.812
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.002071001701525029,
+      "worksite_settle_error_m": 0.0017046654321220516,
+      "vehicle_max_position_error_m": 0.005037061361401534,
+      "camera_approach_median_error_m": 0.0009381208870861416,
+      "camera_approach_max_error_m": 0.0022978353471805953,
+      "grasp_final_alignment_m": 0.0029,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 7,
+      "target_world_xyz": [
+        1.524,
+        0.155,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_07_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.002385607225034101,
+      "marker_delta_xyz_mm": [
+        0.127,
+        0.213,
+        -2.373
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0025401730305369165,
+      "worksite_settle_error_m": 0.0012475592377081055,
+      "vehicle_max_position_error_m": 0.00021692820421141337,
+      "camera_approach_median_error_m": 0.0009740489556282985,
+      "camera_approach_max_error_m": 0.002182452026761547,
+      "grasp_final_alignment_m": 0.0023,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 7,
+      "target_world_xyz": [
+        1.524,
+        0.155,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_07_sine",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.0057135445076063685,
+      "marker_delta_xyz_mm": [
+        -0.722,
+        4.573,
+        3.348
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0021790935445820127,
+      "worksite_settle_error_m": 0.0021396167619651824,
+      "vehicle_max_position_error_m": 0.005141346392708238,
+      "camera_approach_median_error_m": 0.0008603241315684785,
+      "camera_approach_max_error_m": 0.002254352997239674,
+      "grasp_final_alignment_m": 0.0023,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 8,
+      "target_world_xyz": [
+        1.502,
+        0.094,
+        -1.15
+      ],
+      "profile": "constant",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_08_constant",
+      "integrated_pass": true,
+      "workflow_completed": true,
+      "marker_error_m": 0.005927765662297941,
+      "marker_delta_xyz_mm": [
+        -2.315,
+        2.316,
+        -4.941
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0020180372014694152,
+      "worksite_settle_error_m": 0.0014470807508756625,
+      "vehicle_max_position_error_m": 0.00027735661173333465,
+      "camera_approach_median_error_m": 0.0009870674944765523,
+      "camera_approach_max_error_m": 0.002497870899898612,
+      "grasp_final_alignment_m": 0.0019,
+      "grasp_corrections": 2
+    },
+    {
+      "position_index": 8,
+      "target_world_xyz": [
+        1.502,
+        0.094,
+        -1.15
+      ],
+      "profile": "sine",
+      "trial_dir": "/home/qx012/random_positions_current_20261126/position_08_sine",
+      "integrated_pass": false,
+      "workflow_completed": true,
+      "marker_error_m": 0.0069507880313099055,
+      "marker_delta_xyz_mm": [
+        0.012,
+        -5.571,
+        -4.156
+      ],
+      "release_accuracy_pass": true,
+      "release_max_error_m": 0.0012591259442682678,
+      "worksite_settle_error_m": 0.0025595337282131587,
+      "vehicle_max_position_error_m": 0.00529706552138157,
+      "camera_approach_median_error_m": 0.0009622732860963059,
+      "camera_approach_max_error_m": 0.003289576305192039,
+      "grasp_final_alignment_m": 0.0027,
+      "grasp_corrections": 2
+    }
+  ]
+}
